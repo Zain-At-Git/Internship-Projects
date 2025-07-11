@@ -103,3 +103,44 @@ All colors MUST be HSL.
     @apply bg-background text-foreground;
   }
 }
+
+/* For Webkit-based browsers (Chrome, Safari, Edge, Opera) */
+
+/* Track */
+::-webkit-scrollbar {
+  width: 8px; /* Adjust for desired thinness */
+  height: 8px; /* For horizontal scrollbars if needed */
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background-color: #3B82F6; /* Blue color */
+  border-radius: 10px; /* Rounded corners for the thumb */
+  border: 2px solid transparent; /* Optional: adds a slight border, adjust if needed */
+  background-clip: padding-box; /* Ensures border doesn't cover the background */
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background-color: #2563EB; /* Slightly darker blue on hover */
+}
+
+/* Track background */
+::-webkit-scrollbar-track {
+  background-color: #f0f0f0; /* Light gray track background */
+  border-radius: 10px;
+}
+
+/* Corner (where vertical and horizontal scrollbars meet) */
+::-webkit-scrollbar-corner {
+  background-color: #f0f0f0;
+}
+
+/* For Firefox (requires a different approach, less customizable) */
+/* Note: Firefox has limited scrollbar styling options compared to Webkit */
+/* You can only set color and width, not detailed thumb/track styling */
+/* If you need more control in Firefox, you might need a JavaScript-based custom scrollbar library. */
+* {
+  scrollbar-width: thin; /* "auto" or "none" */
+  scrollbar-color: #3B82F6 #f0f0f0; /* thumb color track color */
+}
