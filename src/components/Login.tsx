@@ -11,10 +11,43 @@ const Login = ({ onLogin }: LoginProps) => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
+  const [loading, setLoading] = useState(false); 
+  const [error, setError] = useState<string | null>(null); 
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    onLogin();
+    setLoading(true); 
+    setError(null); 
+
+    const loginApiUrl = 'https://demo.algosofttech.com/api/userlogin';
+
+    try {
+      const response = await fetch(loginApiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          username: username,
+          password: password,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (response.ok && result.success) { 
+        console.log('Login successful:', result);
+        onLogin(); 
+      } else {
+        console.error('Login failed:', result.message || 'Unknown error');
+        setError(result.message || 'Login failed. Please check your credentials.');
+      }
+    } catch (err) {
+      console.error('Network error or API call failed:', err);
+      setError('Network error. Please try again later.');
+    } finally {
+      setLoading(false); 
+    }
   };
 
   return (
@@ -24,7 +57,6 @@ const Login = ({ onLogin }: LoginProps) => {
 
         {/* Left side - Welcome section with diagonal cut in opposite direction */}
         <div className="w-full md:w-1/2 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center text-white p-8 relative z-10 welcome-section">
-          {/* Removed 'jsx' prop to fix the TypeScript error */}
           <style>{`
             .welcome-section {
               /* Define the diagonal cut using clip-path for the opposite direction */
@@ -66,7 +98,7 @@ const Login = ({ onLogin }: LoginProps) => {
                 </label>
                 <Input
                   type="text"
-                  placeholder="demo"
+                  placeholder="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   className="w-full rounded-md border border-gray-300 focus:ring-orange-500 focus:border-orange-500"
@@ -80,7 +112,7 @@ const Login = ({ onLogin }: LoginProps) => {
                 </label>
                 <Input
                   type="password"
-                  placeholder="********"
+                  placeholder="password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   className="w-full rounded-md border border-gray-300 focus:ring-orange-500 focus:border-orange-500"
@@ -100,11 +132,24 @@ const Login = ({ onLogin }: LoginProps) => {
                 </label>
               </div>
 
+              {/* Loading and Error Messages */}
+              {loading && (
+                <div className="text-center text-blue-600 text-sm">
+                  Logging in...
+                </div>
+              )}
+              {error && (
+                <div className="text-center text-red-600 text-sm">
+                  {error}
+                </div>
+              )}
+
               <Button
                 type="submit"
                 className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 text-lg font-semibold rounded-md shadow-md hover:shadow-lg transition-all duration-200"
+                disabled={loading} 
               >
-                Sign in
+                {loading ? 'Signing in...' : 'Sign in'}
               </Button>
             </form>
           </div>
