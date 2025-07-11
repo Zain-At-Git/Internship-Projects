@@ -1,7 +1,7 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, PieChart, Pie, Cell } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Monitor, FileText, ShoppingCart, Book, Package, Users, TrendingUp, DollarSign, ChevronUp, ChevronDown, Plus, Settings } from 'lucide-react'; // Added Plus and Settings for new cards
+import { Monitor, FileText, ShoppingCart, Book, Package, Users, TrendingUp, DollarSign, ChevronUp, ChevronDown, Plus, Settings } from 'lucide-react';
 
 const dailySalesData = [
   { date: '17/06', sales: 0 },
@@ -53,6 +53,7 @@ const moduleCards = [
 ];
 
 const DashboardContent = () => {
+  // Helper for table headers with sorting icons
   const TableHeader = ({ title }) => (
     <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
       <div className="flex items-center">
@@ -66,7 +67,9 @@ const DashboardContent = () => {
   );
 
   return (
-    <div className="space-y-6 p-2 bg-gray-50 min-h-screen font-sans">
+    // Removed 'bg-gray-50' from this div. The parent <main> in Dashboard.tsx should provide the background.
+    // Added 'flex-grow' to ensure it takes up available space.
+    <div className="space-y-6 font-sans flex-grow">
       {/* Module Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         {moduleCards.map((card, index) => (
@@ -85,8 +88,10 @@ const DashboardContent = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Top 10 Customers Chart */}
         <Card className="rounded-lg shadow-md">
-          <CardHeader className="bg-blue-50 py-3 px-4 rounded-t-lg"> {/* Adjusted padding and rounded corners */}
-            <CardTitle className="text-blue-700 text-lg font-semibold">Top 10 Customers</CardTitle> {/* Adjusted font size and weight */}
+          {/* Adjusted padding and rounded corners */}
+          <CardHeader className="bg-blue-50 py-2 px-4 rounded-t-lg">
+            {/* Adjusted font size and weight */}
+            <CardTitle className="text-blue-700 text-base font-semibold">Top 10 Customers</CardTitle>
           </CardHeader>
           <CardContent className="p-6">
             <ResponsiveContainer width="100%" height={300}>
@@ -103,8 +108,10 @@ const DashboardContent = () => {
 
         {/* Daily Sales Chart */}
         <Card className="rounded-lg shadow-md">
-          <CardHeader className="bg-orange-50 py-3 px-4 rounded-t-lg"> {/* Adjusted padding and rounded corners */}
-            <CardTitle className="text-orange-700 text-lg font-semibold">Daily Sales</CardTitle> {/* Adjusted font size and weight */}
+          {/* Adjusted padding and rounded corners */}
+          <CardHeader className="bg-orange-50 py-2 px-4 rounded-t-lg">
+            {/* Adjusted font size and weight */}
+            <CardTitle className="text-orange-700 text-base font-semibold">Daily Sales</CardTitle>
           </CardHeader>
           <CardContent className="p-6">
             <ResponsiveContainer width="100%" height={300}>
@@ -124,12 +131,14 @@ const DashboardContent = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Gate Pass Table */}
         <Card className="rounded-lg shadow-md">
-          <CardHeader className="bg-blue-50 py-3 px-4 rounded-t-lg"> {/* Adjusted padding and rounded corners */}
-            <CardTitle className="text-blue-700 text-lg font-semibold">Gate Pass</CardTitle> {/* Adjusted font size and weight */}
+          {/* Adjusted padding and rounded corners */}
+          <CardHeader className="bg-blue-50 py-2 px-4 rounded-t-lg">
+            {/* Adjusted font size and weight */}
+            <CardTitle className="text-blue-700 text-base font-semibold">Gate Pass</CardTitle>
           </CardHeader>
           <CardContent className="p-6">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200"> {/* Added divide-y for horizontal lines */}
+              <table className="min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>
                     <TableHeader title="Sr #" />
@@ -166,13 +175,15 @@ const DashboardContent = () => {
 
         {/* Customer Payment Reminder */}
         <Card className="rounded-lg shadow-md">
-          <CardHeader className="bg-orange-50 py-3 px-4 flex flex-row items-center justify-between rounded-t-lg"> {/* Adjusted padding and rounded corners */}
-            <CardTitle className="text-orange-700 text-lg font-semibold">Customer Payment Reminder</CardTitle> {/* Adjusted font size and weight */}
-            <Button className="bg-orange-500 hover:bg-orange-600 text-white rounded-md px-4 py-2 text-sm">+ Add Reminder</Button> {/* Adjusted button padding and text size */}
+          {/* Adjusted padding and rounded corners */}
+          <CardHeader className="bg-orange-50 py-2 px-4 flex flex-row items-center justify-between rounded-t-lg">
+            {/* Adjusted font size and weight */}
+            <CardTitle className="text-orange-700 text-base font-semibold">Customer Payment Reminder</CardTitle>
+            <Button className="bg-orange-500 hover:bg-orange-600 text-white rounded-md px-4 py-2 text-sm">+ Add Reminder</Button>
           </CardHeader>
           <CardContent className="p-6">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-200"> {/* Added divide-y for horizontal lines */}
+              <table className="min-w-full divide-y divide-gray-200">
                 <thead className="bg-gray-50">
                   <tr>
                     <TableHeader title="Sr #" />
@@ -205,8 +216,10 @@ const DashboardContent = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Payables/Receivables Pie Chart */}
         <Card className="rounded-lg shadow-md">
-          <CardHeader className="bg-blue-50 py-3 px-4 rounded-t-lg"> {/* Adjusted padding and rounded corners */}
-            <CardTitle className="text-blue-700 text-lg font-semibold">Payables/Receivables</CardTitle> {/* Adjusted font size and weight */}
+          {/* Adjusted padding and rounded corners */}
+          <CardHeader className="bg-blue-50 py-2 px-4 rounded-t-lg">
+            {/* Adjusted font size and weight */}
+            <CardTitle className="text-blue-700 text-base font-semibold">Payables/Receivables</CardTitle>
           </CardHeader>
           <CardContent className="p-6">
             <ResponsiveContainer width="100%" height={300}>
@@ -242,8 +255,10 @@ const DashboardContent = () => {
 
         {/* Cash In Hand */}
         <Card className="rounded-lg shadow-md">
-          <CardHeader className="bg-blue-50 py-3 px-4 rounded-t-lg"> {/* Adjusted padding and rounded corners */}
-            <CardTitle className="text-blue-700 text-lg font-semibold">Cash In Hand</CardTitle> {/* Adjusted font size and weight */}
+          {/* Adjusted padding and rounded corners */}
+          <CardHeader className="bg-blue-50 py-2 px-4 rounded-t-lg">
+            {/* Adjusted font size and weight */}
+            <CardTitle className="text-blue-700 text-base font-semibold">Cash In Hand</CardTitle>
           </CardHeader>
           <CardContent className="p-6">
             <div className="space-y-5"> {/* Increased space-y for more vertical spacing */}
@@ -269,8 +284,9 @@ const DashboardContent = () => {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Vendor Payment Reminder Card */}
         <Card className="rounded-lg shadow-md">
-          <CardHeader className="bg-orange-50 py-3 px-4 flex flex-row items-center justify-between rounded-t-lg">
-            <CardTitle className="text-orange-700 text-lg font-semibold">Vendor Payment Reminder</CardTitle>
+          {/* Adjusted padding and rounded corners */}
+          <CardHeader className="bg-orange-50 py-2 px-4 flex flex-row items-center justify-between rounded-t-lg">
+            <CardTitle className="text-orange-700 text-base font-semibold">Vendor Payment Reminder</CardTitle>
             <Button className="bg-orange-500 hover:bg-orange-600 text-white rounded-md px-4 py-2 text-sm flex items-center">
               <Plus className="w-4 h-4 mr-1" /> Add Reminder
             </Button>
@@ -332,8 +348,10 @@ const DashboardContent = () => {
 
         {/* Finished Goods Stock Alert Card */}
         <Card className="rounded-lg shadow-md">
-          <CardHeader className="bg-orange-50 py-3 px-4 rounded-t-lg">
-            <CardTitle className="text-orange-700 text-lg font-semibold">Finished Goods Stock Alert</CardTitle>
+          {/* Adjusted padding and rounded corners */}
+          <CardHeader className="bg-orange-50 py-2 px-4 rounded-t-lg">
+            {/* Adjusted font size and weight */}
+            <CardTitle className="text-orange-700 text-base font-semibold">Finished Goods Stock Alert</CardTitle>
           </CardHeader>
           <CardContent className="p-6">
             <div className="overflow-x-auto">
@@ -365,8 +383,10 @@ const DashboardContent = () => {
 
         {/* Last Order Reminder Card */}
         <Card className="rounded-lg shadow-md">
-          <CardHeader className="bg-blue-50 py-3 px-4 rounded-t-lg">
-            <CardTitle className="text-blue-700 text-lg font-semibold">Last Order Reminder</CardTitle>
+          {/* Adjusted padding and rounded corners */}
+          <CardHeader className="bg-blue-50 py-2 px-4 rounded-t-lg">
+            {/* Adjusted font size and weight */}
+            <CardTitle className="text-blue-700 text-base font-semibold">Last Order Reminder</CardTitle>
           </CardHeader>
           <CardContent className="p-6">
             <div className="flex justify-between items-center mb-4">
@@ -438,9 +458,6 @@ const DashboardContent = () => {
                 <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">2</Button>
                 <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">3</Button>
                 <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">4</Button>
-                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">5</Button>
-                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">...</Button>
-                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">9</Button>
                 <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">Next</Button>
               </div>
             </div>
@@ -449,8 +466,9 @@ const DashboardContent = () => {
 
         {/* Purchase Request Card */}
         <Card className="rounded-lg shadow-md">
-          <CardHeader className="bg-orange-50 py-3 px-4 flex flex-row items-center justify-between rounded-t-lg">
-            <CardTitle className="text-orange-700 text-lg font-semibold">Purchase Request</CardTitle>
+          {/* Adjusted padding and rounded corners */}
+          <CardHeader className="bg-orange-50 py-2 px-4 flex flex-row items-center justify-between rounded-t-lg">
+            <CardTitle className="text-orange-700 text-base font-semibold">Purchase Request</CardTitle>
             <Button className="bg-orange-500 hover:bg-orange-600 text-white rounded-md px-4 py-2 text-sm flex items-center">
               <Plus className="w-4 h-4 mr-1" /> Add Request
             </Button>
