@@ -15,20 +15,26 @@ interface MenuItem {
 }
 
 const menuItems: MenuItem[] = [
-  { title: 'ACADEMIC', children: ['Students', 'Classes', 'Subjects', 'Exams'] },
-  { title: 'ACADEMIC SETUP', children: ['School Setup', 'Grade Setup', 'Subject Setup'] },
-  { title: 'ACCOUNTS', children: ['Chart of Accounts', 'Transactions', 'Reports'] },
-  { title: 'ASSET MANAGEMENT', children: ['Assets', 'Maintenance', 'Depreciation'] },
-  { title: 'ATTENDANCE', children: ['Student Attendance', 'Staff Attendance', 'Reports'] },
-  { title: 'CRM', children: ['Customers', 'Leads', 'Opportunities'] },
-  { title: 'DASHBOARD' },
-  { title: 'EMPLOYEE SELF SERVICE', children: ['Profile', 'Leave Request', 'Payslip'] },
-  { title: 'FEEDBACK', children: ['Student Feedback', 'Parent Feedback', 'Staff Feedback'] },
-  { title: 'FRONT OFFICE', children: ['Reception', 'Visitors', 'Appointments'] },
-  { title: 'HRIS', children: ['Employees', 'Departments', 'Positions'] },
-  { title: 'HRIS SETUP', children: ['Employee Setup', 'Department Setup', 'Position Setup'] },
-  { title: 'INVENTORY', children: ['Items', 'Stock', 'Movements'] },
-  { title: 'INVENTORY SETUP', children: ['Categories', 'Units', 'Locations'] },
+  { title: 'ACADEMIC', children: ['Subjects'] },
+  { title: 'ACADEMIC SETUP', children: ['Program Type', 'Academic Program', 'Class', 'Section'] },
+  { title: 'ACCOUNTS', children: ['Cutomer Payment', 'Vendor Payment', 'Account Group', 'Account Nature','Chart of Account', 'Journal Voucher', 'Employee Payment', 'Ledger Enteries', 'Cash Payment Voucher', 'Cash Receipt Voucher', 'Bank Payment Voucher', 'Bank Receipt Voucher', 'Naration', 'Voucher Type'] },
+  { title: 'ASSET MANAGEMENT', children: ['Asset Type', 'Asset Status', 'Asset Location', 'Asset Sub Type'] },
+  { title: 'ATTENDANCE', children: ['Holiday', 'Leave Type', 'Shift', 'Employee Shift'] },
+  { title: 'CRM', children: ['Lead Type', 'Lead Source', 'Lead Status', 'Leads Management'] },
+  { title: 'DASHBOARD', children: ['Admin Dashboard', 'POS Dashboard', 'Production Dashboard', 'Factory Dashboard', 'Store Dashboard'] },
+  { title: 'EMPLOYEE SELF SERVICE', children: ['Loan Request', 'Expense Request', 'Leave Request'] },
+  { title: 'FEEDBACK', children: ['Feedback Type', 'Feedback Source'] },
+  { title: 'FRONT OFFICE', children: ['Call Type', 'Visitor Purpose', 'Visitor Book', 'Call Log','Postal Dispatch','Postal Receive', 'Admission Enquiry', 'Admission Enquiry Source', 'Admission Enquiry Reference'] },
+  { title: 'HRIS', children: ['Employee'] },
+  { title: 'HRIS SETUP', children: ['Department', 'Groups', 'Designation', 'HR Document Type', 'HR Document Status', 'Nationality', 'Resign Reason', 'Institute', 'Religion', 'Industry', 'Interest', 'Skill', 'Relations', 'Grades', 'Profession', 'Employee Type'] },
+  { title: 'INVENTORY', children: ['Credit Customer', 'Vendor', 'Product', 'Goods Receiving Notes', 'Stock Adjustment', 'Purchase Order', 'Product Search', 'Monthly Stock Adjustment', 'Gate Pass', 'price List', 'Store Requisition', 'Store Requisition Issue', 'Outward Gate Pass', 'Inward Gate Pass', 'Sale Order', 'Demand Note', 'Purchase Request'] },
+  { title: 'INVENTORY SETUP', children: ['Category', 'Brand', 'Unit', 'Attribute', 'Payement Method', 'Product Type', 'Vehicle', 'Shades', 'Packing'] },
+  { title: 'PAYROLL', children: ['Employee Weekly Payement', 'Employee Advance Payement', 'Alllowance', 'Deduction', 'Employee Allowance', 'Employee Deduction', 'Loan Type', 'Income Tax Slab']},
+  {title: 'POINT OF SALE', children: ['Expense Type', 'Daily Store Expense', 'Customer Invoice', 'Reports', 'Credit Sale', 'Return Sale', 'Performa Invoice', 'Delivery Order', 'Scrap Sale Type', 'Scrap Sale', 'POS Stock Adjustment', 'Bank Cash Deposit']},
+  {title: 'PRODUCTION', children: ['Production Order', 'Bill of Material']},
+  {title: 'PROPERTY MANAGEMENT', children: ['Property Categeroy', 'Property Type', 'Property Status', 'Street', 'Ploat/Flat', 'Ploat/Flat Code', 'Plot/Flat Nature', 'Block/Portion', 'Sector/Unit', 'Member Status']},
+  {title: 'SECURITY', children: ['Forms', 'Role', 'Users', 'Module']},
+  {title: 'SETTINGS', children: ['POS Settings', 'Branch', 'Tax Rate', 'Warehouse', 'Manage Banks', 'Bank Branches', 'Country', 'Payment Terms', 'Year', 'Month', 'Fort Night', 'Week', 'Gate Pass Type', 'Notification Type']}
 ];
 
 const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
