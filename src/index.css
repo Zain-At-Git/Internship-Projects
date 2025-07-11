@@ -115,9 +115,9 @@ All colors MUST be HSL.
 /* Handle */
 ::-webkit-scrollbar-thumb {
   background-color: #3B82F6; /* Blue color */
-  border-radius: 10px; /* Rounded corners for the thumb */
-  border: 2px solid transparent; /* Optional: adds a slight border, adjust if needed */
-  background-clip: padding-box; /* Ensures border doesn't cover the background */
+  border-radius: 0px; /* Explicitly set to 0px for sharp corners */
+  border: 0px solid transparent; /* Ensure no border is causing rounding */
+  background-clip: content-box; /* Ensures background is clipped to content area, no padding/border rounding */
 }
 
 /* Handle on hover */
@@ -128,7 +128,7 @@ All colors MUST be HSL.
 /* Track background */
 ::-webkit-scrollbar-track {
   background-color: #f0f0f0; /* Light gray track background */
-  border-radius: 10px;
+  border-radius: 0px; /* Explicitly set to 0px for sharp corners */
 }
 
 /* Corner (where vertical and horizontal scrollbars meet) */
