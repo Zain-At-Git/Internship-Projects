@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { ChevronDown, ChevronRight, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -10,7 +9,7 @@ interface SidebarProps {
 
 interface MenuItem {
   title: string;
-  icon?: string;
+  icon?: any; // Changed to 'any' to allow Lucide React components which might not have explicit 'className' in their direct type
   children?: string[];
 }
 
@@ -48,7 +47,7 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
   };
 
   return (
-    <div className={`bg-white border-r border-gray-200 transition-all duration-300 ${collapsed ? 'w-16' : 'w-64'}`}>
+    <div className={`bg-white border-r border-gray-200 transition-all duration-300 ${collapsed ? 'w-16' : 'w-64'} h-screen flex flex-col`}>
       <div className="p-4 border-b border-gray-200">
         <Button
           onClick={onToggle}
@@ -60,7 +59,7 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
         </Button>
       </div>
 
-      <nav className="p-2 space-y-1 overflow-y-auto h-full">
+      <nav className="p-2 space-y-1 overflow-y-auto flex-1">
         {menuItems.map((item) => (
           <div key={item.title}>
             <button
@@ -69,12 +68,25 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
                 collapsed ? 'justify-center' : ''
               }`}
             >
-              <span className={collapsed ? 'hidden' : 'truncate'}>
-                {item.title}
-              </span>
+              {!collapsed && (
+                <span className="flex items-center">
+                  <span className="truncate">{item.title}</span>
+                </span>
+              )}
+              {collapsed && (
+                <span className="flex justify-center w-full">
+                  {/* Correctly render the icon component when collapsed */}
+                  {item.icon ? (
+                    <item.icon className="w-4 h-4" />
+                  ) : (
+                    item.title.charAt(0)
+                  )}
+                </span>
+              )}
+
               {!collapsed && item.children && (
-                expandedItems[item.title] ? 
-                  <ChevronDown className="w-4 h-4" /> : 
+                expandedItems[item.title] ?
+                  <ChevronDown className="w-4 h-4" /> :
                   <ChevronRight className="w-4 h-4" />
               )}
             </button>
@@ -84,8 +96,19 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
                 {item.children.map((child) => (
                   <button
                     key={child}
-                    className="w-full text-left px-3 py-1 text-sm text-gray-600 hover:bg-gray-50 rounded-md transition-colors"
+                    // Added 'group' class to the button to enable group-hover
+                    className="w-full text-left px-3 py-1 text-sm text-gray-600 hover:bg-gray-50 rounded-md transition-colors flex items-center group"
                   >
+                    {/* Dot for subheadings (children) with conditional styling and hover effect */}
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full mr-2 transition-colors duration-150
+                        ${expandedItems[item.title]
+                          ? 'border border-blue-500 bg-transparent' // Empty when parent expanded
+                          : 'bg-blue-500' // Filled when parent collapsed
+                        }
+                        group-hover:bg-blue-500 group-hover:border-blue-500` // Always filled on hover
+                      }
+                    ></span>
                     {child}
                   </button>
                 ))}
