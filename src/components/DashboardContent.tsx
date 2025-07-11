@@ -1,7 +1,7 @@
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, LineChart, Line, PieChart, Pie, Cell } from 'recharts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Monitor, FileText, ShoppingCart, Book, Package, Users, TrendingUp, DollarSign } from 'lucide-react';
+import { Monitor, FileText, ShoppingCart, Book, Package, Users, TrendingUp, DollarSign, ChevronUp, ChevronDown, Plus, Settings } from 'lucide-react'; // Added Plus and Settings for new cards
 
 const dailySalesData = [
   { date: '17/06', sales: 0 },
@@ -53,8 +53,20 @@ const moduleCards = [
 ];
 
 const DashboardContent = () => {
+  const TableHeader = ({ title }) => (
+    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+      <div className="flex items-center">
+        {title}
+        <div className="ml-1 flex flex-col">
+          <ChevronUp className="w-3 h-3 text-gray-400 -mb-1" />
+          <ChevronDown className="w-3 h-3 text-gray-400" />
+        </div>
+      </div>
+    </th>
+  );
+
   return (
-    <div className="space-y-6 p-6 bg-gray-50 min-h-screen font-sans">
+    <div className="space-y-6 p-2 bg-gray-50 min-h-screen font-sans">
       {/* Module Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         {moduleCards.map((card, index) => (
@@ -120,10 +132,10 @@ const DashboardContent = () => {
               <table className="min-w-full divide-y divide-gray-200"> {/* Added divide-y for horizontal lines */}
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sr #</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Pass No.</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Driver Name</th>
+                    <TableHeader title="Sr #" />
+                    <TableHeader title="Pass No." />
+                    <TableHeader title="Date" />
+                    <TableHeader title="Driver Name" />
                     <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
                   </tr>
                 </thead>
@@ -163,11 +175,11 @@ const DashboardContent = () => {
               <table className="min-w-full divide-y divide-gray-200"> {/* Added divide-y for horizontal lines */}
                 <thead className="bg-gray-50">
                   <tr>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sr #</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Customer</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Payment Date</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Payment Type</th>
-                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                    <TableHeader title="Sr #" />
+                    <TableHeader title="Customer" />
+                    <TableHeader title="Payment Date" />
+                    <TableHeader title="Payment Type" />
+                    <TableHeader title="Amount" />
                     <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
                   </tr>
                 </thead>
@@ -247,6 +259,254 @@ const DashboardContent = () => {
               <div className="flex justify-between items-center text-xl font-bold text-gray-900"> {/* Adjusted font size and color */}
                 <span>Total</span>
                 <span>20,000.00</span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+
+      {/* New Cards Section (Vendor Payment, Finished Goods, Last Order, Purchase Request) */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        {/* Vendor Payment Reminder Card */}
+        <Card className="rounded-lg shadow-md">
+          <CardHeader className="bg-orange-50 py-3 px-4 flex flex-row items-center justify-between rounded-t-lg">
+            <CardTitle className="text-orange-700 text-lg font-semibold">Vendor Payment Reminder</CardTitle>
+            <Button className="bg-orange-500 hover:bg-orange-600 text-white rounded-md px-4 py-2 text-sm flex items-center">
+              <Plus className="w-4 h-4 mr-1" /> Add Reminder
+            </Button>
+          </CardHeader>
+          <CardContent className="p-6">
+            <div className="flex justify-between items-center mb-4">
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <span>Show per page :</span>
+                <select className="border border-gray-300 rounded-md py-1 px-2">
+                  <option>5</option>
+                  <option>10</option>
+                  <option>25</option>
+                </select>
+                <span>entries</span>
+              </div>
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <span>Search:</span>
+                <input type="text" placeholder="" className="border border-gray-300 rounded-md py-1 px-3 focus:outline-none focus:ring-1 focus:ring-orange-500" />
+              </div>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <TableHeader title="Sr #" />
+                    <TableHeader title="Vendor" />
+                    <TableHeader title="Payment Date" />
+                    <TableHeader title="Payment Type" />
+                    <TableHeader title="Amount" />
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  <tr>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">1</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">Vendor A</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">24-January-2025</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">ONLINE BANK TRANSFER</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">67,856.00</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">
+                      <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white rounded-md px-3 py-1 flex items-center">
+                        <Settings className="w-4 h-4 mr-1" /> Update
+                      </Button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="flex justify-between items-center mt-4 text-sm text-gray-600">
+              <span>Showing 1 to 1 of 1 entries</span>
+              <div className="flex space-x-1">
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">Previous</Button>
+                <Button size="sm" className="bg-blue-500 text-white rounded-md px-3 py-1">1</Button>
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">Next</Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Finished Goods Stock Alert Card */}
+        <Card className="rounded-lg shadow-md">
+          <CardHeader className="bg-orange-50 py-3 px-4 rounded-t-lg">
+            <CardTitle className="text-orange-700 text-lg font-semibold">Finished Goods Stock Alert</CardTitle>
+          </CardHeader>
+          <CardContent className="p-6">
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <TableHeader title="Sr #" />
+                    <TableHeader title="Item" />
+                    <TableHeader title="Stock" />
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  <tr>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">1</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">Wire 1</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">300.00</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">
+                      <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white rounded-md px-3 py-1 flex items-center">
+                        <Settings className="w-4 h-4 mr-1" /> Manage
+                      </Button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Last Order Reminder Card */}
+        <Card className="rounded-lg shadow-md">
+          <CardHeader className="bg-blue-50 py-3 px-4 rounded-t-lg">
+            <CardTitle className="text-blue-700 text-lg font-semibold">Last Order Reminder</CardTitle>
+          </CardHeader>
+          <CardContent className="p-6">
+            <div className="flex justify-between items-center mb-4">
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <span>Show per page :</span>
+                <select className="border border-gray-300 rounded-md py-1 px-2">
+                  <option>5</option>
+                  <option>10</option>
+                  <option>25</option>
+                </select>
+                <span>entries</span>
+              </div>
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <span>Search:</span>
+                <input type="text" placeholder="" className="border border-gray-300 rounded-md py-1 px-3 focus:outline-none focus:ring-1 focus:ring-blue-500" />
+              </div>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <TableHeader title="Sr #" />
+                    <TableHeader title="Order Date" />
+                    <TableHeader title="Order No" />
+                    <TableHeader title="Customer" />
+                    <TableHeader title="Amount" />
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  <tr>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">1</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">02-October-2024</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">2024121255</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">Customer X</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">1,584,495.00</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">
+                      <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white rounded-md px-3 py-1">View</Button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">2</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">07-October-2024</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">2024121368</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">Customer Y</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">966,125.00</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">
+                      <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white rounded-md px-3 py-1">View</Button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">3</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">09-October-2024</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">2024121373</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">Customer Z</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">432,175.00</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">
+                      <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white rounded-md px-3 py-1">View</Button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="flex justify-between items-center mt-4 text-sm text-gray-600">
+              <span>Showing 1 to 5 of 41 entries</span>
+              <div className="flex space-x-1">
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">Previous</Button>
+                <Button size="sm" className="bg-blue-500 text-white rounded-md px-3 py-1">1</Button>
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">2</Button>
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">3</Button>
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">4</Button>
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">5</Button>
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">...</Button>
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">9</Button>
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">Next</Button>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Purchase Request Card */}
+        <Card className="rounded-lg shadow-md">
+          <CardHeader className="bg-orange-50 py-3 px-4 flex flex-row items-center justify-between rounded-t-lg">
+            <CardTitle className="text-orange-700 text-lg font-semibold">Purchase Request</CardTitle>
+            <Button className="bg-orange-500 hover:bg-orange-600 text-white rounded-md px-4 py-2 text-sm flex items-center">
+              <Plus className="w-4 h-4 mr-1" /> Add Request
+            </Button>
+          </CardHeader>
+          <CardContent className="p-6">
+            <div className="flex justify-between items-center mb-4">
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <span>Show per page :</span>
+                <select className="border border-gray-300 rounded-md py-1 px-2">
+                  <option>5</option>
+                  <option>10</option>
+                  <option>25</option>
+                </select>
+                <span>entries</span>
+              </div>
+              <div className="flex items-center space-x-2 text-sm text-gray-600">
+                <span>Search:</span>
+                <input type="text" placeholder="" className="border border-gray-300 rounded-md py-1 px-3 focus:outline-none focus:ring-1 focus:ring-orange-500" />
+              </div>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="min-w-full divide-y divide-gray-200">
+                <thead className="bg-gray-50">
+                  <tr>
+                    <TableHeader title="Sr #" />
+                    <TableHeader title="Request Date" />
+                    <TableHeader title="Request By" />
+                    <TableHeader title="Department" />
+                    <TableHeader title="Request Status" />
+                    <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="bg-white divide-y divide-gray-200">
+                  <tr>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">1</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">13-March-2025</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">Test</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">IT</td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">
+                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                        Pending
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 whitespace-nowrap text-sm text-gray-800">
+                      <Button size="sm" className="bg-blue-500 hover:bg-blue-600 text-white rounded-md px-3 py-1">View</Button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div className="flex justify-between items-center mt-4 text-sm text-gray-600">
+              <span>Showing 1 to 1 of 1 entries</span>
+              <div className="flex space-x-1">
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">Previous</Button>
+                <Button size="sm" className="bg-blue-500 text-white rounded-md px-3 py-1">1</Button>
+                <Button size="sm" variant="outline" className="text-gray-600 border-gray-300 rounded-md px-3 py-1">Next</Button>
               </div>
             </div>
           </CardContent>
