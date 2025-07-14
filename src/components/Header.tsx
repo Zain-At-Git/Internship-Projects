@@ -1,11 +1,21 @@
 import { Button } from '@/components/ui/button';
 import { Search, Bell } from 'lucide-react';
+import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
+import { logout } from '../store/slices/authSlice';
 
 interface HeaderProps {
   onLogout: () => void;
 }
 
 const Header = ({ onLogout }: HeaderProps) => {
+  const dispatch = useAppDispatch();
+  const { user } = useAppSelector((state) => state.auth);
+
+  const handleLogout = () => {
+    dispatch(logout());
+    onLogout();
+  };
+
   return (
     <header className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between">
       <div className="flex items-center">
@@ -30,11 +40,17 @@ const Header = ({ onLogout }: HeaderProps) => {
         </div>
 
         <Button
-          onClick={onLogout}
+          onClick={handleLogout}
           className="bg-orange-500 hover:bg-orange-600 text-white"
         >
           Logout
         </Button>
+        
+        {user && (
+          <span className="text-sm text-gray-600 ml-2">
+            Welcome, {user.username}
+          </span>
+        )}
       </div>
     </header>
   );

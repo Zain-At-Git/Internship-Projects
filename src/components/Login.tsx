@@ -2,52 +2,37 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
+import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
+import { loginUser, clearError } from '../store/slices/authSlice';
+import { useEffect } from 'react';
 
 interface LoginProps {
   onLogin: () => void;
 }
 
 const Login = ({ onLogin }: LoginProps) => {
+  const dispatch = useAppDispatch();
+  const { isLoading, error, isAuthenticated } = useAppSelector((state) => state.auth);
+  
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
-  const [loading, setLoading] = useState(false); 
-  const [error, setError] = useState<string | null>(null); 
+
+  // Clear any previous errors when component mounts
+  useEffect(() => {
+    dispatch(clearError());
+  }, [dispatch]);
+
+  // Handle successful authentication
+  useEffect(() => {
+    if (isAuthenticated) {
+      onLogin();
+    }
+  }, [isAuthenticated, onLogin]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true); 
-    setError(null); 
-
-    const loginApiUrl = 'https://demo.algosofttech.com/api/userlogin';
-
-    try {
-      const response = await fetch(loginApiUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          username: username,
-          password: password,
-        }),
-      });
-
-      const result = await response.json();
-
-      if (response.ok && result.success) { 
-        console.log('Login successful:', result);
-        onLogin(); 
-      } else {
-        console.error('Login failed:', result.message || 'Unknown error');
-        setError(result.message || 'Login failed. Please check your credentials.');
-      }
-    } catch (err) {
-      console.error('Network error or API call failed:', err);
-      setError('Network error. Please try again later.');
-    } finally {
-      setLoading(false); 
-    }
+    dispatch(loginUser({ username, password }));
   };
 
   return (
@@ -133,7 +118,7 @@ const Login = ({ onLogin }: LoginProps) => {
               </div>
 
               {/* Loading and Error Messages */}
-              {loading && (
+              {isLoading && (
                 <div className="text-center text-blue-600 text-sm">
                   Logging in...
                 </div>
@@ -147,9 +132,9 @@ const Login = ({ onLogin }: LoginProps) => {
               <Button
                 type="submit"
                 className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 text-lg font-semibold rounded-md shadow-md hover:shadow-lg transition-all duration-200"
-                disabled={loading} 
+                disabled={isLoading} 
               >
-                {loading ? 'Signing in...' : 'Sign in'}
+                {isLoading ? 'Signing in...' : 'Sign in'}
               </Button>
             </form>
           </div>
