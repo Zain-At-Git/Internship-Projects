@@ -1,6 +1,23 @@
-import { useState } from 'react';
-import { ChevronDown, ChevronRight, Menu } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState, useRef, useEffect } from 'react';
+import { ChevronDown, ChevronRight, Menu } from 'lucide-react'; // Assuming lucide-react is available
+
+// Re-implementing a simple Button component using Tailwind CSS for self-containment
+// If you have shadcn/ui setup, you can remove this and uncomment your original import
+const Button = ({ onClick, variant, size, className, children }) => {
+  // Removed 'justify-center' from baseClasses to allow 'justify-start' to override easily
+  let baseClasses = "inline-flex items-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
+  if (variant === "ghost") {
+    baseClasses += " hover:bg-gray-100 hover:text-gray-900";
+  }
+  if (size === "sm") {
+    baseClasses += " h-8 px-3";
+  }
+  return (
+    <button onClick={onClick} className={`${baseClasses} ${className}`}>
+      {children}
+    </button>
+  );
+};
 
 interface SidebarProps {
   collapsed: boolean;
@@ -9,7 +26,7 @@ interface SidebarProps {
 
 interface MenuItem {
   title: string;
-  icon?: any; 
+  icon?: any; // Lucide icon component
   children?: string[];
 }
 
@@ -37,13 +54,16 @@ const menuItems: MenuItem[] = [
 ];
 
 const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
-  const [expandedItems, setExpandedItems] = useState<Record<string, boolean>>({});
+  // State to keep track of the currently expanded item's title
+  const [expandedItem, setExpandedItem] = useState<string | null>(null);
+
+  // Ref to measure the height of the dropdown content for smooth transition
+  const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   const toggleExpanded = (title: string) => {
-    setExpandedItems(prev => ({
-      ...prev,
-      [title]: !prev[title]
-    }));
+    // If the clicked item is already expanded, collapse it.
+    // Otherwise, expand the clicked item and collapse any other expanded item.
+    setExpandedItem(prev => (prev === title ? null : title));
   };
 
   return (
@@ -53,66 +73,73 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
           onClick={onToggle}
           variant="ghost"
           size="sm"
-          className="w-full justify-start"
+          className="w-full justify-start" // This ensures the icon is at the start
         >
           <Menu className="w-4 h-4" />
         </Button>
       </div>
 
       <nav className="p-2 space-y-1 overflow-y-auto flex-1">
-        {menuItems.map((item) => (
-          <div key={item.title}>
-            <button
-              onClick={() => item.children && toggleExpanded(item.title)}
-              className={`w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-md transition-colors ${
-                collapsed ? 'justify-center' : ''
-              }`}
-            >
-              {!collapsed && (
-                <span className="flex items-center">
-                  <span className="truncate">{item.title}</span>
-                </span>
-              )}
-              {collapsed && (
-                <span className="flex justify-center w-full">
-                  {item.icon ? (
-                    <item.icon className="w-4 h-4" />
-                  ) : (
-                    item.title.charAt(0)
-                  )}
-                </span>
-              )}
+        {menuItems.map((item) => {
+          const isExpanded = expandedItem === item.title;
+          return (
+            <div key={item.title}>
+              <button
+                onClick={() => item.children && toggleExpanded(item.title)}
+                className={`w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-md transition-colors ${
+                  collapsed ? 'justify-center' : ''
+                }`}
+              >
+                {!collapsed && (
+                  <span className="flex items-center">
+                    <span className="truncate">{item.title}</span>
+                  </span>
+                )}
+                {collapsed && (
+                  <span className="flex justify-center w-full">
+                    {item.icon ? (
+                      <item.icon className="w-4 h-4" />
+                    ) : (
+                      // Fallback for collapsed state if no icon, show first letter
+                      <span className="text-xs font-semibold">{item.title.charAt(0)}</span>
+                    )}
+                  </span>
+                )}
 
-              {!collapsed && item.children && (
-                expandedItems[item.title] ?
-                  <ChevronDown className="w-4 h-4" /> :
-                  <ChevronRight className="w-4 h-4" />
-              )}
-            </button>
+                {!collapsed && item.children && (
+                  isExpanded ?
+                    <ChevronDown className="w-4 h-4 transition-transform duration-300" /> :
+                    <ChevronRight className="w-4 h-4 transition-transform duration-300" />
+                )}
+              </button>
 
-            {!collapsed && item.children && expandedItems[item.title] && (
-              <div className="ml-4 space-y-1">
-                {item.children.map((child) => (
-                  <button
-                    key={child}
-                    className="w-full text-left px-3 py-1 text-sm text-gray-600 hover:bg-gray-50 rounded-md transition-colors flex items-center group"
-                  >
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full mr-2 transition-colors duration-150
-                        ${expandedItems[item.title]
-                          ? 'border border-blue-500 bg-transparent' 
-                          : 'bg-blue-500' 
-                        }
-                        group-hover:bg-blue-500 group-hover:border-blue-500` 
-                      }
-                    ></span>
-                    {child}
-                  </button>
-                ))}
+              {/* Dropdown content with smooth transition */}
+              <div
+                style={{
+                  maxHeight: isExpanded ? (contentRefs.current[item.title]?.scrollHeight || 0) + 'px' : '0px',
+                  overflow: 'hidden',
+                  transition: 'max-height 0.3s ease-in-out', // Smooth transition
+                }}
+                ref={el => contentRefs.current[item.title] = el}
+              >
+                {!collapsed && item.children && (
+                  <div className="ml-4 space-y-1 py-1"> {/* Added py-1 for spacing */}
+                    {item.children.map((child) => (
+                      <button
+                        key={child}
+                        className="w-full text-left px-3 py-1 text-sm text-gray-600 hover:bg-gray-50 rounded-md transition-colors flex items-center group"
+                      >
+                        {/* Simplified bullet point for sub-items */}
+                        <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mr-2 group-hover:bg-blue-600 transition-colors duration-150"></span>
+                        {child}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </nav>
     </div>
   );
