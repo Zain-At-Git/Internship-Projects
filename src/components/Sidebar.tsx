@@ -9,7 +9,7 @@ interface SidebarProps {
 
 interface MenuItem {
   title: string;
-  icon?: any; // Changed to 'any' to allow Lucide React components which might not have explicit 'className' in their direct type
+  icon?: any; 
   children?: string[];
 }
 
@@ -75,7 +75,6 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
               )}
               {collapsed && (
                 <span className="flex justify-center w-full">
-                  {/* Correctly render the icon component when collapsed */}
                   {item.icon ? (
                     <item.icon className="w-4 h-4" />
                   ) : (
@@ -96,17 +95,15 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
                 {item.children.map((child) => (
                   <button
                     key={child}
-                    // Added 'group' class to the button to enable group-hover
                     className="w-full text-left px-3 py-1 text-sm text-gray-600 hover:bg-gray-50 rounded-md transition-colors flex items-center group"
                   >
-                    {/* Dot for subheadings (children) with conditional styling and hover effect */}
                     <span
                       className={`w-1.5 h-1.5 rounded-full mr-2 transition-colors duration-150
                         ${expandedItems[item.title]
-                          ? 'border border-blue-500 bg-transparent' // Empty when parent expanded
-                          : 'bg-blue-500' // Filled when parent collapsed
+                          ? 'border border-blue-500 bg-transparent' 
+                          : 'bg-blue-500' 
                         }
-                        group-hover:bg-blue-500 group-hover:border-blue-500` // Always filled on hover
+                        group-hover:bg-blue-500 group-hover:border-blue-500` 
                       }
                     ></span>
                     {child}
