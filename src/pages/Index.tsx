@@ -1,9 +1,23 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Login from '@/components/Login';
 import Dashboard from '@/components/Dashboard';
+import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
+import { restoreSession } from '../store/slices/authSlice';
 
 const Index = () => {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const dispatch = useAppDispatch();
+  const { isAuthenticated } = useAppSelector((state) => state.auth);
+  const [isLoggedIn, setIsLoggedIn] = useState(isAuthenticated);
+
+  // Restore session on component mount
+  useEffect(() => {
+    dispatch(restoreSession());
+  }, [dispatch]);
+
+  // Update local state when Redux auth state changes
+  useEffect(() => {
+    setIsLoggedIn(isAuthenticated);
+  }, [isAuthenticated]);
 
   const handleLogin = () => {
     setIsLoggedIn(true);
