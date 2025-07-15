@@ -11,12 +11,12 @@ const Login = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
   const { isLoading, error, isAuthenticated, successMessage } = useAppSelector((state) => state.auth);
-  
+
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
 
-  // Clear any previous errors when component mounts
+  // Clear any previous errors or messages when component mounts
   useEffect(() => {
     dispatch(clearMessages());
   }, [dispatch]);
@@ -26,21 +26,28 @@ const Login = () => {
     if (successMessage) {
       toast({
         description: "Login successful! Welcome back.",
-        duration: 5000,
+        variant: "success",
+        duration: 2000,
       });
+      // Clear the success message immediately after showing the toast
+      dispatch(clearMessages());
     }
-  }, [successMessage]);
+  }, [successMessage, dispatch]);
 
-  // Show error toast when login fails
+  // Show error toast when login fails and clear it immediately
   useEffect(() => {
     if (error) {
       toast({
         description: error,
         variant: "destructive",
-        duration: 7000,
+        duration: 2000,
       });
+      // Clear the error message immediately after showing the toast
+      // This is crucial to prevent the toast from reappearing on re-renders
+      // or staying "stuck" if the error state isn't naturally cleared by another action.
+      dispatch(clearMessages());
     }
-  }, [error]);
+  }, [error, dispatch]); // Depend on 'error' and 'dispatch'
 
   // Handle successful authentication - redirect to dashboard
   useEffect(() => {
@@ -51,6 +58,7 @@ const Login = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    // Dispatch loginUser; the thunk will handle setting error/success
     dispatch(loginUser({ username, password }));
   };
 
@@ -136,8 +144,8 @@ const Login = () => {
                 </label>
               </div>
 
-              {/* Loading and Error Messages */}
-              {isLoading && (
+              {/* These loading/error messages are now redundant if using toasts for feedback */}
+              {/* {isLoading && (
                 <div className="text-center text-blue-600 text-sm">
                   Logging in...
                 </div>
@@ -146,12 +154,12 @@ const Login = () => {
                 <div className="text-center text-red-600 text-sm">
                   {error}
                 </div>
-              )}
+              )} */}
 
               <Button
                 type="submit"
                 className="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 text-lg font-semibold rounded-md shadow-md hover:shadow-lg transition-all duration-200"
-                disabled={isLoading} 
+                disabled={isLoading}
               >
                 {isLoading ? 'Signing in...' : 'Sign in'}
               </Button>

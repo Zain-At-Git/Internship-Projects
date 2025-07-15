@@ -24,21 +24,20 @@ const Dashboard = () => {
     if (isAuthenticated && successMessage) {
       toast({
         description: `Welcome back, ${user?.username}!`,
-        duration: 5000,
+        variant: "success",
+        duration: 2000, // Changed duration to 2 seconds
       });
       // Clear the success message after showing it
-      setTimeout(() => {
-        dispatch(clearMessages());
-      }, 100);
+      dispatch(clearMessages());
     }
-  }
-  )
+  }, [isAuthenticated, successMessage, user, dispatch]);
 
   const handleLogout = () => {
     toast({
       title: "Logged Out",
       description: "You have been successfully logged out.",
-      duration: 3000,
+      variant: "default",
+      duration: 2000, // Changed duration to 2 seconds
     });
     dispatch(logout());
     navigate('/login', { replace: true });
