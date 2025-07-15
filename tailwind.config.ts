@@ -19,6 +19,8 @@ export default {
 		},
 		extend: {
 			colors: {
+				'custom-red': '#ea5455', 
+				'custom-green': '#28c76f',
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

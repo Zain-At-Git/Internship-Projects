@@ -7,6 +7,8 @@ import { Provider } from 'react-redux';
 import { store } from './store/store';
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
+import SubjectsPage from "./pages/SubjectsPage";
+import AcademicSubjectCreatePage from "./pages/AcademicSubjectCreatePage"; // <-- Import the new page
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFound";
 
@@ -21,6 +23,8 @@ const App = () => (
             <Routes>
               <Route path="/login" element={<Login />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/subjects" element={<SubjectsPage />} />
+              <Route path="/subjects/create" element={<AcademicSubjectCreatePage />} /> {/* <-- Add this new route */}
               <Route path="/" element={<Login />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
