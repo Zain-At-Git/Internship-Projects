@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Search, Bell } from 'lucide-react';
+import { Search, Bell, Home, LogOut, LayoutDashboard } from 'lucide-react'; // Import new icons
 import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
 import { logout } from '../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
-import { Link, useNavigate } from 'react-router-dom'; 
+import { Link, useNavigate } from 'react-router-dom';
 
 interface HeaderProps {
   onLogout: () => void;
@@ -16,24 +16,25 @@ const Header = ({ onLogout }: HeaderProps) => {
   const { user } = useAppSelector((state) => state.auth);
 
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null); 
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   const handleLogout = () => {
     toast({
       description: "You have been successfully logged out.",
       duration: 2000,
-      variant: "default", 
+      variant: "default",
     });
     dispatch(logout());
     onLogout();
-    setDropdownOpen(false); 
+    setDropdownOpen(false);
   };
 
   const handleDashboardClick = () => {
     navigate('/dashboard');
-    setDropdownOpen(false); 
+    setDropdownOpen(false);
   };
 
+  // Close dropdown when clicking outside
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -70,45 +71,49 @@ const Header = ({ onLogout }: HeaderProps) => {
           </span>
         </div>
 
-        <div className="relative" ref={dropdownRef}> 
+        {/* User Dropdown */}
+        <div className="relative" ref={dropdownRef}>
           <button
             type="button"
             className="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
             id="user-menu-button"
             aria-expanded={dropdownOpen}
             data-dropdown-toggle="user-dropdown"
-            onClick={() => setDropdownOpen(!dropdownOpen)} 
+            onClick={() => setDropdownOpen(!dropdownOpen)}
           >
             <span className="sr-only">Open user menu</span>
             <img className="w-9 h-9 rounded-full" src="./woman-7062133_1280.png" alt="user photo" />
           </button>
 
-          {dropdownOpen && ( 
+          {/* Dropdown menu */}
+          {dropdownOpen && (
             <div
               className="absolute right-0 mt-2 w-48 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-lg dark:bg-gray-700 dark:divide-gray-600"
-              id="user-dropdown-menu" 
+              id="user-dropdown-menu"
             >
               <div className="px-4 py-3">
                 <span className="block text-sm text-gray-900 dark:text-white">
-                  {user?.username || 'Guest'} 
+                  {user?.username || 'Guest'}
                 </span>
               </div>
               <ul className="py-2" aria-labelledby="user-menu-button">
                 <li>
                   <a
-                    href="#" 
+                    href="#"
                     onClick={handleDashboardClick}
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                    className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                   >
+                    <LayoutDashboard className="mr-2 h-4 w-4" /> {/* Dashboard Icon */}
                     Dashboard
                   </a>
                 </li>
                 <li>
                   <a
-                    href="#" 
+                    href="#"
                     onClick={handleLogout}
-                    className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                    className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                   >
+                    <LogOut className="mr-2 h-4 w-4" /> {/* Logout Icon */}
                     Sign out
                   </a>
                 </li>
