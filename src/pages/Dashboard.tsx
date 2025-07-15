@@ -13,7 +13,6 @@ const Dashboard = () => {
   const { isAuthenticated, successMessage, user } = useAppSelector((state) => state.auth);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
-  // Redirect to login if not authenticated
   useEffect(() => {
     if (!isAuthenticated) {
       navigate('/login', { replace: true });
