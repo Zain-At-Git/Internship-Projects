@@ -4,12 +4,13 @@ import Sidebar from '@/components/Sidebar';
 import DashboardContent from '@/components/DashboardContent';
 import Header from '@/components/Header';
 import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { logout } from '../store/slices/authSlice';
+import { logout, clearMessages } from '../store/slices/authSlice';
+import { toast } from '@/hooks/use-toast';
 
 const Dashboard = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { isAuthenticated } = useAppSelector((state) => state.auth);
+  const { isAuthenticated, successMessage } = useAppSelector((state) => state.auth);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   // Redirect to login if not authenticated
@@ -19,7 +20,27 @@ const Dashboard = () => {
     }
   }, [isAuthenticated, navigate]);
 
+  // Show success message when user first enters dashboard
+  useEffect(() => {
+    if (isAuthenticated && successMessage) {
+      toast({
+        title: "Welcome!",
+        description: successMessage,
+        duration: 5000,
+      });
+      // Clear the success message after showing it
+      setTimeout(() => {
+        dispatch(clearMessages());
+      }, 100);
+    }
+  }, [isAuthenticated, successMessage, dispatch]);
+
   const handleLogout = () => {
+    toast({
+      title: "Logged Out",
+      description: "You have been successfully logged out.",
+      duration: 3000,
+    });
     dispatch(logout());
     navigate('/login', { replace: true });
   };
