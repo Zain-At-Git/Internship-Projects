@@ -10,9 +10,8 @@ import Dashboard from "./pages/Dashboard";
 import SubjectsPage from "./pages/SubjectsPage";
 import AcademicSubjectCreatePage from "./pages/AcademicSubjectCreatePage";
 
-// --- New Imports for Program Type Pages ---
-import ProgramTypesPage from "./pages/ProgramTypesPage"; // Your list page for Program Types
-import ProgramTypeCreatePage from "./pages/ProgramTypeCreatePage"; // Your create page for Program Types
+import ProgramTypesPage from "./pages/ProgramTypesPage"; 
+import ProgramTypeCreatePage from "./pages/ProgramTypeCreatePage"; 
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFound";
@@ -29,12 +28,11 @@ const App = () => (
               <Route path="/login" element={<Login />} />
               <Route path="/dashboard" element={<Dashboard />} />
 
-              {/* Academic Subjects Routes (Existing) */}
+              <Route path="/admindashboard" element={<Dashboard />} />
+
               <Route path="/subjects" element={<SubjectsPage />} />
               <Route path="/subjects/create" element={<AcademicSubjectCreatePage />} />
 
-              {/* Program Type Routes (Newly Integrated) */}
-              {/* This path matches what the sidebar generates for "Program Type" -> /programtype */}
               <Route path="/programtype" element={<ProgramTypesPage />} />
               {/* This path is for creating a new Program Type */}
               <Route path="/programtype/create" element={<ProgramTypeCreatePage />} />
