@@ -32,6 +32,8 @@ const Dashboard = () => {
         dispatch(clearMessages());
       }, 100);
     }
+  }
+  )
 
   const handleLogout = () => {
     toast({
