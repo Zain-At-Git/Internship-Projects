@@ -70,8 +70,7 @@ const Header = ({ onLogout }: HeaderProps) => {
           </span>
         </div>
 
-        {/* User Dropdown */}
-        <div className="relative" ref={dropdownRef}> {/* Attach ref here */}
+        <div className="relative" ref={dropdownRef}> 
           <button
             type="button"
             className="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
@@ -84,7 +83,6 @@ const Header = ({ onLogout }: HeaderProps) => {
             <img className="w-9 h-9 rounded-full" src="./woman-7062133_1280.png" alt="user photo" />
           </button>
 
-          {/* Dropdown menu */}
           {dropdownOpen && ( 
             <div
               className="absolute right-0 mt-2 w-48 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-lg dark:bg-gray-700 dark:divide-gray-600"
