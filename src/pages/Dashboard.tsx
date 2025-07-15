@@ -10,7 +10,7 @@ import { toast } from '@/hooks/use-toast';
 const Dashboard = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { isAuthenticated, successMessage } = useAppSelector((state) => state.auth);
+  const { isAuthenticated, successMessage, user } = useAppSelector((state) => state.auth);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   // Redirect to login if not authenticated
