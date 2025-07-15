@@ -10,6 +10,7 @@ interface AuthState {
   isAuthenticated: boolean;
   isLoading: boolean;
   error: string | null;
+  successMessage: string | null;
 }
 
 const initialState: AuthState = {
@@ -17,6 +18,7 @@ const initialState: AuthState = {
   isAuthenticated: false,
   isLoading: false,
   error: null,
+  successMessage: null,
 };
 
 // Async thunk for login
@@ -55,10 +57,18 @@ const authSlice = createSlice({
       state.user = null;
       state.isAuthenticated = false;
       state.error = null;
+      state.successMessage = null;
       localStorage.removeItem('user');
     },
     clearError: (state) => {
       state.error = null;
+    },
+    clearSuccess: (state) => {
+      state.successMessage = null;
+    },
+    clearMessages: (state) => {
+      state.error = null;
+      state.successMessage = null;
     },
     // Action to restore user session from localStorage
     restoreSession: (state) => {
@@ -74,19 +84,22 @@ const authSlice = createSlice({
       .addCase(loginUser.pending, (state) => {
         state.isLoading = true;
         state.error = null;
+        state.successMessage = null;
       })
       .addCase(loginUser.fulfilled, (state, action: PayloadAction<User>) => {
         state.isLoading = false;
         state.user = action.payload;
         state.isAuthenticated = true;
         state.error = null;
+        state.successMessage = `Welcome back, ${action.payload.username}! Login successful.`;
       })
       .addCase(loginUser.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload as string;
+        state.successMessage = null;
       });
   },
 });
 
-export const { logout, clearError, restoreSession } = authSlice.actions;
+export const { logout, clearError, clearSuccess, clearMessages, restoreSession } = authSlice.actions;
 export default authSlice.reducer;

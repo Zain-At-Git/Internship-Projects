@@ -3,13 +3,14 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { loginUser, clearError } from '../store/slices/authSlice';
+import { loginUser, clearMessages } from '../store/slices/authSlice';
 import { useNavigate } from 'react-router-dom';
+import { toast } from '@/hooks/use-toast';
 
 const Login = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
-  const { isLoading, error, isAuthenticated } = useAppSelector((state) => state.auth);
+  const { isLoading, error, isAuthenticated, successMessage } = useAppSelector((state) => state.auth);
   
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
@@ -17,8 +18,29 @@ const Login = () => {
 
   // Clear any previous errors when component mounts
   useEffect(() => {
-    dispatch(clearError());
+    dispatch(clearMessages());
   }, [dispatch]);
+
+  // Show success toast when login is successful
+  useEffect(() => {
+    if (successMessage) {
+      toast({
+        description: "Login successful! Welcome back.",
+        duration: 5000,
+      });
+    }
+  }, [successMessage]);
+
+  // Show error toast when login fails
+  useEffect(() => {
+    if (error) {
+      toast({
+        description: error,
+        variant: "destructive",
+        duration: 7000,
+      });
+    }
+  }, [error]);
 
   // Handle successful authentication - redirect to dashboard
   useEffect(() => {

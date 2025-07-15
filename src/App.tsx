@@ -16,8 +16,6 @@ const App = () => (
   <Provider store={store}>
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Sonner />
         <BrowserRouter>
           <ProtectedRoute>
             <Routes>
@@ -28,6 +26,8 @@ const App = () => (
             </Routes>
           </ProtectedRoute>
         </BrowserRouter>
+        <Toaster />
+        <Sonner />
       </TooltipProvider>
     </QueryClientProvider>
   </Provider>

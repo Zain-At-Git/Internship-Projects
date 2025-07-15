@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Search, Bell } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
 import { logout } from '../store/slices/authSlice';
+import { toast } from '@/hooks/use-toast';
 
 interface HeaderProps {
   onLogout: () => void;
@@ -12,6 +13,10 @@ const Header = ({ onLogout }: HeaderProps) => {
   const { user } = useAppSelector((state) => state.auth);
 
   const handleLogout = () => {
+    toast({
+      description: "You have been successfully logged out.",
+      duration: 3000,
+    });
     dispatch(logout());
     onLogout();
   };

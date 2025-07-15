@@ -27,7 +27,7 @@ export function Toaster() {
           </Toast>
         )
       })}
-      <ToastViewport />
+      <ToastViewport className="fixed top-4 left-1/2 transform -translate-x-1/2 flex flex-col-reverse p-4 sm:top-4 sm:right-auto sm:left-1/2 sm:transform sm:-translate-x-1/2 sm:flex-col md:max-w-[420px] w-full max-w-sm" />
     </ToastProvider>
   )
 }
