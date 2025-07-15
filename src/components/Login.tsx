@@ -1,17 +1,14 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
 import { loginUser, clearError } from '../store/slices/authSlice';
-import { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 
-interface LoginProps {
-  onLogin: () => void;
-}
-
-const Login = ({ onLogin }: LoginProps) => {
+const Login = () => {
   const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const { isLoading, error, isAuthenticated } = useAppSelector((state) => state.auth);
   
   const [username, setUsername] = useState('');
@@ -23,12 +20,12 @@ const Login = ({ onLogin }: LoginProps) => {
     dispatch(clearError());
   }, [dispatch]);
 
-  // Handle successful authentication
+  // Handle successful authentication - redirect to dashboard
   useEffect(() => {
     if (isAuthenticated) {
-      onLogin();
+      navigate('/dashboard', { replace: true });
     }
-  }, [isAuthenticated, onLogin]);
+  }, [isAuthenticated, navigate]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

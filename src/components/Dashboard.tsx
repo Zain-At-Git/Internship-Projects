@@ -1,20 +1,26 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Sidebar from '@/components/Sidebar';
 import DashboardContent from '@/components/DashboardContent';
 import Header from '@/components/Header';
+import { useAppDispatch } from '../hooks/useAppDispatch';
+import { logout } from '../store/slices/authSlice';
 
-interface DashboardProps {
-  onLogout: () => void;
-}
-
-const Dashboard = ({ onLogout }: DashboardProps) => {
+const Dashboard = () => {
+  const dispatch = useAppDispatch();
+  const navigate = useNavigate();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+
+  const handleLogout = () => {
+    dispatch(logout());
+    navigate('/login', { replace: true });
+  };
 
   return (
     <div className="flex h-screen bg-gray-50">
       <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
       <div className="flex-1 flex flex-col overflow-hidden">
-        <Header onLogout={onLogout} />
+        <Header onLogout={handleLogout} />
         <main className="flex-1 overflow-y-auto p-6">
           <DashboardContent />
         </main>
