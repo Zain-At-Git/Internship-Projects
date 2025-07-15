@@ -25,8 +25,7 @@ const Login = () => {
   useEffect(() => {
     if (successMessage) {
       toast({
-        title: "Login Successful",
-        description: successMessage,
+        description: "Login successful! Welcome back.",
         duration: 5000,
       });
     }
@@ -36,7 +35,6 @@ const Login = () => {
   useEffect(() => {
     if (error) {
       toast({
-        title: "Login Failed",
         description: error,
         variant: "destructive",
         duration: 7000,

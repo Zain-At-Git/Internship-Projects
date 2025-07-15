@@ -14,7 +14,6 @@ const Header = ({ onLogout }: HeaderProps) => {
 
   const handleLogout = () => {
     toast({
-      title: "Logged Out",
       description: "You have been successfully logged out.",
       duration: 3000,
     });

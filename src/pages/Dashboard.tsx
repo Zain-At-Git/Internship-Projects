@@ -24,8 +24,7 @@ const Dashboard = () => {
   useEffect(() => {
     if (isAuthenticated && successMessage) {
       toast({
-        title: "Welcome!",
-        description: successMessage,
+        description: `Welcome back, ${user?.username}!`,
         duration: 5000,
       });
       // Clear the success message after showing it
@@ -33,7 +32,6 @@ const Dashboard = () => {
         dispatch(clearMessages());
       }, 100);
     }
-  }, [isAuthenticated, successMessage, dispatch]);
 
   const handleLogout = () => {
     toast({
