@@ -25,6 +25,8 @@ import AcademicSectionCreatePage from "./pages/AcademicSectionCreatePage";
 import CustomerPaymentListPage from "./pages/CustomerPaymentListPage"; 
 import CreateCustomerPaymentPage from "./pages/CreateCustomerPaymentPage.tsx";
 
+import CustomerInvoiceListPage from "./pages/CustomerInvoiceListPage"; 
+
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFound";
 
@@ -59,6 +61,8 @@ const App = () => (
 
               <Route path="/customerpayment" element={<CustomerPaymentListPage />} /> 
               <Route path="/customerpayment/create" element={<CreateCustomerPaymentPage />} /> 
+              
+              <Route path="/customerinvoice" element={<CustomerInvoiceListPage />} /> 
 
               <Route path="/" element={<Login />} />
               <Route path="*" element={<NotFound />} />
