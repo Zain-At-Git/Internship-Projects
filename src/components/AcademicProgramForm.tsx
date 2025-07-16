@@ -5,8 +5,8 @@ interface AcademicProgramData {
     code: string;
     name: string;
     description: string;
-    programType: string; 
-    programFee: number;  
+    programType: string;
+    programFee: number;
     status: boolean;
 }
 
@@ -27,11 +27,11 @@ const programTypeOptions = [
 
 const AcademicProgramForm: React.FC<AcademicProgramFormProps> = ({ onSave, onBack }) => {
     // State variables for the form fields
-    const [code, setCode] = useState('AP-0000001'); 
+    const [code, setCode] = useState('AP-0000001');
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
-    const [programType, setProgramType] = useState(''); 
-    const [programFee, setProgramFee] = useState<number | ''>(''); 
+    const [programType, setProgramType] = useState('');
+    const [programFee, setProgramFee] = useState<number | ''>('');
     const [status, setStatus] = useState(true);
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -67,7 +67,8 @@ const AcademicProgramForm: React.FC<AcademicProgramFormProps> = ({ onSave, onBac
     };
 
     return (
-        <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '85vh' }}>
+        // Changed height from '85vh' to '100%' to match ClassForm
+        <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '100%' }}>
             <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Academic Program</h1>
 
             <form onSubmit={handleSubmit}>
@@ -124,13 +125,13 @@ const AcademicProgramForm: React.FC<AcademicProgramFormProps> = ({ onSave, onBac
                             Program Fee<span className="text-red-500">*</span>
                         </label>
                         <input
-                            type="number" 
+                            type="number"
                             id="programFee"
                             className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                             value={programFee}
                             onChange={(e) => setProgramFee(e.target.value === '' ? '' : Number(e.target.value))}
                             required
-                            min="0" 
+                            min="0"
                         />
                     </div>
                 </div>

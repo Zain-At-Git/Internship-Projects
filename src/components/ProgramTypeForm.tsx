@@ -2,16 +2,16 @@ import React, { useState } from 'react';
 
 import { toast } from '@/hooks/use-toast';
 
-interface ProgramTypeFormProps { 
-    onSave: (programType: { code: string; name: string; description: string; status: boolean }) => void; // <--- Renamed parameter in type
+interface ProgramTypeFormProps {
+    onSave: (programType: { code: string; name: string; description: string; status: boolean }) => void;
     onBack: () => void;
 }
 
-const ProgramTypeForm: React.FC<ProgramTypeFormProps> = ({ onSave, onBack }) => { 
-    const [code, setCode] = useState('PT-0000001'); // 
+const ProgramTypeForm: React.FC<ProgramTypeFormProps> = ({ onSave, onBack }) => {
+    const [code, setCode] = useState('PT-0000001');
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
-    const [status, setStatus] = useState(true); 
+    const [status, setStatus] = useState(true);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -34,8 +34,8 @@ const ProgramTypeForm: React.FC<ProgramTypeFormProps> = ({ onSave, onBack }) => 
     };
 
     return (
-      <div className="bg-white p-6 rounded-lg shadow-md w-full style={{ maxWidth: '100%' height: '100%' }}"> 
-            <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Program Type</h1> 
+        <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '100%' }}>
+            <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Program Type</h1>
 
             <form onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
@@ -113,4 +113,4 @@ const ProgramTypeForm: React.FC<ProgramTypeFormProps> = ({ onSave, onBack }) => 
     );
 };
 
-export default ProgramTypeForm; 
+export default ProgramTypeForm;
