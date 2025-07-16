@@ -31,7 +31,7 @@ const menuItems: MenuItem[] = [
   { title: 'DASHBOARD', children: ['Admin Dashboard', 'POS Dashboard', 'Production Dashboard', 'Factory Dashboard', 'Store Dashboard'] },
   { title: 'ACADEMIC', children: ['Subjects'] },
   { title: 'ACADEMIC SETUP', children: ['Program Type', 'Academic Program', 'Class', 'Section'] },
-  { title: 'ACCOUNTS', children: ['Cutomer Payment', 'Vendor Payment', 'Account Group', 'Account Nature', 'Chart of Account', 'Journal Voucher', 'Employee Payment', 'Ledger Enteries', 'Cash Payment Voucher', 'Cash Receipt Voucher', 'Bank Payment Voucher', 'Bank Receipt Voucher', 'Naration', 'Voucher Type'] },
+  { title: 'ACCOUNTS', children: ['Customer Payment', 'Vendor Payment', 'Account Group', 'Account Nature', 'Chart of Account', 'Journal Voucher', 'Employee Payment', 'Ledger Enteries', 'Cash Payment Voucher', 'Cash Receipt Voucher', 'Bank Payment Voucher', 'Bank Receipt Voucher', 'Naration', 'Voucher Type'] },
   { title: 'ASSET MANAGEMENT', children: ['Asset Type', 'Asset Status', 'Asset Location', 'Asset Sub Type'] },
   { title: 'ATTENDANCE', children: ['Holiday', 'Leave Type', 'Shift', 'Employee Shift'] },
   { title: 'CRM', children: ['Lead Type', 'Lead Source', 'Lead Status', 'Leads Management'] },

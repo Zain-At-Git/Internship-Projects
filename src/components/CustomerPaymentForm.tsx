@@ -152,7 +152,7 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                 variant: "default",
                 duration: 2000,
             });
-            // Reset form for new entry
+
             setFormData({
                 billInvoiceNo: '',
                 customer: '',

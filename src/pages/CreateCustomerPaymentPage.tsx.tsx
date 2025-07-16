@@ -26,7 +26,7 @@ const CreateCustomerPaymentPage = () => {
 
     const handleSave = (data: any) => {
         console.log('Save Data:', data);
-        navigate('/customer-payments'); 
+        navigate('/customerpayment'); 
     };
     const handleSaveAndNew = (data: any) => {
         console.log('Save & New Data:', data);
@@ -37,7 +37,7 @@ const CreateCustomerPaymentPage = () => {
     };
 
     const handleBack = () => {
-        navigate('/customer-payments');
+        navigate('/customerpayment');
     };
 
     if (!isAuthenticated) {

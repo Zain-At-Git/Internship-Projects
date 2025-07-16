@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { Plus, ChevronDown, ChevronUp, FileText, FileSpreadsheet, Printer, Search, Edit, Trash2, Filter } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-// Define the interface for a CustomerPayment item
 interface CustomerPaymentItem {
     sr: number;
     customer: string;
@@ -92,7 +91,7 @@ const CustomerPaymentList = () => {
     const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
     const handleAddNewCustomerPaymentClick = () => {
-        navigate('/customer-payment/create');
+        navigate('/customerpayment/create');
     };
 
     const handleDeleteClick = (sr: number) => {

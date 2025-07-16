@@ -57,8 +57,8 @@ const App = () => (
               <Route path="/section" element={<AcademicSectionsPage />} />
               <Route path="/section/create" element={<AcademicSectionCreatePage />} />
 
-              <Route path="/cutomerpayment" element={<CustomerPaymentListPage />} /> 
-              <Route path="/customer-payment/create" element={<CreateCustomerPaymentPage />} /> 
+              <Route path="/customerpayment" element={<CustomerPaymentListPage />} /> 
+              <Route path="/customerpayment/create" element={<CreateCustomerPaymentPage />} /> 
 
               <Route path="/" element={<Login />} />
               <Route path="*" element={<NotFound />} />
