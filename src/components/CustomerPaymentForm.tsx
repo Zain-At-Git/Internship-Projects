@@ -55,6 +55,16 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
     const [paymentTypeSearchTerm, setPaymentTypeSearchTerm] = useState('');
     const paymentTypeRef = useRef<HTMLDivElement>(null);
 
+    // State for Bank dropdown
+    const [isBankDropdownOpen, setIsBankDropdownOpen] = useState(false);
+    const [bankSearchTerm, setBankSearchTerm] = useState('');
+    const bankRef = useRef<HTMLDivElement>(null);
+
+    // State for Branch dropdown
+    const [isBranchDropdownOpen, setIsBranchDropdownOpen] = useState(false);
+    const [branchSearchTerm, setBranchSearchTerm] = useState('');
+    const branchRef = useRef<HTMLDivElement>(null);
+
     // Example options data (replace with your actual data sources)
     const deliveryOrderOptions = [
         "DO20250716271",
@@ -85,6 +95,28 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
         "CASH",
     ];
 
+    const bankOptions = [
+        "Habib Bank Limited (HBL)",
+        "United Bank Limited (UBL)",
+        "Meezan Bank Limited",
+        "National Bank of Pakistan (NBP)",
+        "Allied Bank Limited (ABL)",
+        "Bank Alfalah Limited",
+        "JS Bank Limited",
+        "Bank Al Habib Limited"
+    ];
+
+    const branchOptions = [
+        "Main Branch, Lahore",
+        "Defence Branch, Karachi",
+        "Model Town Branch, Lahore",
+        "Blue Area Branch, Islamabad",
+        "Gulberg Branch, Lahore",
+        "Saddar Branch, Rawalpindi",
+        "Shahrah-e-Faisal Branch, Karachi",
+        "Liberty Market Branch, Lahore"
+    ];
+
     // Filtered options based on search terms
     const filteredBillInvoiceOptions = deliveryOrderOptions.filter(option =>
         option.toLowerCase().includes(billInvoiceSearchTerm.toLowerCase())
@@ -98,6 +130,14 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
         option.toLowerCase().includes(paymentTypeSearchTerm.toLowerCase())
     );
 
+    const filteredBankOptions = bankOptions.filter(option =>
+        option.toLowerCase().includes(bankSearchTerm.toLowerCase())
+    );
+
+    const filteredBranchOptions = branchOptions.filter(option =>
+        option.toLowerCase().includes(branchSearchTerm.toLowerCase())
+    );
+
     // Handle clicks outside dropdowns to close them
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
@@ -109,6 +149,12 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
             }
             if (paymentTypeRef.current && !paymentTypeRef.current.contains(event.target as Node)) {
                 setIsPaymentTypeDropdownOpen(false);
+            }
+            if (bankRef.current && !bankRef.current.contains(event.target as Node)) {
+                setIsBankDropdownOpen(false);
+            }
+            if (branchRef.current && !branchRef.current.contains(event.target as Node)) {
+                setIsBranchDropdownOpen(false);
             }
         };
         document.addEventListener('mousedown', handleClickOutside);
@@ -142,19 +188,30 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
 
     const handleCustomerSelect = (option: string) => {
         setFormData(prev => ({ ...prev, customer: option }));
-        setCustomerSearchTerm(option); // Update search term to selected value for display
+        setCustomerSearchTerm(option);
         setIsCustomerDropdownOpen(false);
     };
 
     const handlePaymentTypeSelect = (option: 'CASH' | 'CHEQUE' | 'BANK TRANSFER') => {
         setFormData(prev => ({ ...prev, paymentType: option }));
-        setPaymentTypeSearchTerm(option); // Update search term to selected value for display
+        setPaymentTypeSearchTerm(option);
         setIsPaymentTypeDropdownOpen(false);
+    };
+
+    const handleBankSelect = (option: string) => {
+        setFormData(prev => ({ ...prev, bank: option }));
+        setBankSearchTerm(option);
+        setIsBankDropdownOpen(false);
+    };
+
+    const handleBranchSelect = (option: string) => {
+        setFormData(prev => ({ ...prev, branch: option }));
+        setBranchSearchTerm(option);
+        setIsBranchDropdownOpen(false);
     };
 
 
     useEffect(() => {
-        // This effect still correctly clears bank/cheque details if paymentType changes to CASH
         if (formData.paymentType === 'CASH') {
             setFormData(prev => ({
                 ...prev,
@@ -164,6 +221,8 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                 chequeDate: '',
                 chequeCashDate: '',
             }));
+            setBankSearchTerm(''); // Clear bank search term
+            setBranchSearchTerm(''); // Clear branch search term
         }
     }, [formData.paymentType]);
 
@@ -263,13 +322,16 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                 chequeDate: '',
                 chequeCashDate: '',
                 amount: '',
-                status: 'Active', // Reset to Active for new form
+                status: 'Active',
                 paymentNote: '',
             });
-            // Clear search terms when form is reset
+
             setBillInvoiceSearchTerm('');
             setCustomerSearchTerm('');
             setPaymentTypeSearchTerm('');
+            setBankSearchTerm(''); // Clear bank search term for new form
+            setBranchSearchTerm(''); // Clear branch search term for new form
+
         } else if (actionType === 'allocate') {
             onAllocatePayment(dataToSave);
             toast({
@@ -287,7 +349,6 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
 
             <form onSubmit={(e) => e.preventDefault()}>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-                    {/* Select Bill/Invoice No Custom Dropdown */}
                     <div className="relative" ref={billInvoiceRef}>
                         <label htmlFor="billInvoiceNo" className="block text-sm font-medium text-gray-700 mb-1">
                             Select Bill/Invoice No
@@ -320,8 +381,8 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                                     className="block w-full px-3 py-2 border-b border-gray-200 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                                     value={billInvoiceSearchTerm}
                                     onChange={(e) => setBillInvoiceSearchTerm(e.target.value)}
-                                    onClick={(e) => e.stopPropagation()} // Prevent closing dropdown when clicking search input
-                                    autoFocus // Keep focus on search input when dropdown opens
+                                    onClick={(e) => e.stopPropagation()}
+                                    autoFocus
                                 />
                                 {filteredBillInvoiceOptions.length > 0 ? (
                                     filteredBillInvoiceOptions.map((option, index) => (
@@ -466,40 +527,110 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
 
                     {(formData.paymentType === 'CHEQUE' || formData.paymentType === 'BANK TRANSFER') && (
                         <>
-                            <div>
+                            {/* Select Bank Custom Dropdown */}
+                            <div className="relative" ref={bankRef}>
                                 <label htmlFor="bank" className="block text-sm font-medium text-gray-700 mb-1">
                                     Select Bank<span className="text-red-500">*</span>
                                 </label>
-                                <select
-                                    id="bank"
-                                    className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                                    value={formData.bank}
-                                    onChange={handleChange}
-                                    required
+                                <div
+                                    className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm cursor-pointer flex justify-between items-center"
+                                    onClick={() => {
+                                        setIsBankDropdownOpen(!isBankDropdownOpen);
+                                        if (!isBankDropdownOpen) {
+                                            setBankSearchTerm(''); // Clear search when opening
+                                        }
+                                    }}
                                 >
-                                    <option value="">Select Bank</option>
-                                    <option value="Habib Bank">Habib Bank</option>
-                                    <option value="United Bank">United Bank</option>
-                                    <option value="Meezan Bank">Meezan Bank</option>
-                                </select>
+                                    <span>{formData.bank || "Select Bank"}</span>
+                                    <svg
+                                        className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isBankDropdownOpen ? 'rotate-180' : ''}`}
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+                                {isBankDropdownOpen && (
+                                    <div className="absolute z-10 w-full bg-white border border-gray-300 rounded-md shadow-lg mt-1 max-h-60 overflow-auto">
+                                        <input
+                                            type="text"
+                                            placeholder="Search Bank..."
+                                            className="block w-full px-3 py-2 border-b border-gray-200 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                            value={bankSearchTerm}
+                                            onChange={(e) => setBankSearchTerm(e.target.value)}
+                                            onClick={(e) => e.stopPropagation()}
+                                            autoFocus
+                                        />
+                                        {filteredBankOptions.length > 0 ? (
+                                            filteredBankOptions.map((option, index) => (
+                                                <div
+                                                    key={index}
+                                                    className="px-3 py-2 cursor-pointer hover:bg-blue-100"
+                                                    onClick={() => handleBankSelect(option)}
+                                                >
+                                                    {option}
+                                                </div>
+                                            ))
+                                        ) : (
+                                            <div className="px-3 py-2 text-gray-500">No matching options</div>
+                                        )}
+                                    </div>
+                                )}
                             </div>
 
-                            <div>
+                            {/* Select Branch Custom Dropdown */}
+                            <div className="relative" ref={branchRef}>
                                 <label htmlFor="branch" className="block text-sm font-medium text-gray-700 mb-1">
                                     Select Branch<span className="text-red-500">*</span>
                                 </label>
-                                <select
-                                    id="branch"
-                                    className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                                    value={formData.branch}
-                                    onChange={handleChange}
-                                    required
+                                <div
+                                    className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm cursor-pointer flex justify-between items-center"
+                                    onClick={() => {
+                                        setIsBranchDropdownOpen(!isBranchDropdownOpen);
+                                        if (!isBranchDropdownOpen) {
+                                            setBranchSearchTerm(''); // Clear search when opening
+                                        }
+                                    }}
                                 >
-                                    <option value="">Select Branch</option>
-                                    <option value="Rana Ijaz Ahmad">Rana Ijaz Ahmad</option>
-                                    <option value="SA Trader">SA Trader</option>
-                                    <option value="Main Branch">Main Branch</option>
-                                </select>
+                                    <span>{formData.branch || "Select Branch"}</span>
+                                    <svg
+                                        className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isBranchDropdownOpen ? 'rotate-180' : ''}`}
+                                        fill="none"
+                                        stroke="currentColor"
+                                        viewBox="0 0 24 24"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
+                                    </svg>
+                                </div>
+                                {isBranchDropdownOpen && (
+                                    <div className="absolute z-10 w-full bg-white border border-gray-300 rounded-md shadow-lg mt-1 max-h-60 overflow-auto">
+                                        <input
+                                            type="text"
+                                            placeholder="Search Branch..."
+                                            className="block w-full px-3 py-2 border-b border-gray-200 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                            value={branchSearchTerm}
+                                            onChange={(e) => setBranchSearchTerm(e.target.value)}
+                                            onClick={(e) => e.stopPropagation()}
+                                            autoFocus
+                                        />
+                                        {filteredBranchOptions.length > 0 ? (
+                                            filteredBranchOptions.map((option, index) => (
+                                                <div
+                                                    key={index}
+                                                    className="px-3 py-2 cursor-pointer hover:bg-blue-100"
+                                                    onClick={() => handleBranchSelect(option)}
+                                                >
+                                                    {option}
+                                                </div>
+                                            ))
+                                        ) : (
+                                            <div className="px-3 py-2 text-gray-500">No matching options</div>
+                                        )}
+                                    </div>
+                                )}
                             </div>
                         </>
                     )}
