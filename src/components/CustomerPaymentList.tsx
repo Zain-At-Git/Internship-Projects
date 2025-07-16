@@ -190,14 +190,14 @@ const CustomerPaymentList = () => {
                 <div className="flex flex-wrap gap-4 mb-4 mt-2">
                     <input
                         type="text"
-                        placeholder="Enter Brand Name"
+                        placeholder="Enter Customer Name"
                         className="border border-gray-300 rounded-md p-2 flex-grow"
                         value={brandName}
                         onChange={(e) => setBrandName(e.target.value)}
                     />
                     <input
                         type="text"
-                        placeholder="Enter Brand Description"
+                        placeholder="Enter Customer Description"
                         className="border border-gray-300 rounded-md p-2 flex-grow"
                         value={brandDescription}
                         onChange={(e) => setBrandDescription(e.target.value)}
