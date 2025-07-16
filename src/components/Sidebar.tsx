@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ChevronDown, ChevronRight, Menu } from 'lucide-react';
-import { useNavigate } from 'react-router-dom'; 
+import { useNavigate, useLocation } from 'react-router-dom'; // Import useLocation
+
 const Button = ({ onClick, variant, size, className, children }) => {
   let baseClasses = "inline-flex items-center rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
   if (variant === "ghost") {
@@ -23,7 +24,7 @@ interface SidebarProps {
 
 interface MenuItem {
   title: string;
-  icon?: any; 
+  icon?: any;
   children?: string[];
 }
 
@@ -53,21 +54,50 @@ const menuItems: MenuItem[] = [
 const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
-  const navigate = useNavigate(); // Initialize useNavigate
+  const navigate = useNavigate();
+  const location = useLocation(); // Get current location
+
+  // Determine the active path based on the current URL
+  const activePath = location.pathname;
+
+  useEffect(() => {
+    // This effect runs when the component mounts or the activePath changes.
+    // It's responsible for expanding the correct parent and highlighting the child.
+    let foundActive = false;
+    for (const item of menuItems) {
+      if (item.children) {
+        for (const child of item.children) {
+          const childPath = `/${child.toLowerCase().replace(/\s/g, '')}`;
+          if (activePath === childPath) {
+            setExpandedItem(item.title); // Expand the parent
+            foundActive = true;
+            break;
+          }
+        }
+      } else {
+        // Handle parent items without children if they are directly clickable
+        const parentPath = `/${item.title.toLowerCase().replace(/\s/g, '')}`;
+        if (activePath === parentPath) {
+          setExpandedItem(null); // No expansion needed, just highlight
+          foundActive = true;
+          break;
+        }
+      }
+      if (foundActive) break;
+    }
+    // If no active item found, collapse all dropdowns
+    if (!foundActive) {
+        setExpandedItem(null);
+    }
+  }, [activePath]); // Re-run when activePath changes
 
   const toggleExpanded = (title: string) => {
     setExpandedItem(prev => (prev === title ? null : title));
   };
 
-
   const handleChildClick = (childTitle: string) => {
-    // Convert the child title to a URL-friendly path (e.g., "Subjects" -> "/subjects")
-    // You might want to define a more robust mapping if your paths are complex
     const path = `/${childTitle.toLowerCase().replace(/\s/g, '')}`;
     navigate(path);
-    // Optionally close the sidebar or collapse the parent menu after navigation
-    // setExpandedItem(null); // Uncomment to close all dropdowns after navigation
-    // onToggle(); // Uncomment to collapse the entire sidebar after navigation
   };
 
   return (
@@ -86,13 +116,15 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
       <nav className="p-2 space-y-1 overflow-y-auto flex-1">
         {menuItems.map((item) => {
           const isExpanded = expandedItem === item.title;
+          const parentPath = `/${item.title.toLowerCase().replace(/\s/g, '')}`; // Path for parent if it's clickable directly
+
           return (
             <div key={item.title}>
               <button
-                onClick={() => item.children ? toggleExpanded(item.title) : handleChildClick(item.title)} // Added handleChildClick for parent if no children
-                className={`w-full flex items-center justify-between px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 rounded-md transition-colors ${
+                onClick={() => item.children ? toggleExpanded(item.title) : handleChildClick(item.title)}
+                className={`w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                   collapsed ? 'justify-center' : ''
-                }`}
+                } ${activePath === parentPath && !item.children ? 'bg-blue-50 text-blue-700' : 'text-gray-700 hover:bg-gray-100'}`} // Highlight parent if active and no children
               >
                 {!collapsed && (
                   <span className="flex items-center">
@@ -126,16 +158,24 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
               >
                 {!collapsed && item.children && (
                   <div className="ml-4 space-y-1 py-1">
-                    {item.children.map((child) => (
-                      <button
-                        key={child}
-                        onClick={() => handleChildClick(child)} // Call handleChildClick for navigation
-                        className="w-full text-left px-3 py-1 text-sm text-gray-600 hover:bg-gray-50 rounded-md transition-colors flex items-center group"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mr-2 group-hover:bg-blue-600 transition-colors duration-150"></span>
-                        {child}
-                      </button>
-                    ))}
+                    {item.children.map((child) => {
+                      const childPath = `/${child.toLowerCase().replace(/\s/g, '')}`;
+                      const isActiveChild = activePath === childPath;
+                      return (
+                        <button
+                          key={child}
+                          onClick={() => handleChildClick(child)}
+                          className={`w-full text-left px-3 py-1 text-sm rounded-md transition-colors flex items-center group ${
+                            isActiveChild ? 'text-blue-700 bg-blue-50 font-semibold' : 'text-gray-600 hover:bg-gray-50'
+                          }`}
+                        >
+                          <span className={`w-1.5 h-1.5 rounded-full mr-2 transition-colors duration-150 ${
+                            isActiveChild ? 'bg-blue-600' : 'bg-transparent border border-blue-500 group-hover:border-blue-600'
+                          }`}></span> {/* Hollow or filled circle */}
+                          {child}
+                        </button>
+                      );
+                    })}
                   </div>
                 )}
               </div>
