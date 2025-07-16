@@ -249,8 +249,8 @@ const CustomerPaymentList = () => {
                                                 font-medium inline-block py-1 px-2 rounded-md text-white text-center min-w-[80px]
                                                 ${
                                                     paymentItem.status === 'Active'
-                                                        ? 'bg-green-500' // Changed to a standard green color
-                                                        : 'bg-red-500' // Changed to a standard red color
+                                                        ? 'bg-green-500' 
+                                                        : 'bg-red-500'
                                                 }
                                             `}
                                         >
