@@ -2,16 +2,15 @@ import React, { useState, useMemo } from 'react';
 import { Plus, ChevronDown, ChevronUp, FileText, FileSpreadsheet, Printer, Search, Edit, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-// Define the interface for a Class item
+
 interface ClassItem {
     sr: number;
     code: string;
     name: string;
-    description: string; // Keeping description as per AcademicSubjectList structure
+    description: string;
     status: 'Active' | 'In-Active';
 }
 
-// Dummy data for the table
 const initialClasses: ClassItem[] = [
     { sr: 1, code: 'CL-001', name: 'Grade 1', description: 'Elementary level class for new students.', status: 'Active' },
     { sr: 2, code: 'CL-002', name: 'Grade 2', description: 'Second year of elementary education.', status: 'In-Active' },
@@ -21,10 +20,10 @@ const initialClasses: ClassItem[] = [
     { sr: 6, code: 'CL-006', name: 'Grade 6', description: 'Sixth year of elementary education.', status: 'Active' },
 ];
 
-const ClassList = () => { // <--- Renamed component
+const ClassList = () => { 
     const navigate = useNavigate();
 
-    const [classes, setClasses] = useState(initialClasses); // <--- State for classes
+    const [classes, setClasses] = useState(initialClasses);
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(10);
     const [searchTerm, setSearchTerm] = useState('');
@@ -32,16 +31,16 @@ const ClassList = () => { // <--- Renamed component
 
     // New state for delete confirmation modal
     const [showDeleteModal, setShowDeleteModal] = useState(false);
-    const [classToDelete, setClassToDelete] = useState<number | null>(null); // Stores the sr (serial number) of the class to delete
+    const [classToDelete, setClassToDelete] = useState<number | null>(null); 
 
     // --- Table Filtering and Sorting Logic ---
-    const filteredClasses = classes.filter(classItem => // <--- Filter classes
+    const filteredClasses = classes.filter(classItem => 
         Object.values(classItem).some(val =>
             String(val).toLowerCase().includes(searchTerm.toLowerCase())
         )
     );
 
-    const sortedClasses = useMemo(() => { // <--- Sort classes
+    const sortedClasses = useMemo(() => { 
         let sortableItems = [...filteredClasses];
         if (sortConfig.key) {
             sortableItems.sort((a, b) => {
@@ -78,21 +77,18 @@ const ClassList = () => { // <--- Renamed component
 
     const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
-    // --- Navigation for Add New Button ---
-    const handleAddNewClassClick = () => { // <--- Renamed handler
-        navigate('/class/create'); // <--- Navigate to class creation page
+    const handleAddNewClassClick = () => { 
+        navigate('/class/create'); 
     };
 
-    // --- Delete Modal Functions ---
     const handleDeleteClick = (sr: number) => {
-        setClassToDelete(sr); // <--- Set class to delete
+        setClassToDelete(sr); 
         setShowDeleteModal(true);
     };
 
     const confirmDelete = () => {
         if (classToDelete !== null) {
-            setClasses(classes.filter(classItem => classItem.sr !== classToDelete)); // <--- Filter classes
-            // Reset pagination if needed after deletion
+            setClasses(classes.filter(classItem => classItem.sr !== classToDelete));
             if (currentPage > Math.ceil((classes.length - 1) / itemsPerPage)) {
                 setCurrentPage(Math.max(1, currentPage - 1));
             }
@@ -109,11 +105,10 @@ const ClassList = () => { // <--- Renamed component
 
     return (
         <div className="bg-white p-6 rounded-lg shadow-md">
-            {/* Header Section */}
             <div className="flex justify-between items-center mb-6">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-800">Class List</h1> {/* <--- Updated title */}
-                    <p className="text-gray-500">Manage Your Classes</p> {/* <--- Updated subtitle */}
+                    <h1 className="text-2xl font-bold text-gray-800">Class List</h1> 
+                    <p className="text-gray-500">Manage Your Classes</p> 
                 </div>
                 <button
                     className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-md inline-flex items-center shadow-sm"
