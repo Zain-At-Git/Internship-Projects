@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
-import { toast } from '@/hooks/use-toast'; 
-import { Calendar as CalendarIcon } from 'lucide-react'; 
+import React, { useState, useEffect, useRef } from 'react';
+import { toast } from '@/hooks/use-toast';
+import { Calendar as CalendarIcon } from 'lucide-react';
 
 interface CustomerPaymentData {
     billInvoiceNo: string;
@@ -13,7 +13,7 @@ interface CustomerPaymentData {
     chequeDate: string;
     chequeCashDate: string;
     amount: number | '';
-    status: 'Active' | 'In-Active';
+    status: 'Active' | 'In-Active'; // Status remains 'Active' | 'In-Active'
     paymentNote: string;
 }
 
@@ -28,7 +28,7 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
     const [formData, setFormData] = useState<CustomerPaymentData>({
         billInvoiceNo: '',
         customer: '',
-        paymentType: '', 
+        paymentType: '',
         paymentDate: '',
         bank: '',
         branch: '',
@@ -36,9 +36,86 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
         chequeDate: '',
         chequeCashDate: '',
         amount: '',
-        status: 'Active', 
+        status: 'Active', // Default to Active
         paymentNote: '',
     });
+
+    // State for Bill/Invoice No dropdown
+    const [isBillInvoiceDropdownOpen, setIsBillInvoiceDropdownOpen] = useState(false);
+    const [billInvoiceSearchTerm, setBillInvoiceSearchTerm] = useState('');
+    const billInvoiceRef = useRef<HTMLDivElement>(null);
+
+    // State for Customer dropdown
+    const [isCustomerDropdownOpen, setIsCustomerDropdownOpen] = useState(false);
+    const [customerSearchTerm, setCustomerSearchTerm] = useState('');
+    const customerRef = useRef<HTMLDivElement>(null);
+
+    // State for Payment Type dropdown
+    const [isPaymentTypeDropdownOpen, setIsPaymentTypeDropdownOpen] = useState(false);
+    const [paymentTypeSearchTerm, setPaymentTypeSearchTerm] = useState('');
+    const paymentTypeRef = useRef<HTMLDivElement>(null);
+
+    // Example options data (replace with your actual data sources)
+    const deliveryOrderOptions = [
+        "DO20250716271",
+        "DO20250708257",
+        "DO20250708256",
+        "DO-202504287",
+        "DO20250415212",
+        "DO20250415211",
+        "INV-001",
+        "INV-002",
+        "INV-003",
+    ];
+
+    const customerOptions = [
+        "Customer 1",
+        "Customer 2",
+        "Customer 3",
+        "Customer 4",
+        "Customer 5",
+        "ABC Corp",
+        "XYZ Ltd",
+        "PQR Solutions"
+    ];
+
+    const paymentTypeOptions: ('CASH' | 'CHEQUE' | 'BANK TRANSFER')[] = [
+        "BANK TRANSFER",
+        "CHEQUE",
+        "CASH",
+    ];
+
+    // Filtered options based on search terms
+    const filteredBillInvoiceOptions = deliveryOrderOptions.filter(option =>
+        option.toLowerCase().includes(billInvoiceSearchTerm.toLowerCase())
+    );
+
+    const filteredCustomerOptions = customerOptions.filter(option =>
+        option.toLowerCase().includes(customerSearchTerm.toLowerCase())
+    );
+
+    const filteredPaymentTypeOptions = paymentTypeOptions.filter(option =>
+        option.toLowerCase().includes(paymentTypeSearchTerm.toLowerCase())
+    );
+
+    // Handle clicks outside dropdowns to close them
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (billInvoiceRef.current && !billInvoiceRef.current.contains(event.target as Node)) {
+                setIsBillInvoiceDropdownOpen(false);
+            }
+            if (customerRef.current && !customerRef.current.contains(event.target as Node)) {
+                setIsCustomerDropdownOpen(false);
+            }
+            if (paymentTypeRef.current && !paymentTypeRef.current.contains(event.target as Node)) {
+                setIsPaymentTypeDropdownOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { id, value, type, checked } = e.target as HTMLInputElement;
@@ -48,14 +125,36 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
         }));
     };
 
+    // Modified handleStatusChange for a single checkbox
     const handleStatusChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData(prev => ({
             ...prev,
-            status: e.target.value as 'Active' | 'In-Active'
+            status: e.target.checked ? 'Active' : 'In-Active'
         }));
     };
 
+    // Handlers for selecting options from custom dropdowns
+    const handleBillInvoiceSelect = (option: string) => {
+        setFormData(prev => ({ ...prev, billInvoiceNo: option }));
+        setBillInvoiceSearchTerm(option); // Update search term to selected value for display
+        setIsBillInvoiceDropdownOpen(false);
+    };
+
+    const handleCustomerSelect = (option: string) => {
+        setFormData(prev => ({ ...prev, customer: option }));
+        setCustomerSearchTerm(option); // Update search term to selected value for display
+        setIsCustomerDropdownOpen(false);
+    };
+
+    const handlePaymentTypeSelect = (option: 'CASH' | 'CHEQUE' | 'BANK TRANSFER') => {
+        setFormData(prev => ({ ...prev, paymentType: option }));
+        setPaymentTypeSearchTerm(option); // Update search term to selected value for display
+        setIsPaymentTypeDropdownOpen(false);
+    };
+
+
     useEffect(() => {
+        // This effect still correctly clears bank/cheque details if paymentType changes to CASH
         if (formData.paymentType === 'CASH') {
             setFormData(prev => ({
                 ...prev,
@@ -164,9 +263,13 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                 chequeDate: '',
                 chequeCashDate: '',
                 amount: '',
-                status: 'Active',
+                status: 'Active', // Reset to Active for new form
                 paymentNote: '',
             });
+            // Clear search terms when form is reset
+            setBillInvoiceSearchTerm('');
+            setCustomerSearchTerm('');
+            setPaymentTypeSearchTerm('');
         } else if (actionType === 'allocate') {
             onAllocatePayment(dataToSave);
             toast({
@@ -182,62 +285,167 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
         <div className="bg-white p-6 rounded-lg shadow-md w-full">
             <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Customer Payment</h1>
 
-            <form onSubmit={(e) => e.preventDefault()}> 
+            <form onSubmit={(e) => e.preventDefault()}>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-                    <div>
+                    {/* Select Bill/Invoice No Custom Dropdown */}
+                    <div className="relative" ref={billInvoiceRef}>
                         <label htmlFor="billInvoiceNo" className="block text-sm font-medium text-gray-700 mb-1">
                             Select Bill/Invoice No
                         </label>
-                        <select
-                            id="billInvoiceNo"
-                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                            value={formData.billInvoiceNo}
-                            onChange={handleChange}
+                        <div
+                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm cursor-pointer flex justify-between items-center"
+                            onClick={() => {
+                                setIsBillInvoiceDropdownOpen(!isBillInvoiceDropdownOpen);
+                                if (!isBillInvoiceDropdownOpen) {
+                                    setBillInvoiceSearchTerm(''); // Clear search when opening
+                                }
+                            }}
                         >
-                            <option value="">Select Bill/Invoice No</option>
-                            <option value="INV-001">INV-001</option>
-                            <option value="INV-002">INV-002</option>
-                            <option value="INV-003">INV-003</option>
-                        </select>
+                            <span>{formData.billInvoiceNo || "Select Bill/Invoice No"}</span>
+                            <svg
+                                className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isBillInvoiceDropdownOpen ? 'rotate-180' : ''}`}
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                        {isBillInvoiceDropdownOpen && (
+                            <div className="absolute z-10 w-full bg-white border border-gray-300 rounded-md shadow-lg mt-1 max-h-60 overflow-auto">
+                                <input
+                                    type="text"
+                                    placeholder="Search Bill/Invoice No..."
+                                    className="block w-full px-3 py-2 border-b border-gray-200 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                    value={billInvoiceSearchTerm}
+                                    onChange={(e) => setBillInvoiceSearchTerm(e.target.value)}
+                                    onClick={(e) => e.stopPropagation()} // Prevent closing dropdown when clicking search input
+                                    autoFocus // Keep focus on search input when dropdown opens
+                                />
+                                {filteredBillInvoiceOptions.length > 0 ? (
+                                    filteredBillInvoiceOptions.map((option, index) => (
+                                        <div
+                                            key={index}
+                                            className="px-3 py-2 cursor-pointer hover:bg-blue-100"
+                                            onClick={() => handleBillInvoiceSelect(option)}
+                                        >
+                                            {option}
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="px-3 py-2 text-gray-500">No matching options</div>
+                                )}
+                            </div>
+                        )}
                     </div>
 
-                    <div>
+                    {/* Customer Custom Dropdown */}
+                    <div className="relative" ref={customerRef}>
                         <label htmlFor="customer" className="block text-sm font-medium text-gray-700 mb-1">
                             Customer<span className="text-red-500">*</span>
                         </label>
-                        <select
-                            id="customer"
-                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                            value={formData.customer}
-                            onChange={handleChange}
-                            required
+                        <div
+                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm cursor-pointer flex justify-between items-center"
+                            onClick={() => {
+                                setIsCustomerDropdownOpen(!isCustomerDropdownOpen);
+                                if (!isCustomerDropdownOpen) {
+                                    setCustomerSearchTerm(''); // Clear search when opening
+                                }
+                            }}
                         >
-                            <option value="">Select Customer</option>
-                            <option value="Customer 1">Customer 1</option>
-                            <option value="Customer 2">Customer 2</option>
-                            <option value="Customer 3">Customer 3</option>
-                            <option value="Customer 4">Customer 4</option>
-                            <option value="Customer 5">Customer 5</option>
-                        </select>
+                            <span>{formData.customer || "Select Customer"}</span>
+                            <svg
+                                className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isCustomerDropdownOpen ? 'rotate-180' : ''}`}
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                        {isCustomerDropdownOpen && (
+                            <div className="absolute z-10 w-full bg-white border border-gray-300 rounded-md shadow-lg mt-1 max-h-60 overflow-auto">
+                                <input
+                                    type="text"
+                                    placeholder="Search Customer..."
+                                    className="block w-full px-3 py-2 border-b border-gray-200 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                    value={customerSearchTerm}
+                                    onChange={(e) => setCustomerSearchTerm(e.target.value)}
+                                    onClick={(e) => e.stopPropagation()}
+                                    autoFocus
+                                />
+                                {filteredCustomerOptions.length > 0 ? (
+                                    filteredCustomerOptions.map((option, index) => (
+                                        <div
+                                            key={index}
+                                            className="px-3 py-2 cursor-pointer hover:bg-blue-100"
+                                            onClick={() => handleCustomerSelect(option)}
+                                        >
+                                            {option}
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="px-3 py-2 text-gray-500">No matching options</div>
+                                )}
+                            </div>
+                        )}
                     </div>
 
-                    <div>
+                    {/* Payment Type Custom Dropdown */}
+                    <div className="relative" ref={paymentTypeRef}>
                         <label htmlFor="paymentType" className="block text-sm font-medium text-gray-700 mb-1">
                             Select Payment Type<span className="text-red-500">*</span>
                         </label>
-                        <select
-                            id="paymentType"
-                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                            value={formData.paymentType}
-                            onChange={handleChange}
-                            required
+                        <div
+                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm cursor-pointer flex justify-between items-center"
+                            onClick={() => {
+                                setIsPaymentTypeDropdownOpen(!isPaymentTypeDropdownOpen);
+                                if (!isPaymentTypeDropdownOpen) {
+                                    setPaymentTypeSearchTerm(''); // Clear search when opening
+                                }
+                            }}
                         >
-                            <option value="">Select Payment Type</option>
-                            <option value="BANK TRANSFER">BANK TRANSFER</option>
-                            <option value="CHEQUE">CHEQUE</option>
-                            <option value="CASH">CASH</option>
-                        </select>
+                            <span>{formData.paymentType || "Select Payment Type"}</span>
+                            <svg
+                                className={`w-4 h-4 text-gray-500 transition-transform duration-200 ${isPaymentTypeDropdownOpen ? 'rotate-180' : ''}`}
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                            >
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                        {isPaymentTypeDropdownOpen && (
+                            <div className="absolute z-10 w-full bg-white border border-gray-300 rounded-md shadow-lg mt-1 max-h-60 overflow-auto">
+                                <input
+                                    type="text"
+                                    placeholder="Search Payment Type..."
+                                    className="block w-full px-3 py-2 border-b border-gray-200 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                    value={paymentTypeSearchTerm}
+                                    onChange={(e) => setPaymentTypeSearchTerm(e.target.value)}
+                                    onClick={(e) => e.stopPropagation()}
+                                    autoFocus
+                                />
+                                {filteredPaymentTypeOptions.length > 0 ? (
+                                    filteredPaymentTypeOptions.map((option, index) => (
+                                        <div
+                                            key={index}
+                                            className="px-3 py-2 cursor-pointer hover:bg-blue-100"
+                                            onClick={() => handlePaymentTypeSelect(option)}
+                                        >
+                                            {option}
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="px-3 py-2 text-gray-500">No matching options</div>
+                                )}
+                            </div>
+                        )}
                     </div>
+
 
                     <div>
                         <label htmlFor="paymentDate" className="block text-sm font-medium text-gray-700 mb-1">
@@ -275,7 +483,7 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                                     <option value="Meezan Bank">Meezan Bank</option>
                                 </select>
                             </div>
-                            
+
                             <div>
                                 <label htmlFor="branch" className="block text-sm font-medium text-gray-700 mb-1">
                                     Select Branch<span className="text-red-500">*</span>
@@ -357,43 +565,27 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                             value={formData.amount}
                             onChange={handleChange}
                             required
-                            min="0" 
+                            min="0"
                         />
                     </div>
 
-                    <div className="flex flex-col justify-end"> 
-                        <label className="block text-sm font-medium text-gray-700 mb-1">
+                    {/* Status Checkbox */}
+                    <div className="flex flex-col justify-end">
+                        <label htmlFor="statusActiveCheckbox" className="block text-sm font-medium text-gray-700 mb-1">
                             Status
                         </label>
-                        <div className="mt-1 flex items-center space-x-4 h-full">
-                            <div className="flex items-center">
-                                <input
-                                    type="radio"
-                                    id="statusActive"
-                                    name="status"
-                                    value="Active"
-                                    checked={formData.status === 'Active'}
-                                    onChange={handleStatusChange}
-                                    className="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"
-                                />
-                                <label htmlFor="statusActive" className="ml-2 text-sm font-medium text-gray-700">
-                                    Active
-                                </label>
-                            </div>
-                            <div className="flex items-center">
-                                <input
-                                    type="radio"
-                                    id="statusInActive"
-                                    name="status"
-                                    value="In-Active"
-                                    checked={formData.status === 'In-Active'}
-                                    onChange={handleStatusChange}
-                                    className="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500"
-                                />
-                                <label htmlFor="statusInActive" className="ml-2 text-sm font-medium text-gray-700">
-                                    In-Active
-                                </label>
-                            </div>
+                        <div className="mt-1 flex items-center h-full">
+                            <input
+                                type="checkbox"
+                                id="statusActiveCheckbox"
+                                name="status"
+                                checked={formData.status === 'Active'}
+                                onChange={handleStatusChange}
+                                className="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500" // Use rounded for checkbox
+                            />
+                            <label htmlFor="statusActiveCheckbox" className="ml-2 text-sm font-medium text-gray-700">
+                                Active
+                            </label>
                         </div>
                     </div>
                 </div>
