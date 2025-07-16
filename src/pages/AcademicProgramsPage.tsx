@@ -7,13 +7,12 @@ import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
 import { logout } from '../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
 
-const AcademicProgramsPage = () => { // <--- Renamed component
+const AcademicProgramsPage = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { isAuthenticated } = useAppSelector((state) => state.auth);
     const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
-    // This handles the logout logic, passed to the Header
     const handleLogout = () => {
         toast({
             title: "Logged Out",
@@ -25,7 +24,6 @@ const AcademicProgramsPage = () => { // <--- Renamed component
         navigate('/login', { replace: true });
     };
 
-    // Ensure only authenticated users can see this page
     if (!isAuthenticated) {
         return <p>Please log in to view this page.</p>;
     }
