@@ -14,7 +14,10 @@ import ProgramTypesPage from "./pages/ProgramTypesPage";
 import ProgramTypeCreatePage from "./pages/ProgramTypeCreatePage";
 
 import AcademicProgramsPage from "./pages/AcademicProgramsPage";
-import AcademicProgramCreatePage from "./pages/AcademicProgramCreatePage"; // <--- Import AcademicProgramCreatePage
+import AcademicProgramCreatePage from "./pages/AcademicProgramCreatePage";
+
+import ClassesPage from "./pages/ClassesPage";
+import ClassCreatePage from "./pages/ClassCreatePage";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFound";
@@ -37,13 +40,13 @@ const App = () => (
               <Route path="/subjects/create" element={<AcademicSubjectCreatePage />} />
 
               <Route path="/programtype" element={<ProgramTypesPage />} />
-              {/* This path is for creating a new Program Type */}
               <Route path="/programtype/create" element={<ProgramTypeCreatePage />} />
 
-              {/* ROUTE FOR ACADEMIC PROGRAMS LIST */}
               <Route path="/academicprogram" element={<AcademicProgramsPage />} />
-              {/* NEW ROUTE FOR CREATING ACADEMIC PROGRAMS */}
-              <Route path="/academicprogram/create" element={<AcademicProgramCreatePage />} /> {/* <--- Added this new route */}
+              <Route path="/academicprogram/create" element={<AcademicProgramCreatePage />} />
+
+              <Route path="/class" element={<ClassesPage />} />
+              <Route path="/class/create" element={<ClassCreatePage />} /> 
 
               <Route path="/" element={<Login />} />
               <Route path="*" element={<NotFound />} />

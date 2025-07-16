@@ -36,8 +36,7 @@ const AcademicProgramsPage = () => { // <--- Renamed component
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
                 <main className="flex-1 overflow-y-auto p-6">
-                    {/* Render your AcademicProgramList component here */} {/* <--- Updated comment */}
-                    <AcademicProgramList /> {/* <--- Render AcademicProgramList */}
+                    <AcademicProgramList /> 
                 </main>
             </div>
         </div>
