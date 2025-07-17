@@ -249,6 +249,20 @@ const countryOptions: SelectOption[] = [
     { value: 'RUSSIA', label: 'Russia' },
 ];
 
+// --- NEW: Dummy Invoice Number Options for Search Invoice Modal ---
+const invoiceNumberOptions: SelectOption[] = [
+    { value: 'INV-001', label: 'INV-001' },
+    { value: 'INV-002', label: 'INV-002' },
+    { value: 'INV-003', label: 'INV-003' },
+    { value: 'INV-004', label: 'INV-004' },
+    { value: 'INV-005', label: 'INV-005' },
+    { value: 'INV-006', label: 'INV-006' },
+    { value: 'INV-007', label: 'INV-007' },
+    { value: 'INV-008', label: 'INV-008' },
+    { value: 'INV-009', label: 'INV-009' },
+    { value: 'INV-010', label: 'INV-010' },
+];
+
 
 // Dummy Invoice Search Results
 const dummyInvoiceSearchResults: InvoiceSearchResult[] = [
@@ -319,7 +333,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
     // Modals States
     const [showSearchInvoiceModal, setShowSearchInvoiceModal] = useState(false);
-    const [searchInvoiceTerm, setSearchInvoiceTerm] = useState('');
+    const [searchInvoiceTerm, setSearchInvoiceTerm] = useState(''); // State for the selected invoice number
     const [invoiceSearchResults, setInvoiceSearchResults] = useState<InvoiceSearchResult[]>(dummyInvoiceSearchResults);
 
     const [showVehicleInfoModal, setShowVehicleInfoModal] = useState(false);
@@ -1018,10 +1032,12 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </button>
 
                         <div className="flex mb-4 space-x-3">
-                            <Input
-                                placeholder="Enter Invoice No."
+                            {/* Replaced Input with SearchableSelect for invoice search */}
+                            <SearchableSelect
+                                options={invoiceNumberOptions}
+                                placeholder="Select Invoice No."
                                 value={searchInvoiceTerm}
-                                onChange={(e) => setSearchInvoiceTerm(e.target.value)}
+                                onChange={(val) => setSearchInvoiceTerm(val as string)}
                                 className="flex-grow"
                             />
                             <button
