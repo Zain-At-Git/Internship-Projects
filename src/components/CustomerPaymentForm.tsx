@@ -516,12 +516,11 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                             <input
                                 type="date"
                                 id="paymentDate"
-                                className="mt-1 block w-full px-3 py-2 pr-10 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                className="mt-1 block w-full px-3 py-2 pr-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                                 value={formData.paymentDate}
                                 onChange={handleChange}
                                 required
                             />
-                            <CalendarIcon className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                         </div>
                     </div>
 
