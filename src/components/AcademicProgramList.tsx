@@ -97,7 +97,6 @@ const AcademicProgramList = () => {
 
     return (
         <div className="bg-white p-6 rounded-lg shadow-md">
-            {/* Header Section */}
             <div className="flex justify-between items-center mb-6">
                 <div>
                     <h1 className="text-2xl font-bold text-gray-800">Academic Program List</h1>
@@ -112,7 +111,6 @@ const AcademicProgramList = () => {
                 </button>
             </div>
 
-            {/* Controls Section */}
             <div className="flex flex-col sm:flex-row justify-between items-center mb-4 space-y-4 sm:space-y-0">
                 <div className="flex items-center space-x-2">
                     <span>Show per page :</span>
@@ -160,12 +158,10 @@ const AcademicProgramList = () => {
                 </div>
             </div>
 
-            {/* Table Section */}
             <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">
                     <thead className="bg-gray-50">
                         <tr>
-                            {/* UPDATED HEADERS */}
                             {['Sr #', 'Code', 'Name', 'Description', 'Program Type', 'Program Fee', 'Status'].map((header) => (
                                 <th
                                     key={header}

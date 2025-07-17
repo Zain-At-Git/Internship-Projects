@@ -49,8 +49,6 @@ const CreateCustomerInvoicePage = () => {
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
                 <main className="flex-1 overflow-y-auto p-6 bg-gray-100 flex items-center justify-center">
-                    {/* Render the CreateCustomerInvoiceForm component */}
-                    {/* We pass handleSaveInvoice and handleBack as props if the form needs to trigger navigation */}
                     <CreateCustomerInvoiceForm onSave={handleSaveInvoice} onBack={handleBack} />
                 </main>
             </div>

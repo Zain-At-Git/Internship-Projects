@@ -19,15 +19,13 @@ const Dashboard = () => {
     }
   }, [isAuthenticated, navigate]);
 
-  // Show success message when user first enters dashboard
   useEffect(() => {
     if (isAuthenticated && successMessage) {
       toast({
         description: `Welcome back, ${user?.username}!`,
         variant: "success",
-        duration: 2000, // Changed duration to 2 seconds
+        duration: 2000,
       });
-      // Clear the success message after showing it
       dispatch(clearMessages());
     }
   }, [isAuthenticated, successMessage, user, dispatch]);
@@ -37,13 +35,12 @@ const Dashboard = () => {
       title: "Logged Out",
       description: "You have been successfully logged out.",
       variant: "default",
-      duration: 2000, // Changed duration to 2 seconds
+      duration: 2000, 
     });
     dispatch(logout());
     navigate('/login', { replace: true });
   };
 
-  // Don't render dashboard if not authenticated
   if (!isAuthenticated) {
     return null;
   }

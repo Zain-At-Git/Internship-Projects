@@ -11,7 +11,6 @@ interface AcademicSectionItem {
     status: 'Active' | 'In-Active';
 }
 
-// Dummy data for the table
 const initialAcademicSections: AcademicSectionItem[] = [
     { sr: 1, code: 'SEC-001', name: 'Primary Section A', description: 'Section for grades 1-3.', status: 'Active' },
     { sr: 2, code: 'SEC-002', name: 'Primary Section B', description: 'Section for grades 1-3 (alternative).', status: 'In-Active' },
@@ -30,7 +29,6 @@ const AcademicSectionList = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [sortConfig, setSortConfig] = useState<{ key: string | null; direction: string }>({ key: null, direction: 'ascending' });
 
-    // State for delete confirmation modal
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [sectionToDelete, setSectionToDelete] = useState<number | null>(null);
 
@@ -77,8 +75,7 @@ const AcademicSectionList = () => {
     const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
     const handleAddNewAcademicSectionClick = () => {
-        // Change this line:
-        navigate('/section/create'); // <--- CORRECTED PATH
+        navigate('/section/create'); 
     };
 
     const handleDeleteClick = (sr: number) => {
@@ -166,7 +163,6 @@ const AcademicSectionList = () => {
                 </div>
             </div>
 
-            {/* Table Section */}
             <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">
                     <thead className="bg-gray-50">
@@ -238,7 +234,6 @@ const AcademicSectionList = () => {
                 </table>
             </div>
 
-            {/* Pagination */}
             <div className="flex flex-col sm:flex-row justify-between items-center mt-4 space-y-3 sm:space-y-0">
                 <div className="text-sm text-gray-600">
                     Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, sortedAcademicSections.length)} of {sortedAcademicSections.length} entries

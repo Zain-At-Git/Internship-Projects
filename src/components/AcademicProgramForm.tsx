@@ -15,7 +15,6 @@ interface AcademicProgramFormProps {
     onBack: () => void;
 }
 
-// Dummy data for Program Type dropdown
 const programTypeOptions = [
     { value: '', label: 'Select Program Type' },
     { value: 'Undergraduate', label: 'Undergraduate' },
@@ -26,7 +25,6 @@ const programTypeOptions = [
 ];
 
 const AcademicProgramForm: React.FC<AcademicProgramFormProps> = ({ onSave, onBack }) => {
-    // State variables for the form fields
     const [code, setCode] = useState('AP-0000001');
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
@@ -37,7 +35,6 @@ const AcademicProgramForm: React.FC<AcademicProgramFormProps> = ({ onSave, onBac
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
 
-        // Validation for required fields, including new ones
         if (!code || !name || !programType || programFee === '' || isNaN(Number(programFee))) {
             toast({
                 title: "Validation Error",
@@ -48,13 +45,12 @@ const AcademicProgramForm: React.FC<AcademicProgramFormProps> = ({ onSave, onBac
             return;
         }
 
-        // Call the onSave prop with the form data
         onSave({
             code,
             name,
             description,
             programType,
-            programFee: Number(programFee), // Ensure programFee is a number
+            programFee: Number(programFee), 
             status,
         });
 
@@ -67,7 +63,6 @@ const AcademicProgramForm: React.FC<AcademicProgramFormProps> = ({ onSave, onBac
     };
 
     return (
-        // Changed height from '85vh' to '100%' to match ClassForm
         <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '100%' }}>
             <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Academic Program</h1>
 
@@ -149,7 +144,6 @@ const AcademicProgramForm: React.FC<AcademicProgramFormProps> = ({ onSave, onBac
                     ></textarea>
                 </div>
 
-                {/* Status Checkbox */}
                 <div className="mb-6 flex items-center">
                     <input
                         type="checkbox"
@@ -163,7 +157,6 @@ const AcademicProgramForm: React.FC<AcademicProgramFormProps> = ({ onSave, onBac
                     </label>
                 </div>
 
-                {/* Action Buttons */}
                 <div className="flex justify-start space-x-4">
                     <button
                         type="submit"

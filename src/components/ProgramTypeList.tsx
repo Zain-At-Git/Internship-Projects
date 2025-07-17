@@ -21,24 +21,22 @@ const initialProgramTypes: ProgramTypeItem[] = [
 const ProgramTypeList = () => { 
     const navigate = useNavigate();
 
-    const [programTypes, setProgramTypes] = useState(initialProgramTypes); // <--- Renamed state variable
+    const [programTypes, setProgramTypes] = useState(initialProgramTypes); 
     const [currentPage, setCurrentPage] = useState(1);
     const [itemsPerPage, setItemsPerPage] = useState(10);
     const [searchTerm, setSearchTerm] = useState('');
     const [sortConfig, setSortConfig] = useState<{ key: string | null; direction: string }>({ key: null, direction: 'ascending' });
 
-    // New state for delete confirmation modal
     const [showDeleteModal, setShowDeleteModal] = useState(false);
-    const [programTypeToDelete, setProgramTypeToDelete] = useState<number | null>(null); // <--- Renamed state variable
+    const [programTypeToDelete, setProgramTypeToDelete] = useState<number | null>(null); 
 
-    // --- Table Filtering and Sorting Logic ---
-    const filteredProgramTypes = programTypes.filter(programType => // <--- Renamed variable
+    const filteredProgramTypes = programTypes.filter(programType => 
         Object.values(programType).some(val =>
             String(val).toLowerCase().includes(searchTerm.toLowerCase())
         )
     );
 
-    const sortedProgramTypes = useMemo(() => { // <--- Renamed variable
+    const sortedProgramTypes = useMemo(() => { 
         let sortableItems = [...filteredProgramTypes];
         if (sortConfig.key) {
             sortableItems.sort((a, b) => {
@@ -68,41 +66,38 @@ const ProgramTypeList = () => {
     };
 
     // --- Pagination Logic ---
-    const totalPages = Math.ceil(sortedProgramTypes.length / itemsPerPage); // <--- Renamed variable
+    const totalPages = Math.ceil(sortedProgramTypes.length / itemsPerPage); 
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
-    const currentItems = sortedProgramTypes.slice(indexOfFirstItem, indexOfLastItem); // <--- Renamed variable
+    const currentItems = sortedProgramTypes.slice(indexOfFirstItem, indexOfLastItem); 
 
     const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
-    // --- Navigation for Add New Button ---
-    const handleAddNewProgramTypeClick = () => { // <--- Renamed function
-        navigate('/programtype/create'); // <--- Updated navigation path
+    const handleAddNewProgramTypeClick = () => { 
+        navigate('/programtype/create'); 
     };
 
-    // --- Delete Modal Functions ---
     const handleDeleteClick = (sr: number) => {
-        setProgramTypeToDelete(sr); // <--- Renamed state variable
+        setProgramTypeToDelete(sr); 
         setShowDeleteModal(true);
     };
 
     const confirmDelete = () => {
-        if (programTypeToDelete !== null) { // <--- Renamed state variable
-            setProgramTypes(programTypes.filter(programType => programType.sr !== programTypeToDelete)); // <--- Renamed state variable
+        if (programTypeToDelete !== null) { 
+            setProgramTypes(programTypes.filter(programType => programType.sr !== programTypeToDelete)); 
             // Reset pagination if needed after deletion
-            if (currentPage > Math.ceil((programTypes.length - 1) / itemsPerPage)) { // <--- Renamed state variable
+            if (currentPage > Math.ceil((programTypes.length - 1) / itemsPerPage)) { 
                 setCurrentPage(Math.max(1, currentPage - 1));
             }
             setShowDeleteModal(false);
-            setProgramTypeToDelete(null); // <--- Renamed state variable
-            // You might want to add a toast/notification here for successful deletion
-            console.log(`Program Type with SR: ${programTypeToDelete} deleted.`); // <--- Updated console log
+            setProgramTypeToDelete(null); 
+            console.log(`Program Type with SR: ${programTypeToDelete} deleted.`); 
         }
     };
 
     const cancelDelete = () => {
         setShowDeleteModal(false);
-        setProgramTypeToDelete(null); // <--- Renamed state variable
+        setProgramTypeToDelete(null); 
     };
 
     return (
@@ -110,19 +105,18 @@ const ProgramTypeList = () => {
             {/* Header Section */}
             <div className="flex justify-between items-center mb-6">
                 <div>
-                    <h1 className="text-2xl font-bold text-gray-800">Program Type List</h1> {/* <--- Changed Heading */}
-                    <p className="text-gray-500">Manage Your Program Type</p> {/* <--- Changed Subheading */}
+                    <h1 className="text-2xl font-bold text-gray-800">Program Type List</h1> 
+                    <p className="text-gray-500">Manage Your Program Type</p> 
                 </div>
                 <button
                     className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-md inline-flex items-center shadow-sm"
-                    onClick={handleAddNewProgramTypeClick} // <--- Updated onClick handler
+                    onClick={handleAddNewProgramTypeClick}
                 >
                     <Plus className="w-5 h-5 mr-2" />
-                    Add New Program Type {/* <--- Changed Button Text */}
+                    Add New Program Type 
                 </button>
             </div>
 
-            {/* Controls Section */}
             <div className="flex flex-col sm:flex-row justify-between items-center mb-4 space-y-4 sm:space-y-0">
                 <div className="flex items-center space-x-2">
                     <span>Show per page :</span>
@@ -170,12 +164,10 @@ const ProgramTypeList = () => {
                 </div>
             </div>
 
-            {/* Table Section */}
             <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">
                     <thead className="bg-gray-50">
                         <tr>
-                            {/* Table Headers remain the same as they are generic */}
                             {['Sr #', 'Code', 'Name', 'Description', 'Status'].map((header) => (
                                 <th
                                     key={header}
@@ -199,7 +191,7 @@ const ProgramTypeList = () => {
                     </thead>
                     <tbody className="divide-y divide-gray-200">
                         {currentItems.length > 0 ? (
-                            currentItems.map((programType) => ( // <--- Renamed variable
+                            currentItems.map((programType) => ( 
                                 <tr key={programType.sr}>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{programType.sr}</td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{programType.code}</td>
@@ -211,7 +203,7 @@ const ProgramTypeList = () => {
                                                 font-medium inline-block py-1 px-2 rounded-md text-white text-center min-w-[80px]
                                                 ${
                                                     programType.status === 'Active'
-                                                        ? 'bg-custom-green' // Assuming these are defined in tailwind.config.js
+                                                        ? 'bg-custom-green' 
                                                         : 'bg-custom-red'
                                                 }
                                             `}
@@ -225,7 +217,7 @@ const ProgramTypeList = () => {
                                         </button>
                                         <button
                                             className="text-red-600 hover:text-red-900"
-                                            onClick={() => handleDeleteClick(programType.sr)} // <--- Updated onClick handler
+                                            onClick={() => handleDeleteClick(programType.sr)} 
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </button>
@@ -235,7 +227,7 @@ const ProgramTypeList = () => {
                         ) : (
                             <tr>
                                 <td colSpan={6} className="px-6 py-4 text-center text-sm text-gray-500">
-                                    No Program Types found. {/* <--- Updated text */}
+                                    No Program Types found. 
                                 </td>
                             </tr>
                         )}
@@ -243,13 +235,11 @@ const ProgramTypeList = () => {
                 </table>
             </div>
 
-            {/* Pagination */}
             <div className="flex flex-col sm:flex-row justify-between items-center mt-4 space-y-3 sm:space-y-0">
                 <div className="text-sm text-gray-600">
-                    Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, sortedProgramTypes.length)} of {sortedProgramTypes.length} entries {/* <--- Updated text */}
+                    Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, sortedProgramTypes.length)} of {sortedProgramTypes.length} entries 
                 </div>
                 <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
-                    {/* Pagination buttons */}
                     <button
                         onClick={() => paginate(currentPage - 1)}
                         disabled={currentPage === 1}
@@ -280,7 +270,6 @@ const ProgramTypeList = () => {
                 </nav>
             </div>
 
-            {/* Delete Confirmation Modal */}
             {showDeleteModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
                     <div className="bg-white p-8 rounded-lg shadow-xl max-w-md w-full mx-4">

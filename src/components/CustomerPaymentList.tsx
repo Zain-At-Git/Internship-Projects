@@ -38,7 +38,6 @@ const CustomerPaymentList = () => {
     const [brandName, setBrandName] = useState('');
     const [brandDescription, setBrandDescription] = useState(''); 
 
-    // State for delete confirmation modal
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [paymentToDelete, setPaymentToDelete] = useState<number | null>(null);
 
@@ -47,7 +46,6 @@ const CustomerPaymentList = () => {
             String(val).toLowerCase().includes(searchTerm.toLowerCase())
         );
 
-        // Apply additional filters if inputs are shown (mocking brand name/description for now)
         const matchesBrandName = brandName ? paymentItem.customer.toLowerCase().includes(brandName.toLowerCase()) : true;
         const matchesBrandDescription = brandDescription ? paymentItem.paymentType.toLowerCase().includes(brandDescription.toLowerCase()) : true; // Using paymentType as a placeholder for description
 
@@ -205,7 +203,6 @@ const CustomerPaymentList = () => {
                 </div>
             )}
 
-            {/* Table Section */}
             <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">
                     <thead className="bg-gray-50">
@@ -280,7 +277,6 @@ const CustomerPaymentList = () => {
                 </table>
             </div>
 
-            {/* Pagination */}
             <div className="flex flex-col sm:flex-row justify-between items-center mt-4 space-y-3 sm:space-y-0">
                 <div className="text-sm text-gray-600">
                     Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, sortedCustomerPayments.length)} of {sortedCustomerPayments.length} entries

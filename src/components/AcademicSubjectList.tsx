@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { Plus, ChevronDown, ChevronUp, FileText, FileSpreadsheet, Printer, Search, Edit, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-// Dummy data for the table
 const initialSubjects = [
     { sr: 1, code: 'AS-0000002', name: 'Book', description: 'This is a description for Book.', status: 'In-Active' },
     { sr: 2, code: 'AS-0000001', name: 'Update Test', description: 'Another description for Update Test.', status: 'Active' },
@@ -20,11 +19,9 @@ const AcademicSubjectList = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [sortConfig, setSortConfig] = useState<{ key: string | null; direction: string }>({ key: null, direction: 'ascending' });
 
-    // New state for delete confirmation modal
     const [showDeleteModal, setShowDeleteModal] = useState(false);
-    const [subjectToDelete, setSubjectToDelete] = useState<number | null>(null); // Stores the sr (serial number) of the subject to delete
+    const [subjectToDelete, setSubjectToDelete] = useState<number | null>(null); 
 
-    // --- Table Filtering and Sorting Logic ---
     const filteredSubjects = subjects.filter(subject =>
         Object.values(subject).some(val =>
             String(val).toLowerCase().includes(searchTerm.toLowerCase())
@@ -60,7 +57,6 @@ const AcademicSubjectList = () => {
         setSortConfig({ key, direction });
     };
 
-    // --- Pagination Logic ---
     const totalPages = Math.ceil(sortedSubjects.length / itemsPerPage);
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -68,12 +64,10 @@ const AcademicSubjectList = () => {
 
     const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
-    // --- Navigation for Add New Button ---
     const handleAddNewSubjectClick = () => {
         navigate('/subjects/create');
     };
 
-    // --- Delete Modal Functions ---
     const handleDeleteClick = (sr: number) => {
         setSubjectToDelete(sr);
         setShowDeleteModal(true);
@@ -82,13 +76,11 @@ const AcademicSubjectList = () => {
     const confirmDelete = () => {
         if (subjectToDelete !== null) {
             setSubjects(subjects.filter(subject => subject.sr !== subjectToDelete));
-            // Reset pagination if needed after deletion
             if (currentPage > Math.ceil((subjects.length - 1) / itemsPerPage)) {
                 setCurrentPage(Math.max(1, currentPage - 1));
             }
             setShowDeleteModal(false);
             setSubjectToDelete(null);
-            // You might want to add a toast/notification here for successful deletion
             console.log(`Subject with SR: ${subjectToDelete} deleted.`);
         }
     };
@@ -100,7 +92,6 @@ const AcademicSubjectList = () => {
 
     return (
         <div className="bg-white p-6 rounded-lg shadow-md">
-            {/* Header Section */}
             <div className="flex justify-between items-center mb-6">
                 <div>
                     <h1 className="text-2xl font-bold text-gray-800">Academic Subject List</h1>
@@ -115,7 +106,6 @@ const AcademicSubjectList = () => {
                 </button>
             </div>
 
-            {/* Controls Section */}
             <div className="flex flex-col sm:flex-row justify-between items-center mb-4 space-y-4 sm:space-y-0">
                 <div className="flex items-center space-x-2">
                     <span>Show per page :</span>
@@ -163,7 +153,6 @@ const AcademicSubjectList = () => {
                 </div>
             </div>
 
-            {/* Table Section */}
             <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">
                     <thead className="bg-gray-50">
@@ -203,7 +192,7 @@ const AcademicSubjectList = () => {
                                                 font-medium inline-block py-1 px-2 rounded-md text-white text-center min-w-[80px]
                                                 ${
                                                     subject.status === 'Active'
-                                                        ? 'bg-custom-green' // Assuming these are defined in tailwind.config.js as per previous interaction
+                                                        ? 'bg-custom-green' 
                                                         : 'bg-custom-red'
                                                 }
                                             `}
@@ -217,7 +206,7 @@ const AcademicSubjectList = () => {
                                         </button>
                                         <button
                                             className="text-red-600 hover:text-red-900"
-                                            onClick={() => handleDeleteClick(subject.sr)} // Call handleDeleteClick
+                                            onClick={() => handleDeleteClick(subject.sr)} 
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </button>
@@ -235,13 +224,11 @@ const AcademicSubjectList = () => {
                 </table>
             </div>
 
-            {/* Pagination */}
             <div className="flex flex-col sm:flex-row justify-between items-center mt-4 space-y-3 sm:space-y-0">
                 <div className="text-sm text-gray-600">
                     Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, sortedSubjects.length)} of {sortedSubjects.length} entries
                 </div>
                 <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
-                    {/* Pagination buttons */}
                     <button
                         onClick={() => paginate(currentPage - 1)}
                         disabled={currentPage === 1}

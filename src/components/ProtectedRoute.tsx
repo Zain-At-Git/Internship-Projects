@@ -12,9 +12,7 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Restore session on mount
     dispatch(restoreSession());
-    // Give a small delay to ensure session restoration is complete
     const timer = setTimeout(() => {
       setIsLoading(false);
     }, 100);
@@ -22,7 +20,6 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
     return () => clearTimeout(timer);
   }, [dispatch]);
 
-  // Show loading spinner while checking authentication
   if (isLoading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gray-50">

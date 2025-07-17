@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Search, Bell, Home, LogOut, LayoutDashboard } from 'lucide-react'; // Import new icons
+import { Search, Bell, Home, LogOut, LayoutDashboard } from 'lucide-react'; 
 import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
 import { logout } from '../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
-import { Link, useNavigate } from 'react-router-dom'; // Ensure Link is imported
+import { Link, useNavigate } from 'react-router-dom'; 
 
 interface HeaderProps {
     onLogout: () => void;
@@ -34,7 +34,6 @@ const Header = ({ onLogout }: HeaderProps) => {
         setDropdownOpen(false);
     };
 
-    // Close dropdown when clicking outside
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -74,7 +73,6 @@ const Header = ({ onLogout }: HeaderProps) => {
                     </span>
                 </div>
 
-                {/* User Dropdown */}
                 <div className="relative" ref={dropdownRef}>
                     <button
                         type="button"
@@ -88,7 +86,6 @@ const Header = ({ onLogout }: HeaderProps) => {
                         <img className="w-9 h-9 rounded-full" src="./woman-7062133_1280.png" alt="user photo" />
                     </button>
 
-                    {/* Dropdown menu */}
                     {dropdownOpen && (
                         <div
                             className="absolute right-0 mt-2 w-48 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-lg dark:bg-gray-700 dark:divide-gray-600"
@@ -101,13 +98,12 @@ const Header = ({ onLogout }: HeaderProps) => {
                             </div>
                             <ul className="py-2" aria-labelledby="user-menu-button">
                                 <li>
-                                    {/* No change needed here, as you already have a handler */}
                                     <a
                                         href="#"
                                         onClick={handleDashboardClick}
                                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                                     >
-                                        <LayoutDashboard className="mr-2 h-4 w-4" /> {/* Dashboard Icon */}
+                                        <LayoutDashboard className="mr-2 h-4 w-4" />
                                         Dashboard
                                     </a>
                                 </li>
@@ -117,7 +113,7 @@ const Header = ({ onLogout }: HeaderProps) => {
                                         onClick={handleLogout}
                                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                                     >
-                                        <LogOut className="mr-2 h-4 w-4" /> {/* Logout Icon */}
+                                        <LogOut className="mr-2 h-4 w-4" /> 
                                         Sign out
                                     </a>
                                 </li>

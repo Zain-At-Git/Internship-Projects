@@ -13,7 +13,7 @@ interface CustomerPaymentData {
     chequeDate: string;
     chequeCashDate: string;
     amount: number | '';
-    status: 'Active' | 'In-Active'; // Status remains 'Active' | 'In-Active'
+    status: 'Active' | 'In-Active'; 
     paymentNote: string;
 }
 
@@ -36,36 +36,30 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
         chequeDate: '',
         chequeCashDate: '',
         amount: '',
-        status: 'Active', // Default to Active
+        status: 'Active', 
         paymentNote: '',
     });
 
-    // State for Bill/Invoice No dropdown
     const [isBillInvoiceDropdownOpen, setIsBillInvoiceDropdownOpen] = useState(false);
     const [billInvoiceSearchTerm, setBillInvoiceSearchTerm] = useState('');
     const billInvoiceRef = useRef<HTMLDivElement>(null);
 
-    // State for Customer dropdown
     const [isCustomerDropdownOpen, setIsCustomerDropdownOpen] = useState(false);
     const [customerSearchTerm, setCustomerSearchTerm] = useState('');
     const customerRef = useRef<HTMLDivElement>(null);
 
-    // State for Payment Type dropdown
     const [isPaymentTypeDropdownOpen, setIsPaymentTypeDropdownOpen] = useState(false);
     const [paymentTypeSearchTerm, setPaymentTypeSearchTerm] = useState('');
     const paymentTypeRef = useRef<HTMLDivElement>(null);
 
-    // State for Bank dropdown
     const [isBankDropdownOpen, setIsBankDropdownOpen] = useState(false);
     const [bankSearchTerm, setBankSearchTerm] = useState('');
     const bankRef = useRef<HTMLDivElement>(null);
 
-    // State for Branch dropdown
     const [isBranchDropdownOpen, setIsBranchDropdownOpen] = useState(false);
     const [branchSearchTerm, setBranchSearchTerm] = useState('');
     const branchRef = useRef<HTMLDivElement>(null);
 
-    // Example options data (replace with your actual data sources)
     const deliveryOrderOptions = [
         "DO20250716271",
         "DO20250708257",
@@ -117,7 +111,6 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
         "Liberty Market Branch, Lahore"
     ];
 
-    // Filtered options based on search terms
     const filteredBillInvoiceOptions = deliveryOrderOptions.filter(option =>
         option.toLowerCase().includes(billInvoiceSearchTerm.toLowerCase())
     );
@@ -138,7 +131,6 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
         option.toLowerCase().includes(branchSearchTerm.toLowerCase())
     );
 
-    // Handle clicks outside dropdowns to close them
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (billInvoiceRef.current && !billInvoiceRef.current.contains(event.target as Node)) {
@@ -171,7 +163,6 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
         }));
     };
 
-    // Modified handleStatusChange for a single checkbox
     const handleStatusChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData(prev => ({
             ...prev,
@@ -179,10 +170,9 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
         }));
     };
 
-    // Handlers for selecting options from custom dropdowns
     const handleBillInvoiceSelect = (option: string) => {
         setFormData(prev => ({ ...prev, billInvoiceNo: option }));
-        setBillInvoiceSearchTerm(option); // Update search term to selected value for display
+        setBillInvoiceSearchTerm(option); 
         setIsBillInvoiceDropdownOpen(false);
     };
 
@@ -221,8 +211,8 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                 chequeDate: '',
                 chequeCashDate: '',
             }));
-            setBankSearchTerm(''); // Clear bank search term
-            setBranchSearchTerm(''); // Clear branch search term
+            setBankSearchTerm(''); 
+            setBranchSearchTerm(''); 
         }
     }, [formData.paymentType]);
 
@@ -329,8 +319,8 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
             setBillInvoiceSearchTerm('');
             setCustomerSearchTerm('');
             setPaymentTypeSearchTerm('');
-            setBankSearchTerm(''); // Clear bank search term for new form
-            setBranchSearchTerm(''); // Clear branch search term for new form
+            setBankSearchTerm(''); 
+            setBranchSearchTerm(''); 
 
         } else if (actionType === 'allocate') {
             onAllocatePayment(dataToSave);
@@ -358,7 +348,7 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                             onClick={() => {
                                 setIsBillInvoiceDropdownOpen(!isBillInvoiceDropdownOpen);
                                 if (!isBillInvoiceDropdownOpen) {
-                                    setBillInvoiceSearchTerm(''); // Clear search when opening
+                                    setBillInvoiceSearchTerm(''); 
                                 }
                             }}
                         >
@@ -401,7 +391,6 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                         )}
                     </div>
 
-                    {/* Customer Custom Dropdown */}
                     <div className="relative" ref={customerRef}>
                         <label htmlFor="customer" className="block text-sm font-medium text-gray-700 mb-1">
                             Customer<span className="text-red-500">*</span>
@@ -411,7 +400,7 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                             onClick={() => {
                                 setIsCustomerDropdownOpen(!isCustomerDropdownOpen);
                                 if (!isCustomerDropdownOpen) {
-                                    setCustomerSearchTerm(''); // Clear search when opening
+                                    setCustomerSearchTerm(''); 
                                 }
                             }}
                         >
@@ -454,7 +443,6 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                         )}
                     </div>
 
-                    {/* Payment Type Custom Dropdown */}
                     <div className="relative" ref={paymentTypeRef}>
                         <label htmlFor="paymentType" className="block text-sm font-medium text-gray-700 mb-1">
                             Select Payment Type<span className="text-red-500">*</span>
@@ -464,7 +452,7 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                             onClick={() => {
                                 setIsPaymentTypeDropdownOpen(!isPaymentTypeDropdownOpen);
                                 if (!isPaymentTypeDropdownOpen) {
-                                    setPaymentTypeSearchTerm(''); // Clear search when opening
+                                    setPaymentTypeSearchTerm(''); 
                                 }
                             }}
                         >
@@ -526,7 +514,6 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
 
                     {(formData.paymentType === 'CHEQUE' || formData.paymentType === 'BANK TRANSFER') && (
                         <>
-                            {/* Select Bank Custom Dropdown */}
                             <div className="relative" ref={bankRef}>
                                 <label htmlFor="bank" className="block text-sm font-medium text-gray-700 mb-1">
                                     Select Bank<span className="text-red-500">*</span>
@@ -536,7 +523,7 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                                     onClick={() => {
                                         setIsBankDropdownOpen(!isBankDropdownOpen);
                                         if (!isBankDropdownOpen) {
-                                            setBankSearchTerm(''); // Clear search when opening
+                                            setBankSearchTerm(''); 
                                         }
                                     }}
                                 >
@@ -579,7 +566,6 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                                 )}
                             </div>
 
-                            {/* Select Branch Custom Dropdown */}
                             <div className="relative" ref={branchRef}>
                                 <label htmlFor="branch" className="block text-sm font-medium text-gray-700 mb-1">
                                     Select Branch<span className="text-red-500">*</span>
@@ -589,7 +575,7 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                                     onClick={() => {
                                         setIsBranchDropdownOpen(!isBranchDropdownOpen);
                                         if (!isBranchDropdownOpen) {
-                                            setBranchSearchTerm(''); // Clear search when opening
+                                            setBranchSearchTerm(''); 
                                         }
                                     }}
                                 >
@@ -699,7 +685,6 @@ const CustomerPaymentForm: React.FC<CustomerPaymentFormProps> = ({ onSave, onSav
                         />
                     </div>
 
-                    {/* Status Checkbox */}
                     <div className="flex flex-col justify-end">
                         <label htmlFor="statusActiveCheckbox" className="block text-sm font-medium text-gray-700 mb-1">
                             Status

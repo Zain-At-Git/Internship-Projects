@@ -16,12 +16,10 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
 
-  // Clear any previous errors or messages when component mounts
   useEffect(() => {
     dispatch(clearMessages());
   }, [dispatch]);
 
-  // Show success toast when login is successful
   useEffect(() => {
     if (successMessage) {
       toast({
@@ -29,12 +27,10 @@ const Login = () => {
         variant: "success",
         duration: 2000,
       });
-      // Clear the success message immediately after showing the toast
       dispatch(clearMessages());
     }
   }, [successMessage, dispatch]);
 
-  // Show error toast when login fails and clear it immediately
   useEffect(() => {
     if (error) {
       toast({
@@ -42,14 +38,11 @@ const Login = () => {
         variant: "destructive",
         duration: 2000,
       });
-      // Clear the error message immediately after showing the toast
-      // This is crucial to prevent the toast from reappearing on re-renders
-      // or staying "stuck" if the error state isn't naturally cleared by another action.
+
       dispatch(clearMessages());
     }
-  }, [error, dispatch]); // Depend on 'error' and 'dispatch'
+  }, [error, dispatch]); 
 
-  // Handle successful authentication - redirect to dashboard
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/dashboard', { replace: true });
@@ -58,16 +51,12 @@ const Login = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Dispatch loginUser; the thunk will handle setting error/success
     dispatch(loginUser({ username, password }));
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-gray-100 font-sans">
-      {/* Container for the entire card, with shadow and rounded corners */}
       <div className="relative flex flex-col md:flex-row bg-white rounded-lg shadow-xl overflow-hidden max-w-4xl w-full">
-
-        {/* Left side - Welcome section with diagonal cut in opposite direction */}
         <div className="w-full md:w-1/2 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center text-white p-8 relative z-10 welcome-section">
           <style>{`
             .welcome-section {
@@ -95,10 +84,8 @@ const Login = () => {
           </div>
         </div>
 
-        {/* Right side - Login form */}
         <div className="w-full md:w-1/2 flex items-center justify-center p-8 relative">
           <div className="w-full max-w-sm">
-            {/* Logo from public folder */}
             <div className="text-center mb-8">
               <img src="/login-logo.png" alt="My Company Logo" className="mx-auto h-20" />
             </div>
@@ -143,18 +130,6 @@ const Login = () => {
                   Remember Me
                 </label>
               </div>
-
-              {/* These loading/error messages are now redundant if using toasts for feedback */}
-              {/* {isLoading && (
-                <div className="text-center text-blue-600 text-sm">
-                  Logging in...
-                </div>
-              )}
-              {error && (
-                <div className="text-center text-red-600 text-sm">
-                  {error}
-                </div>
-              )} */}
 
               <Button
                 type="submit"

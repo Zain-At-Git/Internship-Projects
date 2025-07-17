@@ -2,7 +2,7 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Monitor, FileText, ShoppingCart, Book, Package, Users, TrendingUp, DollarSign, ChevronUp, ChevronDown, Plus, Settings } from 'lucide-react';
-import { useNavigate } from 'react-router-dom'; // Import useNavigate
+import { useNavigate } from 'react-router-dom';
 
 const dailySalesData = [
   { date: '17/06', sales: 0 },
@@ -28,8 +28,8 @@ const topCustomersData = [
 ];
 
 const payablesReceivablesData = [
-  { name: 'Payables', value: 40, color: '#FF6B35' }, // Orange
-  { name: 'Receivables', value: 60, color: '#1E293B' }, // Dark Slate
+  { name: 'Payables', value: 40, color: '#FF6B35' },
+  { name: 'Receivables', value: 60, color: '#1E293B' }, 
 ];
 
 const moduleCards = [
@@ -54,9 +54,8 @@ const moduleCards = [
 ];
 
 const DashboardContent = () => {
-  const navigate = useNavigate(); // Initialize useNavigate
+  const navigate = useNavigate(); 
 
-  // Helper for table headers with sorting icons
   const TableHeader = ({ title }) => (
     <th className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
       <div className="flex items-center">
@@ -69,23 +68,19 @@ const DashboardContent = () => {
     </th>
   );
 
-  // Function to handle card clicks and navigate
   const handleCardClick = (cardTitle) => {
-    // Convert the card title to a URL-friendly format
-    // e.g., "Smart POS" -> "/smartpos"
     const path = `/${cardTitle.toLowerCase().replace(/\s/g, '')}`;
     navigate(path);
   };
 
   return (
     <div className="space-y-6 font-sans flex-grow">
-      {/* Module Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         {moduleCards.map((card, index) => (
           <Card
             key={index}
             className="hover:shadow-lg transition-shadow duration-200 cursor-pointer rounded-lg"
-            onClick={() => handleCardClick(card.title)} // Add onClick handler here
+            onClick={() => handleCardClick(card.title)} 
           >
             <CardContent className="p-4 flex flex-col items-center text-center">
               <div className={`p-3 rounded-full ${card.color} mb-3`}>
@@ -115,7 +110,6 @@ const DashboardContent = () => {
           </CardContent>
         </Card>
 
-        {/* Daily Sales Chart */}
         <Card className="rounded-lg shadow-md">
           <CardHeader className="bg-orange-50 py-2 px-4 rounded-t-lg">
             <CardTitle className="text-orange-700 text-base font-semibold">Daily Sales</CardTitle>
@@ -134,9 +128,7 @@ const DashboardContent = () => {
         </Card>
       </div>
 
-      {/* Data Tables Section */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Gate Pass Table */}
         <Card className="rounded-lg shadow-md">
           <CardHeader className="bg-blue-50 py-2 px-4 rounded-t-lg">
             <CardTitle className="text-blue-700 text-base font-semibold">Gate Pass</CardTitle>
@@ -178,7 +170,6 @@ const DashboardContent = () => {
           </CardContent>
         </Card>
 
-        {/* Customer Payment Reminder */}
         <Card className="rounded-lg shadow-md">
           <CardHeader className="bg-orange-50 py-2 px-4 flex flex-row items-center justify-between rounded-t-lg">
             <CardTitle className="text-orange-700 text-base font-semibold">Customer Payment Reminder</CardTitle>
@@ -215,9 +206,7 @@ const DashboardContent = () => {
         </Card>
       </div>
 
-      {/* Additional Charts and Tables */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Payables/Receivables Pie Chart */}
         <Card className="rounded-lg shadow-md">
           <CardHeader className="bg-blue-50 py-2 px-4 rounded-t-lg">
             <CardTitle className="text-blue-700 text-base font-semibold">Payables/Receivables</CardTitle>
@@ -254,7 +243,6 @@ const DashboardContent = () => {
           </CardContent>
         </Card>
 
-        {/* Cash In Hand */}
         <Card className="rounded-lg shadow-md">
           <CardHeader className="bg-blue-50 py-2 px-4 rounded-t-lg">
             <CardTitle className="text-blue-700 text-base font-semibold">Cash In Hand</CardTitle>
@@ -279,9 +267,7 @@ const DashboardContent = () => {
         </Card>
       </div>
 
-      {/* New Cards Section (Vendor Payment, Finished Goods, Last Order, Purchase Request) */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Vendor Payment Reminder Card */}
         <Card className="rounded-lg shadow-md">
           <CardHeader className="bg-orange-50 py-2 px-4 flex flex-row items-center justify-between rounded-t-lg">
             <CardTitle className="text-orange-700 text-base font-semibold">Vendor Payment Reminder</CardTitle>
@@ -344,7 +330,6 @@ const DashboardContent = () => {
           </CardContent>
         </Card>
 
-        {/* Finished Goods Stock Alert Card */}
         <Card className="rounded-lg shadow-md">
           <CardHeader className="bg-orange-50 py-2 px-4 rounded-t-lg">
             <CardTitle className="text-orange-700 text-base font-semibold">Finished Goods Stock Alert</CardTitle>
@@ -377,7 +362,6 @@ const DashboardContent = () => {
           </CardContent>
         </Card>
 
-        {/* Last Order Reminder Card */}
         <Card className="rounded-lg shadow-md">
           <CardHeader className="bg-blue-50 py-2 px-4 rounded-t-lg">
             <CardTitle className="text-blue-700 text-base font-semibold">Last Order Reminder</CardTitle>
@@ -458,7 +442,6 @@ const DashboardContent = () => {
           </CardContent>
         </Card>
 
-        {/* Purchase Request Card */}
         <Card className="rounded-lg shadow-md">
           <CardHeader className="bg-orange-50 py-2 px-4 flex flex-row items-center justify-between rounded-t-lg">
             <CardTitle className="text-orange-700 text-base font-semibold">Purchase Request</CardTitle>

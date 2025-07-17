@@ -43,8 +43,7 @@ const ProgramTypeCreatePage = () => {
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
                 <main className="flex-1 overflow-y-auto p-6 bg-gray-100 flex items-center justify-center">
-                    {/* Render the new ProgramTypeForm */}
-                    <ProgramTypeForm onSave={handleSaveProgramType} onBack={handleBack} /> {/* <--- Render ProgramTypeForm */}
+                    <ProgramTypeForm onSave={handleSaveProgramType} onBack={handleBack} /> 
                 </main>
             </div>
         </div>

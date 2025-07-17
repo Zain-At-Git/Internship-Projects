@@ -33,17 +33,13 @@ const AcademicProgramCreatePage = () => {
         navigate('/login', { replace: true });
     };
 
-    // <--- Modified save function for Academic Program
     const handleSaveAcademicProgram = (programData: AcademicProgramData) => {
         console.log("Saving new academic program:", programData);
-        // In a real application, you would dispatch an action here to save to your backend
-        // For now, we'll just navigate back to the list page
-        navigate('/academicprogram'); // <--- Navigate back to the Academic Programs list
+        navigate('/academicprogram'); 
     };
 
-    // <--- Modified back function to navigate to Academic Programs list
     const handleBack = () => {
-        navigate('/academicprogram'); // <--- Navigate back to the Academic Programs list
+        navigate('/academicprogram'); 
     };
 
     if (!isAuthenticated) {
@@ -56,8 +52,7 @@ const AcademicProgramCreatePage = () => {
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
                 <main className="flex-1 overflow-y-auto p-6 bg-gray-100 flex items-center justify-center">
-                    {/* Render the new AcademicProgramForm */}
-                    <AcademicProgramForm onSave={handleSaveAcademicProgram} onBack={handleBack} /> {/* <--- Render AcademicProgramForm */}
+                    <AcademicProgramForm onSave={handleSaveAcademicProgram} onBack={handleBack} /> 
                 </main>
             </div>
         </div>

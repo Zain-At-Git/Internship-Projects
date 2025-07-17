@@ -34,10 +34,8 @@ const Login = () => {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-gray-100 font-sans">
-      {/* Container for the entire card, with shadow and rounded corners */}
       <div className="relative flex flex-col md:flex-row bg-white rounded-lg shadow-xl overflow-hidden max-w-4xl w-full">
 
-        {/* Left side - Welcome section with diagonal cut in opposite direction */}
         <div className="w-full md:w-1/2 bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center text-white p-8 relative z-10 welcome-section">
           <style>{`
             .welcome-section {
@@ -65,10 +63,8 @@ const Login = () => {
           </div>
         </div>
 
-        {/* Right side - Login form */}
         <div className="w-full md:w-1/2 flex items-center justify-center p-8 relative">
           <div className="w-full max-w-sm">
-            {/* Logo from public folder */}
             <div className="text-center mb-8">
               <img src="/login-logo.png" alt="My Company Logo" className="mx-auto h-20" />
             </div>
@@ -114,7 +110,6 @@ const Login = () => {
                 </label>
               </div>
 
-              {/* Loading and Error Messages */}
               {isLoading && (
                 <div className="text-center text-blue-600 text-sm">
                   Logging in...

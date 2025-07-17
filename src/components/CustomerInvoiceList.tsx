@@ -37,8 +37,8 @@ const CustomerInvoiceList = () => {
     const [showFilterInputs, setShowFilterInputs] = useState(false); 
     const [customerFilter, setCustomerFilter] = useState(''); 
     const [orderTypeFilter, setOrderTypeFilter] = useState(''); 
-    const [orderTypeSearchTerm, setOrderTypeSearchTerm] = useState(''); // New state for order type search
-    const [showOrderTypeDropdown, setShowOrderTypeDropdown] = useState(false); // New state to toggle order type dropdown
+    const [orderTypeSearchTerm, setOrderTypeSearchTerm] = useState(''); 
+    const [showOrderTypeDropdown, setShowOrderTypeDropdown] = useState(false); 
 
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [invoiceToDelete, setInvoiceToDelete] = useState<number | null>(null);
@@ -212,7 +212,6 @@ const CustomerInvoiceList = () => {
                         value={customerFilter}
                         onChange={(e) => setCustomerFilter(e.target.value)}
                     />
-                    {/* Custom Dropdown for Order Type Filter with Search */}
                     <div className="relative flex-grow">
                         <button
                             className="border border-gray-300 rounded-md p-2 w-full text-left flex justify-between items-center bg-white"
@@ -249,7 +248,7 @@ const CustomerInvoiceList = () => {
                                             className="px-4 py-2 cursor-pointer hover:bg-gray-100"
                                             onClick={() => {
                                                 setOrderTypeFilter(type);
-                                                setOrderTypeSearchTerm(''); // Clear search term after selection
+                                                setOrderTypeSearchTerm(''); 
                                                 setShowOrderTypeDropdown(false);
                                             }}
                                         >
@@ -266,7 +265,6 @@ const CustomerInvoiceList = () => {
                 </div>
             )}
 
-            {/* Table Section */}
             <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">
                     <thead className="bg-gray-50">
@@ -324,7 +322,6 @@ const CustomerInvoiceList = () => {
                                         <button className="text-blue-600 hover:text-blue-900 mr-3">
                                             <Edit className="w-4 h-4" />
                                         </button>
-                                        {/* Print Icon added here */}
                                         <button 
                                             className="text-gray-600 hover:text-gray-900 mr-3"
                                             onClick={() => handlePrintInvoice(invoiceItem.sr)}
@@ -351,7 +348,6 @@ const CustomerInvoiceList = () => {
                 </table>
             </div>
 
-            {/* Pagination */}
             <div className="flex flex-col sm:flex-row justify-between items-center mt-4 space-y-3 sm:space-y-0">
                 <div className="text-sm text-gray-600">
                     Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, sortedCustomerInvoices.length)} of {sortedCustomerInvoices.length} entries

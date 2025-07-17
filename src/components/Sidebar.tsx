@@ -55,41 +55,36 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
   const [expandedItem, setExpandedItem] = useState<string | null>(null);
   const contentRefs = useRef<Record<string, HTMLDivElement | null>>({});
   const navigate = useNavigate();
-  const location = useLocation(); // Get current location
+  const location = useLocation();
 
-  // Determine the active path based on the current URL
   const activePath = location.pathname;
 
   useEffect(() => {
-    // This effect runs when the component mounts or the activePath changes.
-    // It's responsible for expanding the correct parent and highlighting the child.
     let foundActive = false;
     for (const item of menuItems) {
       if (item.children) {
         for (const child of item.children) {
           const childPath = `/${child.toLowerCase().replace(/\s/g, '')}`;
           if (activePath === childPath) {
-            setExpandedItem(item.title); // Expand the parent
+            setExpandedItem(item.title); 
             foundActive = true;
             break;
           }
         }
       } else {
-        // Handle parent items without children if they are directly clickable
         const parentPath = `/${item.title.toLowerCase().replace(/\s/g, '')}`;
         if (activePath === parentPath) {
-          setExpandedItem(null); // No expansion needed, just highlight
+          setExpandedItem(null); 
           foundActive = true;
           break;
         }
       }
       if (foundActive) break;
     }
-    // If no active item found, collapse all dropdowns
     if (!foundActive) {
         setExpandedItem(null);
     }
-  }, [activePath]); // Re-run when activePath changes
+  }, [activePath]); 
 
   const toggleExpanded = (title: string) => {
     setExpandedItem(prev => (prev === title ? null : title));
@@ -116,15 +111,14 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
       <nav className="p-2 space-y-1 overflow-y-auto flex-1">
         {menuItems.map((item) => {
           const isExpanded = expandedItem === item.title;
-          const parentPath = `/${item.title.toLowerCase().replace(/\s/g, '')}`; // Path for parent if it's clickable directly
-
+          const parentPath = `/${item.title.toLowerCase().replace(/\s/g, '')}`; 
           return (
             <div key={item.title}>
               <button
                 onClick={() => item.children ? toggleExpanded(item.title) : handleChildClick(item.title)}
                 className={`w-full flex items-center justify-between px-3 py-2 text-sm font-medium rounded-md transition-colors ${
                   collapsed ? 'justify-center' : ''
-                } ${activePath === parentPath && !item.children ? 'bg-blue-50 text-blue-700' : 'text-gray-700 hover:bg-gray-100'}`} // Highlight parent if active and no children
+                } ${activePath === parentPath && !item.children ? 'bg-blue-50 text-blue-700' : 'text-gray-700 hover:bg-gray-100'}`} 
               >
                 {!collapsed && (
                   <span className="flex items-center">
@@ -171,7 +165,7 @@ const Sidebar = ({ collapsed, onToggle }: SidebarProps) => {
                         >
                           <span className={`w-1.5 h-1.5 rounded-full mr-2 transition-colors duration-150 ${
                             isActiveChild ? 'bg-blue-600' : 'bg-transparent border border-blue-500 group-hover:border-blue-600'
-                          }`}></span> {/* Hollow or filled circle */}
+                          }`}></span> 
                           {child}
                         </button>
                       );

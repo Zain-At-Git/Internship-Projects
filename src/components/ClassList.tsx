@@ -29,11 +29,9 @@ const ClassList = () => {
     const [searchTerm, setSearchTerm] = useState('');
     const [sortConfig, setSortConfig] = useState<{ key: string | null; direction: string }>({ key: null, direction: 'ascending' });
 
-    // New state for delete confirmation modal
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [classToDelete, setClassToDelete] = useState<number | null>(null); 
 
-    // --- Table Filtering and Sorting Logic ---
     const filteredClasses = classes.filter(classItem => 
         Object.values(classItem).some(val =>
             String(val).toLowerCase().includes(searchTerm.toLowerCase())
@@ -69,7 +67,6 @@ const ClassList = () => {
         setSortConfig({ key, direction });
     };
 
-    // --- Pagination Logic ---
     const totalPages = Math.ceil(sortedClasses.length / itemsPerPage);
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -112,14 +109,13 @@ const ClassList = () => {
                 </div>
                 <button
                     className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-md inline-flex items-center shadow-sm"
-                    onClick={handleAddNewClassClick} // <--- Updated handler
+                    onClick={handleAddNewClassClick} 
                 >
                     <Plus className="w-5 h-5 mr-2" />
-                    Add New Class {/* <--- Updated button text */}
+                    Add New Class 
                 </button>
             </div>
 
-            {/* Controls Section */}
             <div className="flex flex-col sm:flex-row justify-between items-center mb-4 space-y-4 sm:space-y-0">
                 <div className="flex items-center space-x-2">
                     <span>Show per page :</span>
@@ -167,12 +163,10 @@ const ClassList = () => {
                 </div>
             </div>
 
-            {/* Table Section */}
             <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">
                     <thead className="bg-gray-50">
                         <tr>
-                            {/* Updated table headers */}
                             {['Sr #', 'Code', 'Name', 'Description', 'Status'].map((header) => (
                                 <th
                                     key={header}
@@ -196,7 +190,7 @@ const ClassList = () => {
                     </thead>
                     <tbody className="divide-y divide-gray-200">
                         {currentItems.length > 0 ? (
-                            currentItems.map((classItem) => ( // <--- Iterate over classItem
+                            currentItems.map((classItem) => (
                                 <tr key={classItem.sr}>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{classItem.sr}</td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{classItem.code}</td>
@@ -222,7 +216,7 @@ const ClassList = () => {
                                         </button>
                                         <button
                                             className="text-red-600 hover:text-red-900"
-                                            onClick={() => handleDeleteClick(classItem.sr)} // <--- Updated click handler
+                                            onClick={() => handleDeleteClick(classItem.sr)} 
                                         >
                                             <Trash2 className="w-4 h-4" />
                                         </button>
@@ -232,7 +226,7 @@ const ClassList = () => {
                         ) : (
                             <tr>
                                 <td colSpan={6} className="px-6 py-4 text-center text-sm text-gray-500">
-                                    No classes found. {/* <--- Updated empty state message */}
+                                    No classes found. 
                                 </td>
                             </tr>
                         )}
@@ -240,13 +234,11 @@ const ClassList = () => {
                 </table>
             </div>
 
-            {/* Pagination */}
             <div className="flex flex-col sm:flex-row justify-between items-center mt-4 space-y-3 sm:space-y-0">
                 <div className="text-sm text-gray-600">
                     Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, sortedClasses.length)} of {sortedClasses.length} entries
                 </div>
                 <nav className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px" aria-label="Pagination">
-                    {/* Pagination buttons */}
                     <button
                         onClick={() => paginate(currentPage - 1)}
                         disabled={currentPage === 1}
@@ -277,7 +269,6 @@ const ClassList = () => {
                 </nav>
             </div>
 
-            {/* Delete Confirmation Modal */}
             {showDeleteModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
                     <div className="bg-white p-8 rounded-lg shadow-xl max-w-md w-full mx-4">
