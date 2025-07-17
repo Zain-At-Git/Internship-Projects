@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { Plus, ChevronDown, ChevronUp, FileText, FileSpreadsheet, Printer, Search, Edit, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-// Dummy data for Academic Programs - UPDATED WITH NEW COLUMNS
 const initialAcademicPrograms = [
     { sr: 1, code: 'AP-0000001', name: 'Bachelors in Computer Science', description: '4-year undergraduate program focusing on CS.', status: 'Active', programType: 'Undergraduate', programFee: 120000 },
     { sr: 2, code: 'AP-0000002', name: 'Masters in Data Science', description: '2-year postgraduate program for data analytics.', status: 'Active', programType: 'Postgraduate', programFee: 85000 },
@@ -25,7 +24,6 @@ const AcademicProgramList = () => {
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [programToDelete, setProgramToDelete] = useState<number | null>(null);
 
-    // --- Table Filtering and Sorting Logic ---
     const filteredAcademicPrograms = academicPrograms.filter(program =>
         Object.values(program).some(val =>
             String(val).toLowerCase().includes(searchTerm.toLowerCase())
@@ -39,13 +37,12 @@ const AcademicProgramList = () => {
                 const aValue = a[sortConfig.key as keyof typeof a];
                 const bValue = b[sortConfig.key as keyof typeof b];
 
-                // Handle string comparison for text fields
                 if (typeof aValue === 'string' && typeof bValue === 'string') {
                     return sortConfig.direction === 'ascending'
                         ? aValue.localeCompare(bValue)
                         : bValue.localeCompare(aValue);
                 }
-                // Handle number comparison for numeric fields like programFee, sr
+
                 if (typeof aValue === 'number' && typeof bValue === 'number') {
                     return sortConfig.direction === 'ascending'
                         ? aValue - bValue
@@ -65,7 +62,6 @@ const AcademicProgramList = () => {
         setSortConfig({ key, direction });
     };
 
-    // --- Pagination Logic ---
     const totalPages = Math.ceil(sortedAcademicPrograms.length / itemsPerPage);
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -73,12 +69,10 @@ const AcademicProgramList = () => {
 
     const paginate = (pageNumber: number) => setCurrentPage(pageNumber);
 
-    // --- Navigation for Add New Button ---
     const handleAddNewProgramClick = () => {
         navigate('/academicprogram/create');
     };
 
-    // --- Delete Modal Functions ---
     const handleDeleteClick = (sr: number) => {
         setProgramToDelete(sr);
         setShowDeleteModal(true);
@@ -201,10 +195,8 @@ const AcademicProgramList = () => {
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{program.code}</td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{program.name}</td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{program.description}</td>
-                                    {/* NEW COLUMNS */}
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{program.programType}</td>
                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Rs. {program.programFee.toLocaleString()}</td> {/* Format as currency */}
-                                    {/* END NEW COLUMNS */}
                                     <td className="px-6 py-4 whitespace-nowrap text-sm">
                                         <span
                                             className={`
@@ -243,7 +235,6 @@ const AcademicProgramList = () => {
                 </table>
             </div>
 
-            {/* Pagination */}
             <div className="flex flex-col sm:flex-row justify-between items-center mt-4 space-y-3 sm:space-y-0">
                 <div className="text-sm text-gray-600">
                     Showing {indexOfFirstItem + 1} to {Math.min(indexOfLastItem, sortedAcademicPrograms.length)} of {sortedAcademicPrograms.length} entries
@@ -279,7 +270,6 @@ const AcademicProgramList = () => {
                 </nav>
             </div>
 
-            {/* Delete Confirmation Modal */}
             {showDeleteModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50">
                     <div className="bg-white p-8 rounded-lg shadow-xl max-w-md w-full mx-4">
