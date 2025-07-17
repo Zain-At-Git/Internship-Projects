@@ -2,7 +2,6 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Plus, Search, X, Truck, CalendarDays, ChevronDown, ChevronUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-// --- Props Interface for Input Component (unchanged) ---
 interface InputProps {
     type?: string;
     placeholder?: string;
@@ -12,7 +11,6 @@ interface InputProps {
     readOnly?: boolean;
 }
 
-// Reusable Input component with explicit props (unchanged)
 const Input: React.FC<InputProps> = ({ type = "text", placeholder = "", value, onChange, className = "", readOnly = false }) => (
     <input
         type={type}
