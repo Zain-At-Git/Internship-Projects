@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
-// Assuming you have a toast system, for notifications
-import { toast } from '@/hooks/use-toast'; // Adjust path if necessary
+import { toast } from '@/hooks/use-toast'; 
 
 interface AcademicSubjectFormProps {
     onSave: (subject: { code: string; name: string; description: string; status: boolean }) => void;
@@ -9,10 +8,10 @@ interface AcademicSubjectFormProps {
 }
 
 const AcademicSubjectForm: React.FC<AcademicSubjectFormProps> = ({ onSave, onBack }) => {
-    const [code, setCode] = useState('AS-0000004'); // Pre-filled as per image
+    const [code, setCode] = useState('AS-0000004'); 
     const [name, setName] = useState('');
     const [description, setDescription] = useState('');
-    const [status, setStatus] = useState(true); // Checked by default as per image
+    const [status, setStatus] = useState(true);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -20,7 +19,7 @@ const AcademicSubjectForm: React.FC<AcademicSubjectFormProps> = ({ onSave, onBac
             toast({
                 title: "Validation Error",
                 description: "Code and Name are required fields.",
-                variant: "destructive", // Or appropriate variant for errors
+                variant: "destructive", 
                 duration: 3000,
             });
             return;
@@ -32,15 +31,9 @@ const AcademicSubjectForm: React.FC<AcademicSubjectFormProps> = ({ onSave, onBac
             variant: "default",
             duration: 2000,
         });
-        // Optionally reset form fields after saving
-        // setCode(''); // Might not want to reset if it's auto-generated
-        // setName('');
-        // setDescription('');
-        // setStatus(true);
     };
 
     return (
-        // Adjusted the style prop to match ClassForm, fixing the syntax error
         <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '100%' }}>
             <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Academic Subject</h1>
 

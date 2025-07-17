@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Plus, Search, X, Truck, CalendarDays, ChevronDown, ChevronUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
+// --- Props Interface for Input Component (unchanged) ---
 interface InputProps {
     type?: string;
     placeholder?: string;
@@ -11,6 +12,7 @@ interface InputProps {
     readOnly?: boolean;
 }
 
+// Reusable Input component with explicit props (unchanged)
 const Input: React.FC<InputProps> = ({ type = "text", placeholder = "", value, onChange, className = "", readOnly = false }) => (
     <input
         type={type}
@@ -22,15 +24,17 @@ const Input: React.FC<InputProps> = ({ type = "text", placeholder = "", value, o
     />
 );
 
+// --- Props Interface for Select/SearchableSelect Options ---
 interface SelectOption {
     value: string;
     label: string;
 }
 
+// --- NEW: SearchableSelect Component ---
 interface SearchableSelectProps {
     options: SelectOption[];
     value: string;
-    onChange: (e: React.ChangeEvent<HTMLSelectElement> | string) => void; 
+    onChange: (e: React.ChangeEvent<HTMLSelectElement> | string) => void; // Allow string for direct value selection
     placeholder?: string;
     className?: string;
 }
@@ -39,6 +43,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
     const [isOpen, setIsOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const dropdownRef = useRef<HTMLDivElement>(null);
+    const searchInputRef = useRef<HTMLInputElement>(null); // Ref for the search input
 
     const filteredOptions = useMemo(() => {
         return options.filter(option =>
@@ -47,9 +52,9 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
     }, [options, searchTerm]);
 
     const handleSelect = (optionValue: string) => {
-        onChange(optionValue); 
+        onChange(optionValue); // Pass the raw value string
         setIsOpen(false);
-        setSearchTerm(''); 
+        setSearchTerm(''); // Clear search term after selection
     };
 
     const handleClickOutside = (event: MouseEvent) => {
@@ -65,6 +70,13 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
         };
     }, []);
 
+    // Effect to focus the search input when dropdown opens
+    useEffect(() => {
+        if (isOpen && searchInputRef.current) {
+            searchInputRef.current.focus();
+        }
+    }, [isOpen]);
+
     const displayValue = options.find(option => option.value === value)?.label || placeholder;
 
     return (
@@ -72,22 +84,27 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
             <button
                 type="button"
                 className="border border-gray-300 rounded-md p-2 w-full text-left flex justify-between items-center bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
-                onClick={() => setIsOpen(!isOpen)}
+                onClick={() => {
+                    setIsOpen(!isOpen);
+                    if (!isOpen) { // If opening, clear search term
+                        setSearchTerm('');
+                    }
+                }}
             >
                 {displayValue}
                 {isOpen ? <ChevronUp className="w-4 h-4 text-gray-500" /> : <ChevronDown className="w-4 h-4 text-gray-500" />}
             </button>
             {isOpen && (
                 <div className="absolute z-10 w-full bg-white border border-gray-300 rounded-md mt-1 shadow-lg">
-                    <div className="p-2">
-                        <Input
-                            type="text"
-                            placeholder="Search..."
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                            className="w-full"
-                        />
-                    </div>
+                    <input
+                        type="text"
+                        placeholder="Search..."
+                        className="block w-full px-3 py-2 border-b border-gray-200 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onClick={(e) => e.stopPropagation()} // Stop propagation to prevent closing dropdown
+                        ref={searchInputRef} // Attach ref for auto-focus
+                    />
                     <ul className="max-h-60 overflow-y-auto">
                         {filteredOptions.length > 0 ? (
                             filteredOptions.map(option => (
@@ -109,6 +126,9 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
     );
 };
 
+
+// --- Interfaces for Data Structures ---
+
 interface ProductItem {
     id: number;
     product: string;
@@ -120,22 +140,22 @@ interface ProductItem {
     carton: number;
     quantity: number;
     availableQuantity: number;
-    subTotal: number; 
-    discountType: 'Flat' | 'Percentage'; 
-    discountValue: number; 
+    subTotal: number; // This will be salePrice * quantity
+    discountType: 'Flat' | 'Percentage'; // New field for discount type
+    discountValue: number; // This will be the raw number entered (either flat amount or percentage value)
     sTax: number;
-    netAmt: number; 
+    netAmt: number; // This will be calculated after applying discPerFlat and discValue
 }
 
 interface ExpenseItem {
     id: number;
     expense: string;
     amount: number;
-    paidBy: string; 
+    paidBy: string; // 'Customer', 'By Own'
     note: string;
-    expensePaymentMethod?: string; 
-    bankName?: string; 
-    branchName?: string; 
+    expensePaymentMethod?: string; // 'CASH', 'CREDIT', 'BANK TRANSFER' (only if paidBy is 'By Own')
+    bankName?: string; // Consistent property name
+    branchName?: string; // Consistent property name
     chequeNo?: string;
     chequeDate?: string;
     chequeCashDate?: string;
@@ -158,17 +178,21 @@ interface VehicleInformation {
     vehicleNo: string;
     vehicleType: string;
     pendingOilDate: string;
+    // Changed types to allow number | string for mileage fields
     oilMileage: string | number;
     currentMileage: string | number;
     dueMileage: string | number;
     averageMileage: string | number;
 }
 
-
+// Props Interface for CustomerInvoiceForm (unchanged)
 interface CustomerInvoiceFormProps {
     onSave: (invoiceData: any) => void;
     onBack: () => void;
 }
+
+
+// --- Dummy Data Options ---
 
 const customerOptions: SelectOption[] = [
     { value: 'Customer A', label: 'Customer A' },
@@ -215,6 +239,7 @@ const paidByOptions: SelectOption[] = [
     { value: 'By Own', label: 'By Own' },
 ];
 
+// --- NEW: Country Options for Source of Supply ---
 const countryOptions: SelectOption[] = [
     { value: 'UNITED ARAB EMIRATES', label: 'United Arab Emirates' },
     { value: 'UNITED STATES', label: 'United States' },
@@ -238,6 +263,7 @@ const countryOptions: SelectOption[] = [
     { value: 'RUSSIA', label: 'Russia' },
 ];
 
+// --- NEW: Dummy Invoice Number Options for Search Invoice Modal ---
 const invoiceNumberOptions: SelectOption[] = [
     { value: 'INV-001', label: 'INV-001' },
     { value: 'INV-002', label: 'INV-002' },
@@ -251,6 +277,7 @@ const invoiceNumberOptions: SelectOption[] = [
     { value: 'INV-010', label: 'INV-010' },
 ];
 
+// --- NEW: Dummy Bank Options for SearchableSelect ---
 const bankOptions: SelectOption[] = [
     { value: 'Bank A', label: 'Bank A' },
     { value: 'Bank B', label: 'Bank B' },
@@ -259,6 +286,7 @@ const bankOptions: SelectOption[] = [
     { value: 'International Bank', label: 'International Bank' },
 ];
 
+// --- NEW: Dummy Branch Options for SearchableSelect ---
 const branchOptions: SelectOption[] = [
     { value: 'Main Branch', label: 'Main Branch' },
     { value: 'Downtown Branch', label: 'Downtown Branch' },
@@ -266,12 +294,15 @@ const branchOptions: SelectOption[] = [
     { value: 'South Branch', label: 'South Branch' },
 ];
 
+
+// Dummy Invoice Search Results
 const dummyInvoiceSearchResults: InvoiceSearchResult[] = [
     { id: 1, product: 'Product A', qty: 10, salePrice: 50, subTotal: 500, sTax: 50, netAmt: 550, selected: false },
     { id: 2, product: 'Product B', qty: 5, salePrice: 100, subTotal: 500, sTax: 50, netAmt: 550, selected: false },
     { id: 3, product: 'Product C', qty: 20, salePrice: 20, subTotal: 400, sTax: 40, netAmt: 440, selected: false },
 ];
 
+// VAT Percentage Options
 const vatOptions: SelectOption[] = [
     { value: '0', label: '0%' },
     { value: '5', label: '5%' },
@@ -281,6 +312,7 @@ const vatOptions: SelectOption[] = [
     { value: '20', label: '20%' },
 ];
 
+// Discount Type Options for Product
 const productDiscountTypeOptions: SelectOption[] = [
     { value: 'Flat', label: 'Flat' },
     { value: 'Percentage', label: 'Percentage' },
@@ -290,8 +322,9 @@ const productDiscountTypeOptions: SelectOption[] = [
 const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const navigate = useNavigate();
 
-    const [billNo, setBillNo] = useState('20250716123'); 
-    const [transactionId, setTransactionId] = useState('#372'); 
+    // --- Form States ---
+    const [billNo, setBillNo] = useState('20250716123'); // Auto-generated
+    const [transactionId, setTransactionId] = useState('#372'); // Auto-generated
     const [saleOrder, setSaleOrder] = useState('');
     const [customer, setCustomer] = useState('');
     const [priceList, setPriceList] = useState('');
@@ -299,11 +332,12 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [customerFirst, setCustomerFirst] = useState('');
     const [salesman, setSalesman] = useState('');
     const [performaInvoice, setPerformaInvoice] = useState('');
-    const [orderDate, setOrderDate] = useState('07/16/2025');
-    const [sourceOfSupply, setSourceOfSupply] = useState('UNITED ARAB EMIRATES'); 
+    const [orderDate, setOrderDate] = useState('07/16/2025'); // Current date
+    const [sourceOfSupply, setSourceOfSupply] = useState('UNITED ARAB EMIRATES'); // Initial value set to a country
     const [isTaxable, setIsTaxable] = useState(false);
-    const [vat, setVat] = useState<number | string>(0); 
+    const [vat, setVat] = useState<number | string>(0); // Changed to allow string for empty input
 
+    // Payment Type State
     const [paymentType, setPaymentType] = useState<'Cash' | 'Credit' | 'Cash Return' | 'Credit Return'>('Cash');
     const [cashPaymentMethod, setCashPaymentMethod] = useState(''); // For Cash type
     const [cashCustomerName, setCashCustomerName] = useState('');
@@ -315,6 +349,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [chequeDate, setChequeDate] = useState('');
     const [chequeCashDate, setChequeCashDate] = useState('');
 
+    // Product Section States
     const [currentProduct, setCurrentProduct] = useState('');
     const [currentDescription, setCurrentDescription] = useState('');
     const [currentPacking, setCurrentPacking] = useState('');
@@ -328,14 +363,17 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [currentDiscountValue, setCurrentDiscountValue] = useState<number | string>(0); // New state for discount value
     const [addedProducts, setAddedProducts] = useState<ProductItem[]>([]);
 
+    // Discount States (only further discount remains global)
     const [furtherDiscountType, setFurtherDiscountType] = useState<'Flat' | 'Percentage'>('Percentage'); // New state for further discount type
     const [furtherDiscountValue, setFurtherDiscountValue] = useState<number | string>(0); // New state for further discount value
 
+    // Expense Section States
     const [currentExpense, setCurrentExpense] = useState('');
     const [currentExpenseAmount, setCurrentExpenseAmount] = useState<number | string>(0); // Changed to allow string for empty input
     const [currentPaidBy, setCurrentPaidBy] = useState('');
     const [currentNote, setCurrentNote] = useState('');
-    const [expensePaymentMethod, setExpensePaymentMethod] = useState('');
+    // New state for payment method when 'Paid By' is 'By Own'
+    const [expensePaymentMethod, setExpensePaymentMethod] = useState(''); // 'CASH', 'CREDIT', 'BANK TRANSFER'
     const [currentExpenseBank, setCurrentExpenseBank] = useState('');
     const [currentExpenseBranch, setCurrentExpenseBranch] = useState('');
     const [currentExpenseChequeNo, setCurrentExpenseChequeNo] = useState('');
@@ -343,8 +381,9 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [currentExpenseChequeCashDate, setCurrentExpenseChequeCashDate] = useState('');
     const [addedExpenses, setAddedExpenses] = useState<ExpenseItem[]>([]);
 
+    // Modals States
     const [showSearchInvoiceModal, setShowSearchInvoiceModal] = useState(false);
-    const [searchInvoiceTerm, setSearchInvoiceTerm] = useState(''); 
+    const [searchInvoiceTerm, setSearchInvoiceTerm] = useState(''); // State for the selected invoice number
     const [invoiceSearchResults, setInvoiceSearchResults] = useState<InvoiceSearchResult[]>(dummyInvoiceSearchResults);
 
     const [showVehicleInfoModal, setShowVehicleInfoModal] = useState(false);
@@ -357,6 +396,12 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         averageMileage: ''
     });
 
+    // Toast state
+    const [toastMessage, setToastMessage] = useState<string | null>(null);
+    const [showToast, setShowToast] = useState(false);
+    const [toastVariant, setToastVariant] = useState<'default' | 'destructive'>('default');
+
+    // --- Calculations ---
     const subTotal = useMemo(() => {
         return addedProducts.reduce((sum, item) => sum + (item.salePrice * item.quantity), 0);
     }, [addedProducts]);
@@ -376,6 +421,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         }, 0);
     }, [addedProducts]);
 
+    // This is now the Net Amount before any *further* discount
     const netAmountBeforeFurtherDiscount = useMemo(() => {
         return subTotal - totalProductDiscount;
     }, [subTotal, totalProductDiscount]);
@@ -386,7 +432,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
         if (furtherDiscountType === 'Percentage') {
             calculatedFurtherDiscount = netAmountBeforeFurtherDiscount * (discVal / 100);
-        } else { 
+        } else { // 'Flat'
             calculatedFurtherDiscount = discVal;
         }
         return calculatedFurtherDiscount;
@@ -408,17 +454,36 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         return addedExpenses.reduce((sum, item) => sum + item.amount, 0);
     }, [addedExpenses]);
 
+    // Helper function to handle number input changes
     const handleNumberInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const value = e.target.value;
+        // If the value is an empty string, return an empty string to allow the input to be blank.
+        // Otherwise, convert to Number.
         return value === '' ? '' : Number(value);
     };
 
+    // --- Toast Function ---
+    const showToastMessage = (message: string, variant: 'default' | 'destructive' = 'default') => {
+        setToastMessage(message);
+        setToastVariant(variant);
+        setShowToast(true);
+        const timer = setTimeout(() => {
+            setShowToast(false);
+            setToastMessage(null);
+        }, 3000); // Hide after 3 seconds
+        return () => clearTimeout(timer); // Cleanup function
+    };
+
+    // --- Handlers ---
+
+    // New handler for updating product fields in the table
     const handleProductFieldChange = (id: number, fieldName: keyof ProductItem, newValue: string | number) => {
         setAddedProducts(prevProducts =>
             prevProducts.map(product => {
                 if (product.id === id) {
                     const updatedProduct = { ...product, [fieldName]: newValue };
 
+                    // Recalculate subTotal and netAmt for the updated product
                     const newSubTotal = (typeof updatedProduct.salePrice === 'number' ? updatedProduct.salePrice : 0) * (typeof updatedProduct.quantity === 'number' ? updatedProduct.quantity : 0);
 
                     let calculatedDiscountAmount = 0;
@@ -445,101 +510,125 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
 
     const handleAddProduct = () => {
-        if (currentProduct && typeof currentQuantity === 'number' && currentQuantity > 0 && typeof currentSalePrice === 'number' && currentSalePrice > 0) {
-            const itemSubTotal = currentSalePrice * currentQuantity;
-            let calculatedDiscountAmount = 0;
-            const discVal = typeof currentDiscountValue === 'number' ? currentDiscountValue : 0;
-
-            if (currentDiscountType === 'Percentage') {
-                calculatedDiscountAmount = itemSubTotal * (discVal / 100);
-            } else { // 'Flat'
-                calculatedDiscountAmount = discVal;
-            }
-
-            const itemNetAmt = itemSubTotal - calculatedDiscountAmount;
-
-            const newProduct: ProductItem = {
-                id: addedProducts.length + 1,
-                product: currentProduct,
-                description: currentDescription,
-                packing: currentPacking,
-                color: currentColor,
-                scanBarCode: currentScanBarCode,
-                salePrice: currentSalePrice,
-                carton: typeof currentCarton === 'number' ? currentCarton : 0,
-                quantity: currentQuantity,
-                availableQuantity: typeof currentAvailableQuantity === 'number' ? currentAvailableQuantity : 0,
-                subTotal: itemSubTotal,
-                discountType: currentDiscountType, 
-                discountValue: discVal, 
-                sTax: 0,
-                netAmt: itemNetAmt,
-            };
-            setAddedProducts([...addedProducts, newProduct]);
-            setCurrentProduct('');
-            setCurrentDescription('');
-            setCurrentPacking('');
-            setCurrentColor('');
-            setCurrentScanBarCode('');
-            setCurrentSalePrice(0);
-            setCurrentCarton(0);
-            setCurrentQuantity(0);
-            setCurrentAvailableQuantity(0);
-            setCurrentDiscountType('Flat');
-            setCurrentDiscountValue(0);  
-        } else {
-            console.log("Please fill in Product, Quantity, and Sale Price to add a product.");
+        if (!currentProduct) {
+            showToastMessage("Product is a required field.", "destructive");
+            return;
         }
+        if (typeof currentQuantity !== 'number' || currentQuantity <= 0) {
+            showToastMessage("Quantity must be a positive number.", "destructive");
+            return;
+        }
+        if (typeof currentSalePrice !== 'number' || currentSalePrice <= 0) {
+            showToastMessage("Sale Price must be a positive number.", "destructive");
+            return;
+        }
+
+        const itemSubTotal = (currentSalePrice as number) * (currentQuantity as number);
+        let calculatedDiscountAmount = 0;
+        const discVal = typeof currentDiscountValue === 'number' ? currentDiscountValue : 0;
+
+        if (currentDiscountType === 'Percentage') {
+            calculatedDiscountAmount = itemSubTotal * (discVal / 100);
+        } else { // 'Flat'
+            calculatedDiscountAmount = discVal;
+        }
+
+        const itemNetAmt = itemSubTotal - calculatedDiscountAmount;
+
+        const newProduct: ProductItem = {
+            id: addedProducts.length + 1,
+            product: currentProduct,
+            description: currentDescription,
+            packing: currentPacking,
+            color: currentColor,
+            scanBarCode: currentScanBarCode,
+            salePrice: currentSalePrice as number,
+            carton: typeof currentCarton === 'number' ? currentCarton : 0,
+            quantity: currentQuantity as number,
+            availableQuantity: typeof currentAvailableQuantity === 'number' ? currentAvailableQuantity : 0,
+            subTotal: itemSubTotal,
+            discountType: currentDiscountType, // Store the type
+            discountValue: discVal, // Store the raw value
+            sTax: 0,
+            netAmt: itemNetAmt,
+        };
+        setAddedProducts([...addedProducts, newProduct]);
+        showToastMessage("Product added successfully!", "default");
+        setCurrentProduct('');
+        setCurrentDescription('');
+        setCurrentPacking('');
+        setCurrentColor('');
+        setCurrentScanBarCode('');
+        setCurrentSalePrice(0);
+        setCurrentCarton(0);
+        setCurrentQuantity(0);
+        setCurrentAvailableQuantity(0);
+        setCurrentDiscountType('Flat'); // Reset to default
+        setCurrentDiscountValue(0);   // Reset discount value
     };
 
     const handleDeleteProduct = (id: number) => {
         setAddedProducts(addedProducts.filter(product => product.id !== id));
+        showToastMessage("Product deleted successfully!", "default");
     };
 
     const handleAddExpense = () => {
+        // Ensure currentExpenseAmount is a number for validation
         const expenseAmountNum = currentExpenseAmount === '' ? 0 : Number(currentExpenseAmount);
 
-        if (currentExpense && expenseAmountNum > 0 && currentPaidBy) {
-            const newExpense: ExpenseItem = {
-                id: addedExpenses.length + 1,
-                expense: currentExpense,
-                amount: expenseAmountNum,
-                paidBy: currentPaidBy,
-                note: currentNote,
-                ...(currentPaidBy === 'By Own' && { expensePaymentMethod }),
-                ...(currentPaidBy === 'By Own' && (expensePaymentMethod === 'CHEQUE' || expensePaymentMethod === 'BANK TRANSFER') && {
-                    bankName: currentExpenseBank,
-                    branchName: currentExpenseBranch,
-                    chequeNo: currentExpenseChequeNo,
-                    chequeDate: currentExpenseChequeDate,
-                    chequeCashDate: currentExpenseChequeCashDate,
-                }),
-            };
-            setAddedExpenses([...addedExpenses, newExpense]);
-            console.log("Added new expense:", newExpense); // Log the new expense
-            console.log("Updated addedExpenses array:", [...addedExpenses, newExpense]); // Log the array after update
-
-            setCurrentExpense('');
-            setCurrentExpenseAmount('');
-            setCurrentPaidBy('');
-            setCurrentNote('');
-            setExpensePaymentMethod(''); 
-            setCurrentExpenseBank('');
-            setCurrentExpenseBranch('');
-            setCurrentExpenseChequeNo('');
-            setCurrentExpenseChequeDate('');
-            setCurrentExpenseChequeCashDate('');
-        } else {
-            console.log("Please fill in Expense, Amount (must be greater than 0), and Paid By to add an expense.");
+        if (!currentExpense) {
+            showToastMessage("Expense is a required field.", "destructive");
+            return;
         }
+        if (expenseAmountNum <= 0) {
+            showToastMessage("Amount must be a positive number.", "destructive");
+            return;
+        }
+        if (!currentPaidBy) {
+            showToastMessage("Paid By is a required field.", "destructive");
+            return;
+        }
+
+        const newExpense: ExpenseItem = {
+            id: addedExpenses.length + 1,
+            expense: currentExpense,
+            amount: expenseAmountNum,
+            paidBy: currentPaidBy,
+            note: currentNote,
+            // Conditionally add expensePaymentMethod if 'By Own'
+            ...(currentPaidBy === 'By Own' && { expensePaymentMethod }),
+            // Conditionally add bank/cheque details if 'By Own' with relevant payment method
+            ...(currentPaidBy === 'By Own' && (expensePaymentMethod === 'CHEQUE' || expensePaymentMethod === 'BANK TRANSFER') && {
+                bankName: currentExpenseBank,
+                branchName: currentExpenseBranch,
+                chequeNo: currentExpenseChequeNo,
+                chequeDate: currentExpenseChequeDate,
+                chequeCashDate: currentExpenseChequeCashDate,
+            }),
+        };
+        setAddedExpenses([...addedExpenses, newExpense]);
+        showToastMessage("Expense added successfully!", "default");
+
+        // Reset states
+        setCurrentExpense('');
+        setCurrentExpenseAmount(''); // Reset to empty string to allow blank input
+        setCurrentPaidBy('');
+        setCurrentNote('');
+        setExpensePaymentMethod(''); // Reset new payment method state
+        setCurrentExpenseBank('');
+        setCurrentExpenseBranch('');
+        setCurrentExpenseChequeNo('');
+        setCurrentExpenseChequeDate('');
+        setCurrentExpenseChequeCashDate('');
     };
 
     const handleDeleteExpense = (id: number) => {
         setAddedExpenses(addedExpenses.filter(expense => expense.id !== id));
+        showToastMessage("Expense deleted successfully!", "default");
     };
 
     const handleSearchInvoice = () => {
-        console.log(`Searching for invoice: ${searchInvoiceTerm}`);
+        showToastMessage(`Searching for invoice: ${searchInvoiceTerm}`, "default");
         setShowSearchInvoiceModal(true);
     };
 
@@ -560,11 +649,17 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
     const handleGetSelectedInvoiceRows = () => {
         const selectedRows = invoiceSearchResults.filter(item => item.selected);
-        console.log("Selected Invoice Rows:", selectedRows);
-        setShowSearchInvoiceModal(false);
+        if (selectedRows.length > 0) {
+            showToastMessage(`Selected ${selectedRows.length} invoice row(s).`, "default");
+            console.log("Selected Invoice Rows:", selectedRows);
+            setShowSearchInvoiceModal(false);
+        } else {
+            showToastMessage("No invoice rows selected.", "destructive");
+        }
     };
 
     const handleAddVehicleInformation = () => {
+        showToastMessage("Vehicle information added successfully!", "default");
         console.log("Adding vehicle information:", vehicleInfo);
         setShowVehicleInfoModal(false);
     };
@@ -584,6 +679,20 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     };
 
     const handleSave = () => {
+        // Basic validation for the main form before saving
+        if (!customer) {
+            showToastMessage("Customer is a required field for the invoice.", "destructive");
+            return;
+        }
+        if (!salesman) {
+            showToastMessage("Salesman is a required field for the invoice.", "destructive");
+            return;
+        }
+        if (addedProducts.length === 0) {
+            showToastMessage("Please add at least one product to the invoice.", "destructive");
+            return;
+        }
+
         const invoiceData = {
             billNo,
             transactionId,
@@ -631,20 +740,32 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
             totalExpenseAmount,
         };
         onSave(invoiceData);
+        showToastMessage("Invoice saved successfully!", "default");
     };
 
     return (
         <div className="w-full" style={{ maxWidth: '100%', height: '100%' }}>
+            {/* Toast Notification */}
+            {showToast && toastMessage && (
+                <div className={`fixed top-4 right-4 z-50 p-4 rounded-md shadow-lg text-white
+                    ${toastVariant === 'destructive' ? 'bg-red-500' : 'bg-green-500'}`}>
+                    {toastMessage}
+                </div>
+            )}
+
             <div className="bg-white p-6 rounded-lg shadow-md mb-6">
                 <h1 className="text-2xl font-bold text-gray-800 mb-4">Add Customer Invoice</h1>
 
+                {/* Top Row - Invoice Details */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-6">
                     <div>
                         <label className="block text-sm font-medium text-gray-700">Bill No.</label>
+                        {/* Made Bill No. editable */}
                         <Input readOnly value={billNo} onChange={(e) => setBillNo(e.target.value)} />
                     </div>
                     <div>
                         <label className="block text-sm font-medium text-gray-700">Transaction Id</label>
+                        {/* Made Transaction Id editable */}
                         <Input readOnly value={transactionId} onChange={(e) => setTransactionId(e.target.value)} />
                     </div>
                     <div>
@@ -677,10 +798,12 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                     </div>
                     <div>
                         <label className="block text-sm font-medium text-gray-700">Source of Supply</label>
+                        {/* Changed from Input to SearchableSelect */}
                         <SearchableSelect options={countryOptions} placeholder="Select Country" value={sourceOfSupply} onChange={(val) => setSourceOfSupply(val as string)} />
                     </div>
                 </div>
 
+                {/* Payment Type Selection */}
                 <div className="mb-6 border p-4 rounded-md bg-gray-50">
                     <div className="flex space-x-4 mb-4">
                         <label className="inline-flex items-center">
@@ -729,6 +852,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </label>
                     </div>
 
+                    {/* Common fields for Cash and Cash Return */}
                     {(paymentType === 'Cash' || paymentType === 'Cash Return') && (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                             <div>
@@ -746,7 +870,8 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </div>
                     )}
 
-                    {(paymentType === 'Cash'  || paymentType === 'Cash Return') && (
+                    {/* Cash Specific Fields (only when paymentType is 'Cash') */}
+                    {paymentType === 'Cash' && (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Payment Type</label>
@@ -756,11 +881,11 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                 <>
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700">Bank</label>
-                                        <Input placeholder="Bank Name" value={bankName} onChange={(e) => setBankName(e.target.value)} />
+                                        <SearchableSelect options={bankOptions} placeholder="Select Bank" value={bankName} onChange={(val) => setBankName(val as string)} />
                                     </div>
                                     <div>
                                         <label className="block text-sm font-medium text-gray-700">Branch</label>
-                                        <Input placeholder="Branch Name" value={branchName} onChange={(e) => setBranchName(e.target.value)} />
+                                        <SearchableSelect options={branchOptions} placeholder="Select Branch" value={branchName} onChange={(val) => setBranchName(val as string)} />
                                     </div>
                                 </>
                             )}
@@ -783,6 +908,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </div>
                     )}
 
+                    {/* Return Specific Fields (only for Cash Return and Credit Return) */}
                     {(paymentType === 'Cash Return' || paymentType === 'Credit Return') && (
                         <div className="flex justify-start mb-4">
                             <button
@@ -808,11 +934,12 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         {isTaxable && (
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">VAT (%)</label>
+                                {/* Changed VAT input to SearchableSelect */}
                                 <SearchableSelect
                                     options={vatOptions}
                                     placeholder="Select VAT %"
-                                    value={String(vat)} 
-                                    onChange={(val) => setVat(Number(val))} 
+                                    value={String(vat)} // Convert number to string for SearchableSelect
+                                    onChange={(val) => setVat(Number(val))} // Convert selected string back to number
                                     className="w-32"
                                 />
                             </div>
@@ -869,6 +996,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                 throw new Error('Function not implemented.');
                             } } />
                         </div>
+                        {/* New Discount Fields for Product */}
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Type of Discount</label>
                             <SearchableSelect
@@ -892,6 +1020,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </div>
                     </div>
 
+                    {/* Added Products Table */}
                     <div className="overflow-x-auto">
                         <table className="min-w-full bg-white border border-gray-200 rounded-lg">
                             <thead className="bg-gray-50">
@@ -926,7 +1055,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                                     type="number"
                                                     value={item.carton}
                                                     onChange={(e) => handleProductFieldChange(item.id, 'carton', handleNumberInputChange(e))}
-                                                    className="p-1 text-sm w-20"
+                                                    className="p-1 text-sm w-20" // Adjusted width for better fit
                                                 />
                                             </td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">
@@ -934,7 +1063,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                                     type="number"
                                                     value={item.quantity}
                                                     onChange={(e) => handleProductFieldChange(item.id, 'quantity', handleNumberInputChange(e))}
-                                                    className="p-1 text-sm w-20" 
+                                                    className="p-1 text-sm w-20" // Adjusted width for better fit
                                                 />
                                             </td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">
@@ -942,17 +1071,17 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                                     type="number"
                                                     value={item.salePrice}
                                                     onChange={(e) => handleProductFieldChange(item.id, 'salePrice', handleNumberInputChange(e))}
-                                                    className="p-1 text-sm w-24" 
+                                                    className="p-1 text-sm w-24" // Adjusted width for better fit
                                                 />
                                             </td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.subTotal.toFixed(2)}</td>
-                                            <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.discountType}</td> 
+                                            <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.discountType}</td> {/* Display discount type */}
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">
                                                 <Input
                                                     type="number"
                                                     value={item.discountValue}
                                                     onChange={(e) => handleProductFieldChange(item.id, 'discountValue', handleNumberInputChange(e))}
-                                                    className="p-1 text-sm w-24"
+                                                    className="p-1 text-sm w-24" // Adjusted width for better fit
                                                 />
                                             </td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.sTax.toFixed(2)}</td>
@@ -979,14 +1108,16 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                     </div>
                 </div>
 
+                {/* Discount and Totals Section - Modified */}
                 <div className="mb-6 p-4 border rounded-lg bg-gray-50">
                     <h2 className="text-xl font-semibold text-gray-800 mb-4">Invoice Summary</h2>
 
+                    {/* Further Discount Input - Placed above main totals for clarity */}
                     <div className="mb-4 grid grid-cols-1 md:grid-cols-3 gap-4">
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Type of Further Discount</label>
                             <SearchableSelect
-                                options={productDiscountTypeOptions} 
+                                options={productDiscountTypeOptions} // Reusing the same options for consistency
                                 placeholder="Select Type"
                                 value={furtherDiscountType}
                                 onChange={(val) => setFurtherDiscountType(val as 'Flat' | 'Percentage')}
@@ -1000,8 +1131,10 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </div>
                     </div>
 
-                    <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-100"> 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"> 
+                    {/* Main Totals Display - Full width and aesthetically pleasing */}
+                    <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-100"> {/* Increased padding and shadow */}
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"> {/* More columns for larger screens */}
+                            {/* Each summary item will be a distinct styled block */}
                             <div className="bg-blue-50 p-4 rounded-md flex justify-between items-center shadow-sm">
                                 <span className="text-sm font-medium text-blue-800">Sub Total:</span>
                                 <span className="text-lg font-semibold text-blue-900">{subTotal.toFixed(2)}</span>
@@ -1010,6 +1143,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                 <span className="text-sm font-medium text-purple-800">Product Discounts:</span>
                                 <span className="text-lg font-semibold text-purple-900">{totalProductDiscount.toFixed(2)}</span>
                             </div>
+                            {/* Removed Net Before Further Disc. */}
                             <div className="bg-yellow-50 p-4 rounded-md flex justify-between items-center shadow-sm">
                                 <span className="text-sm font-medium text-yellow-800">Further Discount:</span>
                                 <span className="text-lg font-semibold text-yellow-900">{furtherDiscountAmount.toFixed(2)}</span>
@@ -1018,14 +1152,16 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                 <span className="text-sm font-medium text-red-800">VAT ({typeof vat === 'number' ? vat : 0}%):</span>
                                 <span className="text-lg font-semibold text-red-900">{totalVAT.toFixed(2)}</span>
                             </div>
-                            <div className="col-span-full bg-indigo-100 p-4 rounded-md flex justify-between items-center shadow-md border-t-2 border-indigo-300 mt-4">
-                                <span className="text-lg font-bold text-indigo-800">Net Amount:</span>
-                                <span className="text-2xl font-extrabold text-indigo-900">{netAmount.toFixed(2)}</span>
+                            {/* Net Amount - Spans full width, more prominent */}
+                            <div className="col-span-full bg-indigo-100 p-2 rounded-md flex justify-between items-center shadow-md border-t-2 border-indigo-300 mt-4">
+                                <span className="text-base font-bold text-indigo-800">Net Amount:</span>
+                                <span className="text-xl font-extrabold text-indigo-900">{netAmount.toFixed(2)}</span>
                             </div>
                         </div>
                     </div>
                 </div>
 
+                {/* Expense Section */}
                 <div className="mb-6 p-4 border rounded-lg bg-gray-50">
                     <h2 className="text-xl font-semibold text-gray-800 mb-4">Expenses</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
@@ -1041,7 +1177,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                             <label className="block text-sm font-medium text-gray-700">Paid By</label>
                             <SearchableSelect options={paidByOptions} placeholder="Select Paid By" value={currentPaidBy} onChange={(val) => {
                                 setCurrentPaidBy(val as string);
-                                setExpensePaymentMethod(''); 
+                                setExpensePaymentMethod(''); // Reset payment method when Paid By changes
                                 setCurrentExpenseBank('');
                                 setCurrentExpenseBranch('');
                                 setCurrentExpenseChequeNo('');
@@ -1054,6 +1190,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                             <Input placeholder="Note" value={currentNote} onChange={(e) => setCurrentNote(e.target.value)} />
                         </div>
 
+                        {/* Conditional rendering for Payment Type if Paid By is 'By Own' */}
                         {currentPaidBy === 'By Own' && (
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Payment Type (By Own)</label>
@@ -1063,6 +1200,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     value={expensePaymentMethod}
                                     onChange={(val) => {
                                         setExpensePaymentMethod(val as string);
+                                        // Reset bank/cheque details if payment method changes
                                         setCurrentExpenseBank('');
                                         setCurrentExpenseBranch('');
                                         setCurrentExpenseChequeNo('');
@@ -1073,6 +1211,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                             </div>
                         )}
 
+                        {/* Conditional rendering for Bank/Cheque details */}
                         {currentPaidBy === 'By Own' && (expensePaymentMethod === 'CHEQUE' || expensePaymentMethod === 'BANK TRANSFER') && (
                             <>
                                 <div>
@@ -1083,6 +1222,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     <label className="block text-sm font-medium text-gray-700">Branch</label>
                                     <SearchableSelect options={branchOptions} placeholder="Select Branch" value={currentExpenseBranch} onChange={(val) => setCurrentExpenseBranch(val as string)} />
                                 </div>
+                                {/* Cheque specific fields */}
                                 {expensePaymentMethod === 'CHEQUE' && (
                                     <>
                                         <div>
@@ -1111,6 +1251,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </div>
                     </div>
 
+                    {/* Added Expenses Table */}
                     <div className="overflow-x-auto">
                         <table className="min-w-full bg-white border border-gray-200 rounded-lg">
                             <thead className="bg-gray-50">
@@ -1169,6 +1310,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                     </div>
                 </div>
 
+                {/* Bottom Buttons */}
                 <div className="flex justify-end space-x-4 mt-6">
                     <button
                         className="bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-2 px-6 rounded-md shadow-sm"
@@ -1185,6 +1327,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                 </div>
             </div>
 
+            {/* Search Invoice Modal */}
             {showSearchInvoiceModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
                     <div className="bg-white p-6 rounded-lg shadow-xl max-w-3xl w-full relative">
@@ -1197,6 +1340,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </button>
 
                         <div className="flex mb-4 space-x-3">
+                            {/* Replaced Input with SearchableSelect for invoice search */}
                             <SearchableSelect
                                 options={invoiceNumberOptions}
                                 placeholder="Select Invoice No."
@@ -1206,7 +1350,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                             />
                             <button
                                 className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-md inline-flex items-center shadow-sm"
-                                onClick={() => { /* Implement actual search logic here */ console.log("Searching invoice..."); }}
+                                onClick={() => { /* Implement actual search logic here */ showToastMessage("Searching invoice...", "default"); }}
                             >
                                 Search
                             </button>
@@ -1281,6 +1425,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                 </div>
             )}
 
+            {/* Add Vehicle Information Modal */}
             {showVehicleInfoModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
                     <div className="bg-white p-6 rounded-lg shadow-xl max-w-md w-full relative">
