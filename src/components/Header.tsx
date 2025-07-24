@@ -15,12 +15,14 @@ const Header = ({ onLogout }: HeaderProps) => {
     const navigate = useNavigate();
     const { user } = useAppSelector((state) => state.auth);
 
-    const [userDropdownOpen, setUserDropdownOpen] = useState(false); // Renamed for clarity
-    const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false); // New state for language dropdown
-    const [selectedLanguage, setSelectedLanguage] = useState('English'); // New state for selected language
+    const [userDropdownOpen, setUserDropdownOpen] = useState(false);
+    const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
+    const [selectedLanguage, setSelectedLanguage] = useState('English');
+    // New state for selected language flag
+    const [selectedLanguageFlag, setSelectedLanguageFlag] = useState('/flags/english_flag.png'); // Assuming default English flag path
 
-    const userDropdownRef = useRef<HTMLDivElement>(null); // Renamed for clarity
-    const languageDropdownRef = useRef<HTMLDivElement>(null); // New ref for language dropdown
+    const userDropdownRef = useRef<HTMLDivElement>(null);
+    const languageDropdownRef = useRef<HTMLDivElement>(null);
 
     const handleLogout = () => {
         toast({
@@ -38,8 +40,9 @@ const Header = ({ onLogout }: HeaderProps) => {
         setUserDropdownOpen(false);
     };
 
-    const handleLanguageChange = (language: string) => {
+    const handleLanguageChange = (language: string, flagPath: string) => {
         setSelectedLanguage(language);
+        setSelectedLanguageFlag(flagPath); // Set the flag path
         // Here you would typically dispatch an action to change the application's language
         // For example: dispatch(changeLanguage(language));
         toast({
@@ -68,7 +71,6 @@ const Header = ({ onLogout }: HeaderProps) => {
     return (
         <header className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between">
             <div className="flex items-center">
-                {/* Wrap the logo with Link component */}
                 <Link to="/dashboard" className="cursor-pointer">
                     <img src="/logo.png" alt="My Company Logo" className="h-10" />
                 </Link>
@@ -103,16 +105,17 @@ const Header = ({ onLogout }: HeaderProps) => {
                     </button>
                     {languageDropdownOpen && (
                         <div
-                            className="absolute right-0 mt-2 w-40 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-lg dark:bg-gray-700 dark:divide-gray-600 z-10" // Added z-10 to ensure it's on top
+                            className="absolute right-0 mt-2 w-40 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-lg dark:bg-gray-700 dark:divide-gray-600 z-10"
                             id="language-dropdown-menu"
                         >
                             <ul className="py-2">
                                 <li>
                                     <a
                                         href="#"
-                                        onClick={(e) => { e.preventDefault(); handleLanguageChange('English'); }}
-                                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                                        onClick={(e) => { e.preventDefault(); handleLanguageChange('English', '/flags/english_flag.png'); }}
+                                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                                     >
+                                        <img src="./unitedking.png" alt="English flag" className="mr-2 h-4 w-6" />
                                         English
                                     </a>
                                 </li>
@@ -136,7 +139,7 @@ const Header = ({ onLogout }: HeaderProps) => {
 
                     {userDropdownOpen && (
                         <div
-                            className="absolute right-0 mt-2 w-48 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-lg dark:bg-gray-700 dark:divide-gray-600 z-10" // Added z-10
+                            className="absolute right-0 mt-2 w-48 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-lg dark:bg-gray-700 dark:divide-gray-600 z-10"
                             id="user-dropdown-menu"
                         >
                             <div className="px-4 py-3">
