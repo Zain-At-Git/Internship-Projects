@@ -181,16 +181,10 @@ const CustomerInvoiceList = () => {
                         </button>
                     </div>
                     <div className="relative flex items-center">
-                        <button
-                            className="p-2 border border-gray-300 rounded-l-md hover:bg-gray-100 h-full"
-                            onClick={() => setShowFilterInputs(!showFilterInputs)}
-                        >
-                            <Filter className="w-5 h-5 text-gray-600" />
-                        </button>
                         <input
                             type="text"
                             placeholder="Search..."
-                            className="border border-gray-300 rounded-r-md pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="border border-gray-300 rounded-md pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             value={searchTerm}
                             onChange={(e) => {
                                 setSearchTerm(e.target.value);
@@ -202,68 +196,6 @@ const CustomerInvoiceList = () => {
                     
                 </div>
             </div>
-
-            {showFilterInputs && (
-                <div className="flex flex-wrap gap-4 mb-4 mt-2">
-                    <input
-                        type="text"
-                        placeholder="Filter by Customer Name"
-                        className="border border-gray-300 rounded-md p-2 flex-grow"
-                        value={customerFilter}
-                        onChange={(e) => setCustomerFilter(e.target.value)}
-                    />
-                    <div className="relative flex-grow">
-                        <button
-                            className="border border-gray-300 rounded-md p-2 w-full text-left flex justify-between items-center bg-white"
-                            onClick={() => setShowOrderTypeDropdown(!showOrderTypeDropdown)}
-                        >
-                            {orderTypeFilter || "Filter by Order Type"}
-                            {showOrderTypeDropdown ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-                        </button>
-                        {showOrderTypeDropdown && (
-                            <div className="absolute z-10 w-full bg-white border border-gray-300 rounded-md mt-1 shadow-lg">
-                                <div className="p-2">
-                                    <input
-                                        type="text"
-                                        placeholder="Search order type..."
-                                        className="w-full border border-gray-300 rounded-md p-2 mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                                        value={orderTypeSearchTerm}
-                                        onChange={(e) => setOrderTypeSearchTerm(e.target.value)}
-                                    />
-                                </div>
-                                <ul className="max-h-60 overflow-y-auto">
-                                    <li
-                                        className="px-4 py-2 cursor-pointer hover:bg-gray-100"
-                                        onClick={() => {
-                                            setOrderTypeFilter('');
-                                            setOrderTypeSearchTerm('');
-                                            setShowOrderTypeDropdown(false);
-                                        }}
-                                    >
-                                        All Order Types
-                                    </li>
-                                    {filteredOrderTypes.map((type) => (
-                                        <li
-                                            key={type}
-                                            className="px-4 py-2 cursor-pointer hover:bg-gray-100"
-                                            onClick={() => {
-                                                setOrderTypeFilter(type);
-                                                setOrderTypeSearchTerm(''); 
-                                                setShowOrderTypeDropdown(false);
-                                            }}
-                                        >
-                                            {type}
-                                        </li>
-                                    ))}
-                                    {filteredOrderTypes.length === 0 && (
-                                        <li className="px-4 py-2 text-gray-500">No matching order types</li>
-                                    )}
-                                </ul>
-                            </div>
-                        )}
-                    </div>
-                </div>
-            )}
 
             <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">
