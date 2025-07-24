@@ -31,7 +31,7 @@ const AcademicProgramList = () => {
     );
 
     const sortedAcademicPrograms = useMemo(() => {
-        let sortableItems = [...filteredAcademicPrograms];
+        const sortableItems = [...filteredAcademicPrograms];
         if (sortConfig.key) {
             sortableItems.sort((a, b) => {
                 const aValue = a[sortConfig.key as keyof typeof a];

@@ -45,7 +45,7 @@ const VendorPaymentList = () => {
     });
 
     const sortedVendorPayments = useMemo(() => {
-        let sortableItems = [...filteredVendorPayments];
+        const sortableItems = [...filteredVendorPayments];
         if (sortConfig.key) {
             sortableItems.sort((a, b) => {
                 const aValue = a[sortConfig.key as keyof typeof a];

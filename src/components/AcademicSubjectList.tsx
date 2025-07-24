@@ -29,7 +29,7 @@ const AcademicSubjectList = () => {
     );
 
     const sortedSubjects = useMemo(() => {
-        let sortableItems = [...filteredSubjects];
+        const sortableItems = [...filteredSubjects];
         if (sortConfig.key) {
             sortableItems.sort((a, b) => {
                 const aValue = a[sortConfig.key as keyof typeof a];

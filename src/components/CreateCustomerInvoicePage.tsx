@@ -179,7 +179,7 @@ interface VehicleInformation {
 }
 
 interface CustomerInvoiceFormProps {
-    onSave: (invoiceData: any) => void;
+    onSave: (invoiceData: unknown) => void;
     onBack: () => void;
 }
 

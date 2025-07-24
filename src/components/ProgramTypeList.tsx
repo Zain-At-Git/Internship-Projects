@@ -37,7 +37,7 @@ const ProgramTypeList = () => {
     );
 
     const sortedProgramTypes = useMemo(() => { 
-        let sortableItems = [...filteredProgramTypes];
+        const sortableItems = [...filteredProgramTypes];
         if (sortConfig.key) {
             sortableItems.sort((a, b) => {
                 const aValue = a[sortConfig.key as keyof typeof a];

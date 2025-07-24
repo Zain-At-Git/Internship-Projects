@@ -39,7 +39,7 @@ const ClassList = () => {
     );
 
     const sortedClasses = useMemo(() => { 
-        let sortableItems = [...filteredClasses];
+        const sortableItems = [...filteredClasses];
         if (sortConfig.key) {
             sortableItems.sort((a, b) => {
                 const aValue = a[sortConfig.key as keyof typeof a];

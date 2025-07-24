@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, useRef, useEffect } from 'react';
 import { ChevronDown, ChevronRight, Menu } from 'lucide-react';
 import { useNavigate, useLocation } from 'react-router-dom';

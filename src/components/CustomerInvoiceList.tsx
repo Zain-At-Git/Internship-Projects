@@ -66,7 +66,7 @@ const CustomerInvoiceList = () => {
     });
 
     const sortedCustomerInvoices = useMemo(() => {
-        let sortableItems = [...filteredCustomerInvoices];
+        const sortableItems = [...filteredCustomerInvoices];
         if (sortConfig.key) {
             sortableItems.sort((a, b) => {
                 const aValue = a[sortConfig.key as keyof typeof a];
