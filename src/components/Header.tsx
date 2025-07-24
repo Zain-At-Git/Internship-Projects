@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Search, Bell, Home, LogOut, LayoutDashboard } from 'lucide-react'; 
+import { Search, Bell, Home, LogOut, LayoutDashboard, Languages } from 'lucide-react'; // Import Languages icon
 import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
 import { logout } from '../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
-import { Link, useNavigate } from 'react-router-dom'; 
+import { Link, useNavigate } from 'react-router-dom';
 
 interface HeaderProps {
     onLogout: () => void;
@@ -15,8 +15,12 @@ const Header = ({ onLogout }: HeaderProps) => {
     const navigate = useNavigate();
     const { user } = useAppSelector((state) => state.auth);
 
-    const [dropdownOpen, setDropdownOpen] = useState(false);
-    const dropdownRef = useRef<HTMLDivElement>(null);
+    const [userDropdownOpen, setUserDropdownOpen] = useState(false); // Renamed for clarity
+    const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false); // New state for language dropdown
+    const [selectedLanguage, setSelectedLanguage] = useState('English'); // New state for selected language
+
+    const userDropdownRef = useRef<HTMLDivElement>(null); // Renamed for clarity
+    const languageDropdownRef = useRef<HTMLDivElement>(null); // New ref for language dropdown
 
     const handleLogout = () => {
         toast({
@@ -26,18 +30,32 @@ const Header = ({ onLogout }: HeaderProps) => {
         });
         dispatch(logout());
         onLogout();
-        setDropdownOpen(false);
+        setUserDropdownOpen(false);
     };
 
     const handleDashboardClick = () => {
         navigate('/dashboard');
-        setDropdownOpen(false);
+        setUserDropdownOpen(false);
+    };
+
+    const handleLanguageChange = (language: string) => {
+        setSelectedLanguage(language);
+        // Here you would typically dispatch an action to change the application's language
+        // For example: dispatch(changeLanguage(language));
+        toast({
+            description: `Language changed to ${language}`,
+            duration: 1500,
+        });
+        setLanguageDropdownOpen(false);
     };
 
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-                setDropdownOpen(false);
+            if (userDropdownRef.current && !userDropdownRef.current.contains(event.target as Node)) {
+                setUserDropdownOpen(false);
+            }
+            if (languageDropdownRef.current && !languageDropdownRef.current.contains(event.target as Node)) {
+                setLanguageDropdownOpen(false);
             }
         };
 
@@ -73,22 +91,52 @@ const Header = ({ onLogout }: HeaderProps) => {
                     </span>
                 </div>
 
-                <div className="relative" ref={dropdownRef}>
+                {/* Language Selection Dropdown */}
+                <div className="relative" ref={languageDropdownRef}>
+                    <button
+                        type="button"
+                        className="flex items-center p-2 text-sm font-medium text-gray-700 bg-white border border-gray-300 rounded-md shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500"
+                        onClick={() => setLanguageDropdownOpen(!languageDropdownOpen)}
+                    >
+                        <Languages className="mr-2 h-4 w-4" />
+                        {selectedLanguage}
+                    </button>
+                    {languageDropdownOpen && (
+                        <div
+                            className="absolute right-0 mt-2 w-40 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-lg dark:bg-gray-700 dark:divide-gray-600 z-10" // Added z-10 to ensure it's on top
+                            id="language-dropdown-menu"
+                        >
+                            <ul className="py-2">
+                                <li>
+                                    <a
+                                        href="#"
+                                        onClick={(e) => { e.preventDefault(); handleLanguageChange('English'); }}
+                                        className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
+                                    >
+                                        English
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    )}
+                </div>
+
+                <div className="relative" ref={userDropdownRef}>
                     <button
                         type="button"
                         className="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-gray-300 dark:focus:ring-gray-600"
                         id="user-menu-button"
-                        aria-expanded={dropdownOpen}
+                        aria-expanded={userDropdownOpen}
                         data-dropdown-toggle="user-dropdown"
-                        onClick={() => setDropdownOpen(!dropdownOpen)}
+                        onClick={() => setUserDropdownOpen(!userDropdownOpen)}
                     >
                         <span className="sr-only">Open user menu</span>
                         <img className="w-9 h-9 rounded-full" src="./woman-7062133_1280.png" alt="user photo" />
                     </button>
 
-                    {dropdownOpen && (
+                    {userDropdownOpen && (
                         <div
-                            className="absolute right-0 mt-2 w-48 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-lg dark:bg-gray-700 dark:divide-gray-600"
+                            className="absolute right-0 mt-2 w-48 text-base list-none bg-white divide-y divide-gray-100 rounded-lg shadow-lg dark:bg-gray-700 dark:divide-gray-600 z-10" // Added z-10
                             id="user-dropdown-menu"
                         >
                             <div className="px-4 py-3">
@@ -113,7 +161,7 @@ const Header = ({ onLogout }: HeaderProps) => {
                                         onClick={handleLogout}
                                         className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
                                     >
-                                        <LogOut className="mr-2 h-4 w-4" /> 
+                                        <LogOut className="mr-2 h-4 w-4" />
                                         Sign out
                                     </a>
                                 </li>
