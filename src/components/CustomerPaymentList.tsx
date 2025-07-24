@@ -7,7 +7,7 @@ interface CustomerPaymentItem {
     customer: string;
     paymentType: 'CASH' | 'CHEQUE' | 'BANK TRANSFER';
     paymentDate: string;
-    bank?: string; 
+    bank?: string;
     branch?: string;
     amount: number;
     status: 'Active' | 'In-Active';
@@ -34,9 +34,9 @@ const CustomerPaymentList = () => {
     const [itemsPerPage, setItemsPerPage] = useState(10);
     const [searchTerm, setSearchTerm] = useState('');
     const [sortConfig, setSortConfig] = useState<{ key: string | null; direction: string }>({ key: null, direction: 'ascending' });
-    const [showFilterInputs, setShowFilterInputs] = useState(false); 
+    const [showFilterInputs, setShowFilterInputs] = useState(false);
     const [brandName, setBrandName] = useState('');
-    const [brandDescription, setBrandDescription] = useState(''); 
+    const [brandDescription, setBrandDescription] = useState('');
 
     const [showDeleteModal, setShowDeleteModal] = useState(false);
     const [paymentToDelete, setPaymentToDelete] = useState<number | null>(null);
@@ -162,16 +162,10 @@ const CustomerPaymentList = () => {
                         </button>
                     </div>
                     <div className="relative flex items-center">
-                        <button
-                            className="p-2 border border-gray-300 rounded-l-md hover:bg-gray-100 h-full"
-                            onClick={() => setShowFilterInputs(!showFilterInputs)}
-                        >
-                            <Filter className="w-5 h-5 text-gray-600" />
-                        </button>
                         <input
                             type="text"
                             placeholder="Search..."
-                            className="border border-gray-300 rounded-r-md pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            className="border border-gray-300 rounded-md pl-3 pr-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
                             value={searchTerm}
                             onChange={(e) => {
                                 setSearchTerm(e.target.value);
@@ -180,28 +174,10 @@ const CustomerPaymentList = () => {
                         />
                         <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                     </div>
-                    
+
                 </div>
             </div>
 
-            {showFilterInputs && (
-                <div className="flex flex-wrap gap-4 mb-4 mt-2">
-                    <input
-                        type="text"
-                        placeholder="Enter Customer Name"
-                        className="border border-gray-300 rounded-md p-2 flex-grow"
-                        value={brandName}
-                        onChange={(e) => setBrandName(e.target.value)}
-                    />
-                    <input
-                        type="text"
-                        placeholder="Enter Customer Description"
-                        className="border border-gray-300 rounded-md p-2 flex-grow"
-                        value={brandDescription}
-                        onChange={(e) => setBrandDescription(e.target.value)}
-                    />
-                </div>
-            )}
 
             <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">
@@ -243,10 +219,9 @@ const CustomerPaymentList = () => {
                                         <span
                                             className={`
                                                 font-medium inline-block py-1 px-2 rounded-md text-white text-center min-w-[80px]
-                                                ${
-                                                    paymentItem.status === 'Active'
-                                                        ? 'bg-green-500' 
-                                                        : 'bg-red-500'
+                                                ${paymentItem.status === 'Active'
+                                                    ? 'bg-green-500'
+                                                    : 'bg-red-500'
                                                 }
                                             `}
                                         >
@@ -293,11 +268,10 @@ const CustomerPaymentList = () => {
                         <button
                             key={page}
                             onClick={() => paginate(page)}
-                            className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${
-                                currentPage === page
+                            className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${currentPage === page
                                     ? 'z-10 bg-indigo-600 border-indigo-600 text-white'
                                     : 'bg-white border-gray-300 text-gray-700 hover:bg-gray-50'
-                            }`}
+                                }`}
                         >
                             {page}
                         </button>

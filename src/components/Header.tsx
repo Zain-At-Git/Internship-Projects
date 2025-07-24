@@ -71,7 +71,7 @@ const Header = ({ onLogout }: HeaderProps) => {
     return (
         <header className="bg-white border-b border-gray-200 px-6 py-3 flex items-center justify-between">
             <div className="flex items-center">
-                <Link to="/dashboard" className="cursor-pointer">
+                <Link to="/admindashboard" className="cursor-pointer">
                     <img src="/logo.png" alt="My Company Logo" className="h-10" />
                 </Link>
             </div>
