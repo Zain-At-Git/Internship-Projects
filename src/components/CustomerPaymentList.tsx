@@ -24,6 +24,7 @@ const initialCustomerPayments: CustomerPaymentItem[] = [
     { sr: 8, customer: 'Customer 1', paymentType: 'BANK TRANSFER', paymentDate: '21-April-2025', bank: 'United Bank', branch: 'SA Trader', amount: 6000.00, status: 'Active' },
     { sr: 9, customer: 'Customer 2', paymentType: 'BANK TRANSFER', paymentDate: '20-April-2025', bank: 'Habib Bank', branch: 'Rana Ijaz Ahmad', amount: 200000.00, status: 'Active' },
     { sr: 10, customer: 'Customer 5', paymentType: 'BANK TRANSFER', paymentDate: '10-March-2025', bank: 'Habib Bank', branch: 'Rana Ijaz Ahmad', amount: 50000.00, status: 'Active' },
+    { sr: 11, customer: 'Customer 7', paymentType: 'BANK TRANSFER', paymentDate: '10-March-2025', bank: 'Habib Bank', branch: 'Rana Ijaz Ahmad', amount: 50000.00, status: 'Active' },
 ];
 
 const CustomerPaymentList = () => {
@@ -174,10 +175,8 @@ const CustomerPaymentList = () => {
                         />
                         <Search className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
                     </div>
-
                 </div>
             </div>
-
 
             <div className="overflow-x-auto">
                 <table className="min-w-full bg-white border border-gray-200 rounded-lg">

@@ -22,11 +22,14 @@ import ClassCreatePage from "./pages/ClassCreatePage";
 import AcademicSectionsPage from "./pages/AcademicSectionsPage";
 import AcademicSectionCreatePage from "./pages/AcademicSectionCreatePage";
 
-import CustomerPaymentListPage from "./pages/CustomerPaymentListPage"; 
+import CustomerPaymentListPage from "./pages/CustomerPaymentListPage";
 import CreateCustomerPaymentPage from "./pages/CreateCustomerPaymentPage.tsx";
 
-import CustomerInvoiceListPage from "./pages/CustomerInvoiceListPage"; 
-import CreateCustomerInvoicePage from "./pages/CreateCustomerInvoicePage"; 
+import CustomerInvoiceListPage from "./pages/CustomerInvoiceListPage";
+import CreateCustomerInvoicePage from "./pages/CreateCustomerInvoicePage";
+
+import VendorPaymentListPage from "./pages/VendorPaymentListPage";
+import CreateVendorPaymentPage from "./pages/CreateVendorPaymentPage"; 
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFound";
@@ -60,11 +63,14 @@ const App = () => (
               <Route path="/section" element={<AcademicSectionsPage />} />
               <Route path="/section/create" element={<AcademicSectionCreatePage />} />
 
-              <Route path="/customerpayment" element={<CustomerPaymentListPage />} /> 
-              <Route path="/customerpayment/create" element={<CreateCustomerPaymentPage />} /> 
-              
-              <Route path="/customerinvoice" element={<CustomerInvoiceListPage />} /> 
-              <Route path="/customerinvoice/create" element={<CreateCustomerInvoicePage />} /> 
+              <Route path="/customerpayment" element={<CustomerPaymentListPage />} />
+              <Route path="/customerpayment/create" element={<CreateCustomerPaymentPage />} />
+
+              <Route path="/customerinvoice" element={<CustomerInvoiceListPage />} />
+              <Route path="/customerinvoice/create" element={<CreateCustomerInvoicePage />} />
+
+              <Route path="/vendorpayment" element={<VendorPaymentListPage />} />
+              <Route path="/vendorpayment/create" element={<CreateVendorPaymentPage />} />
 
               <Route path="/" element={<Login />} />
               <Route path="*" element={<NotFound />} />
