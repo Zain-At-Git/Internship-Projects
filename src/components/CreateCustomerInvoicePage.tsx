@@ -32,18 +32,21 @@ interface SelectOption {
 interface SearchableSelectProps {
     options: SelectOption[];
     value: string;
-    onChange: (e: React.ChangeEvent<HTMLSelectElement> | string) => void; 
+    onChange: (e: React.ChangeEvent<HTMLSelectElement> | string) => void;
     placeholder?: string;
     className?: string;
     onSearchTermChange?: (term: string) => void;
     isSearching?: boolean;
+    isLoadingMore?: boolean;
+    hasMore?: boolean;
+    onLoadMore?: () => void;
 }
 
-const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onChange, placeholder = "Select...", className = "", onSearchTermChange, isSearching = false }) => {
+const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onChange, placeholder = "Select...", className = "", onSearchTermChange, isSearching = false, isLoadingMore = false, hasMore = false, onLoadMore }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const dropdownRef = useRef<HTMLDivElement>(null);
-    const searchInputRef = useRef<HTMLInputElement>(null); 
+    const searchInputRef = useRef<HTMLInputElement>(null);
 
     const filteredOptions = useMemo(() => {
         if (onSearchTermChange) { // If parent handles search, just display options
@@ -55,9 +58,9 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
     }, [options, searchTerm, onSearchTermChange]);
 
     const handleSelect = (optionValue: string) => {
-        onChange(optionValue); 
+        onChange(optionValue);
         setIsOpen(false);
-        setSearchTerm(''); 
+        setSearchTerm('');
     };
 
     const handleClickOutside = (event: MouseEvent) => {
@@ -79,6 +82,16 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
         }
     }, [isOpen]);
 
+    const handleScroll = (event: React.UIEvent<HTMLUListElement>) => {
+        const target = event.currentTarget;
+        // Check if scrolled to the bottom (with a small buffer for precision)
+        if (target.scrollHeight - target.scrollTop <= target.clientHeight + 2) {
+            if (onLoadMore && hasMore && !isSearching && !isLoadingMore) {
+                onLoadMore();
+            }
+        }
+    };
+
     const displayValue = options.find(option => option.value === value)?.label || placeholder;
 
     return (
@@ -88,7 +101,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
                 className="border border-gray-300 rounded-md p-2 w-full text-left flex justify-between items-center bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
                 onClick={() => {
                     setIsOpen(!isOpen);
-                    if (!isOpen) { 
+                    if (!isOpen) {
                         setSearchTerm('');
                     }
                 }}
@@ -112,11 +125,11 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
                         onClick={(e) => e.stopPropagation()}
                         ref={searchInputRef}
                     />
-                    <ul className="max-h-60 overflow-y-auto">
-                        {isSearching ? (
+                    <ul className="max-h-60 overflow-y-auto" onScroll={handleScroll}>
+                        {isSearching && options.length === 0 ? (
                             <li className="px-4 py-2 text-gray-500">Searching...</li>
-                        ) : filteredOptions.length > 0 ? (
-                            filteredOptions.map(option => (
+                        ) : options.length > 0 ? (
+                            options.map(option => (
                                 <li
                                     key={option.value}
                                     className="px-4 py-2 cursor-pointer hover:bg-gray-100"
@@ -125,9 +138,12 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
                                     {option.label}
                                 </li>
                             ))
-                        ) : (
+                        ) : searchTerm && !isSearching ? (
                             <li className="px-4 py-2 text-gray-500">No matching options</li>
+                        ) : (
+                            <li className="px-4 py-2 text-gray-500">Type to search</li>
                         )}
+                        {isLoadingMore && <li className="px-4 py-2 text-center text-gray-500">Loading...</li>}
                     </ul>
                 </div>
             )}
@@ -146,21 +162,21 @@ interface ProductItem {
     quantity: number;
     availableQuantity: number;
     subTotal: number;
-    discountType: 'Flat' | 'Percentage'; 
-    discountValue: number; 
+    discountType: 'Flat' | 'Percentage';
+    discountValue: number;
     sTax: number;
-    netAmt: number; 
+    netAmt: number;
 }
 
 interface ExpenseItem {
     id: number;
     expense: string;
     amount: number;
-    paidBy: string; 
+    paidBy: string;
     note: string;
-    expensePaymentMethod?: string; 
+    expensePaymentMethod?: string;
     bankName?: string;
-    branchName?: string; 
+    branchName?: string;
     chequeNo?: string;
     chequeDate?: string;
     chequeCashDate?: string;
@@ -310,8 +326,8 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const navigate = useNavigate();
 
     // --- Form States ---
-    const [billNo, setBillNo] = useState('20250716123'); 
-    const [transactionId, setTransactionId] = useState('#372'); 
+    const [billNo, setBillNo] = useState('20250716123');
+    const [transactionId, setTransactionId] = useState('#372');
     const [saleOrder, setSaleOrder] = useState('');
     const [customer, setCustomer] = useState('');
     const [priceList, setPriceList] = useState('');
@@ -319,16 +335,17 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [customerFirst, setCustomerFirst] = useState('');
     const [salesman, setSalesman] = useState('');
     const [performaInvoice, setPerformaInvoice] = useState('');
-    const [orderDate, setOrderDate] = useState('07/16/2025'); 
+    const [orderDate, setOrderDate] = useState('07/16/2025');
     const [productSearchTerm, setProductSearchTerm] = useState('');
     const [productOptions, setProductOptions] = useState<SelectOption[]>([]);
     const [isSearchingProducts, setIsSearchingProducts] = useState(false);
+
     const [sourceOfSupply, setSourceOfSupply] = useState('UNITED ARAB EMIRATES');
     const [isTaxable, setIsTaxable] = useState(false);
-    const [vat, setVat] = useState<number | string>(0); 
+    const [vat, setVat] = useState<number | string>(0);
 
     const [paymentType, setPaymentType] = useState<'Cash' | 'Credit' | 'Cash Return' | 'Credit Return'>('Cash');
-    const [cashPaymentMethod, setCashPaymentMethod] = useState(''); 
+    const [cashPaymentMethod, setCashPaymentMethod] = useState('');
     const [cashCustomerName, setCashCustomerName] = useState('');
     const [cashMobileNo, setCashMobileNo] = useState('');
     const [cashTRN, setCashTRN] = useState('');
@@ -344,23 +361,23 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [currentColor, setCurrentColor] = useState('');
     const [currentScanBarCode, setCurrentScanBarCode] = useState('');
     const [currentSalePrice, setCurrentSalePrice] = useState<number | string>(0);
-    const [currentCarton, setCurrentCarton] = useState<number | string>(0); 
-    const [currentQuantity, setCurrentQuantity] = useState<number | string>(0); 
-    const [currentAvailableQuantity, setCurrentAvailableQuantity] = useState<number | string>(0); 
-    const [currentDiscountType, setCurrentDiscountType] = useState<'Flat' | 'Percentage'>('Flat'); 
-    const [currentDiscountValue, setCurrentDiscountValue] = useState<number | string>(0); 
+    const [currentCarton, setCurrentCarton] = useState<number | string>(0);
+    const [currentQuantity, setCurrentQuantity] = useState<number | string>(0);
+    const [currentAvailableQuantity, setCurrentAvailableQuantity] = useState<number | string>(0);
+    const [currentDiscountType, setCurrentDiscountType] = useState<'Flat' | 'Percentage'>('Flat');
+    const [currentDiscountValue, setCurrentDiscountValue] = useState<number | string>(0);
     const [addedProducts, setAddedProducts] = useState<ProductItem[]>([]);
 
     // Discount States (only further discount remains global)
-    const [furtherDiscountType, setFurtherDiscountType] = useState<'Flat' | 'Percentage'>('Percentage'); 
-    const [furtherDiscountValue, setFurtherDiscountValue] = useState<number | string>(0); 
+    const [furtherDiscountType, setFurtherDiscountType] = useState<'Flat' | 'Percentage'>('Percentage');
+    const [furtherDiscountValue, setFurtherDiscountValue] = useState<number | string>(0);
 
     // Expense Section States
     const [currentExpense, setCurrentExpense] = useState('');
     const [currentExpenseAmount, setCurrentExpenseAmount] = useState<number | string>(0);
     const [currentPaidBy, setCurrentPaidBy] = useState('');
     const [currentNote, setCurrentNote] = useState('');
-    const [expensePaymentMethod, setExpensePaymentMethod] = useState(''); 
+    const [expensePaymentMethod, setExpensePaymentMethod] = useState('');
     const [currentExpenseBank, setCurrentExpenseBank] = useState('');
     const [currentExpenseBranch, setCurrentExpenseBranch] = useState('');
     const [currentExpenseChequeNo, setCurrentExpenseChequeNo] = useState('');
@@ -458,8 +475,10 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     useEffect(() => {
         if (productSearchTerm.trim().length < 1) { // Start searching on first character
             setProductOptions([]);
+
             return;
         }
+
 
         setIsSearchingProducts(true);
         const delayDebounceFn = setTimeout(() => {
@@ -482,6 +501,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
         return () => clearTimeout(delayDebounceFn);
     }, [productSearchTerm]);
+
 
     const handleProductFieldChange = (id: number, fieldName: keyof ProductItem, newValue: string | number) => {
         setAddedProducts(prevProducts =>
@@ -534,7 +554,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
         if (currentDiscountType === 'Percentage') {
             calculatedDiscountAmount = itemSubTotal * (discVal / 100);
-        } else { 
+        } else {
             calculatedDiscountAmount = discVal;
         }
 
@@ -551,8 +571,8 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
             quantity: currentQuantity as number,
             availableQuantity: typeof currentAvailableQuantity === 'number' ? currentAvailableQuantity : 0,
             subTotal: itemSubTotal,
-            discountType: currentDiscountType, 
-            discountValue: discVal, 
+            discountType: currentDiscountType,
+            discountValue: discVal,
             sTax: 0,
             netAmt: itemNetAmt,
         };
@@ -567,7 +587,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         setCurrentQuantity(0);
         setCurrentAvailableQuantity(0);
         setCurrentDiscountType('Flat');
-        setCurrentDiscountValue(0);  
+        setCurrentDiscountValue(0);
     };
 
     const handleDeleteProduct = (id: number) => {
@@ -611,10 +631,10 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
         // Reset states
         setCurrentExpense('');
-        setCurrentExpenseAmount(''); 
+        setCurrentExpenseAmount('');
         setCurrentPaidBy('');
         setCurrentNote('');
-        setExpensePaymentMethod(''); 
+        setExpensePaymentMethod('');
         setCurrentExpenseBank('');
         setCurrentExpenseBranch('');
         setCurrentExpenseChequeNo('');
@@ -704,7 +724,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
             orderDate,
             sourceOfSupply,
             isTaxable,
-            vat: typeof vat === 'number' ? vat : 0, 
+            vat: typeof vat === 'number' ? vat : 0,
             paymentType,
             cashPaymentMethod,
             cashCustomerName,
@@ -720,7 +740,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                 discountType: product.discountType,
                 discountValue: typeof product.discountValue === 'number' ? product.discountValue : 0,
             })),
-            furtherDiscountType, 
+            furtherDiscountType,
             furtherDiscountValue: typeof furtherDiscountValue === 'number' ? furtherDiscountValue : 0,
             expenses: addedExpenses,
             vehicleInfo: showVehicleInfoModal ? {
@@ -731,7 +751,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                 averageMileage: typeof vehicleInfo.averageMileage === 'number' ? vehicleInfo.averageMileage : 0,
             } : null,
             subTotal,
-            totalProductDiscount, 
+            totalProductDiscount,
             furtherDiscountAmount,
             totalVAT,
             netAmount,
@@ -926,8 +946,8 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                 <SearchableSelect
                                     options={vatOptions}
                                     placeholder="Select VAT %"
-                                    value={String(vat)} 
-                                    onChange={(val) => setVat(Number(val))} 
+                                    value={String(vat)}
+                                    onChange={(val) => setVat(Number(val))}
                                     className="w-32"
                                 />
                             </div>
@@ -945,16 +965,19 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                 <div className="mb-6 p-4 border rounded-lg bg-gray-50">
                     <h2 className="text-xl font-semibold text-gray-800 mb-4">Products</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-4 mb-4">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Product</label>
-                            <SearchableSelect
-                                options={productOptions}
-                                placeholder="Select Product"
-                                value={currentProduct}
-                                onChange={(val) => setCurrentProduct(val as string)}
-                                onSearchTermChange={setProductSearchTerm}
-                                isSearching={isSearchingProducts}
-                            />
+                        <div className="lg:col-span-2">
+                            <div>
+                                <label className="block text-sm font-medium text-gray-700">Product</label>
+                                <SearchableSelect
+                                    options={productOptions}
+                                    placeholder="Select Product"
+                                    value={currentProduct}
+                                    onChange={(val) => setCurrentProduct(val as string)}
+                                    onSearchTermChange={setProductSearchTerm}
+                                    isSearching={isSearchingProducts}
+
+                                />
+                            </div>
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Packing</label>
@@ -984,7 +1007,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                             <label className="block text-sm font-medium text-gray-700">Available Quantity</label>
                             <Input type="number" placeholder="Available Quantity" value={currentAvailableQuantity} readOnly onChange={function (e: React.ChangeEvent<HTMLInputElement>): void {
                                 throw new Error('Function not implemented.');
-                            } } />
+                            }} />
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Type of Discount</label>
@@ -1022,7 +1045,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Qty</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Sale Price</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Sub Total</th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Disc. Type</th> 
+                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Disc. Type</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Disc. Value</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">S.Tax</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Net Amt.</th>
@@ -1042,7 +1065,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                                     type="number"
                                                     value={item.carton}
                                                     onChange={(e) => handleProductFieldChange(item.id, 'carton', handleNumberInputChange(e))}
-                                                    className="p-1 text-sm w-20" 
+                                                    className="p-1 text-sm w-20"
                                                 />
                                             </td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">
@@ -1050,7 +1073,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                                     type="number"
                                                     value={item.quantity}
                                                     onChange={(e) => handleProductFieldChange(item.id, 'quantity', handleNumberInputChange(e))}
-                                                    className="p-1 text-sm w-20" 
+                                                    className="p-1 text-sm w-20"
                                                 />
                                             </td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">
@@ -1058,7 +1081,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                                     type="number"
                                                     value={item.salePrice}
                                                     onChange={(e) => handleProductFieldChange(item.id, 'salePrice', handleNumberInputChange(e))}
-                                                    className="p-1 text-sm w-24" 
+                                                    className="p-1 text-sm w-24"
                                                 />
                                             </td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.subTotal.toFixed(2)}</td>
@@ -1094,7 +1117,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </table>
                     </div>
                 </div>
-                
+
                 <div className="mb-6 p-4 border rounded-lg bg-gray-50">
                     <h2 className="text-xl font-semibold text-gray-800 mb-4">Invoice Summary</h2>
 
@@ -1102,7 +1125,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Type of Further Discount</label>
                             <SearchableSelect
-                                options={productDiscountTypeOptions} 
+                                options={productDiscountTypeOptions}
                                 placeholder="Select Type"
                                 value={furtherDiscountType}
                                 onChange={(val) => setFurtherDiscountType(val as 'Flat' | 'Percentage')}
@@ -1118,7 +1141,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
 
                     <div className="bg-white p-6 rounded-lg shadow-lg border border-gray-100">
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"> 
+                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                             <div className="bg-blue-50 p-4 rounded-md flex justify-between items-center shadow-sm">
                                 <span className="text-sm font-medium text-blue-800">Sub Total:</span>
                                 <span className="text-lg font-semibold text-blue-900">{subTotal.toFixed(2)}</span>
