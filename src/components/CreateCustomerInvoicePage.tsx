@@ -37,17 +37,19 @@ interface SearchableSelectProps {
     className?: string;
     onSearchTermChange?: (term: string) => void;
     isSearching?: boolean;
-
+    onLoadMore?: () => void;
+    hasMore?: boolean;
+    isLoadingMore?: boolean;
 }
 
-const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onChange, placeholder = "Select...", className = "", onSearchTermChange, isSearching = false }) => {
+const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onChange, placeholder = "Select...", className = "", onSearchTermChange, isSearching = false, onLoadMore, hasMore, isLoadingMore }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const dropdownRef = useRef<HTMLDivElement>(null);
     const searchInputRef = useRef<HTMLInputElement>(null);
 
     const filteredOptions = useMemo(() => {
-        if (onSearchTermChange) { // If parent handles search, just display options
+        if (onSearchTermChange) {
             return options;
         }
         return options.filter(option =>
@@ -59,6 +61,15 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
         onChange(optionValue);
         setIsOpen(false);
         setSearchTerm('');
+    };
+
+    const handleScroll = (e: React.UIEvent<HTMLUListElement>) => {
+        const target = e.currentTarget;
+        if (target.scrollHeight - target.scrollTop <= target.clientHeight + 1) {
+            if (hasMore && !isLoadingMore && onLoadMore) {
+                onLoadMore();
+            }
+        }
     };
 
 
@@ -115,24 +126,23 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
                         onClick={(e) => e.stopPropagation()}
                         ref={searchInputRef}
                     />
-                    <ul className="max-h-60 overflow-y-auto">
-                        {isSearching ? (
+                    <ul className="max-h-60 overflow-y-auto" onScroll={handleScroll}>
+                        {isSearching && !isLoadingMore ? (
                             <li className="px-4 py-2 text-gray-500">Searching...</li>
                         ) : filteredOptions.length > 0 ? (
                             filteredOptions.map(option => (
                                 <li
-                                    key={option.value}
+                                    key={option.label} // Use label for key as it's more likely to be unique (SKU + Name)
                                     className="px-4 py-2 cursor-pointer hover:bg-gray-100"
                                     onClick={() => handleSelect(option.value)}
                                 >
                                     {option.label}
                                 </li>
                             ))
-
                         ) : (
                             <li className="px-4 py-2 text-gray-500">No matching options</li>
                         )}
-
+                        {isLoadingMore && <li className="px-4 py-2 text-center text-gray-500">Loading...</li>}
                     </ul>
                 </div>
             )}
@@ -143,6 +153,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
 interface ProductItem {
     id: number;
     product: string;
+    description: string;
     packing: string;
     color: string;
     scanBarCode: string;
@@ -314,7 +325,6 @@ const productDiscountTypeOptions: SelectOption[] = [
 const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const navigate = useNavigate();
 
-    // --- Form States ---
     const [billNo, setBillNo] = useState('20250716123');
     const [transactionId, setTransactionId] = useState('#372');
     const [saleOrder, setSaleOrder] = useState('');
@@ -328,6 +338,9 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [productSearchTerm, setProductSearchTerm] = useState('');
     const [productOptions, setProductOptions] = useState<SelectOption[]>([]);
     const [isSearchingProducts, setIsSearchingProducts] = useState(false);
+    const [isLoadingMoreProducts, setIsLoadingMoreProducts] = useState(false);
+    const [productPage, setProductPage] = useState(1);
+    const [hasMoreProducts, setHasMoreProducts] = useState(true);
 
 
 
@@ -346,8 +359,8 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [chequeDate, setChequeDate] = useState('');
     const [chequeCashDate, setChequeCashDate] = useState('');
 
-    // Product Section States
     const [currentProduct, setCurrentProduct] = useState('');
+    const [currentProductDescription, setCurrentProductDescription] = useState('');
     const [currentPacking, setCurrentPacking] = useState('');
     const [currentColor, setCurrentColor] = useState('');
     const [currentScanBarCode, setCurrentScanBarCode] = useState('');
@@ -359,11 +372,9 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [currentDiscountValue, setCurrentDiscountValue] = useState<number | string>(0);
     const [addedProducts, setAddedProducts] = useState<ProductItem[]>([]);
 
-    // Discount States (only further discount remains global)
     const [furtherDiscountType, setFurtherDiscountType] = useState<'Flat' | 'Percentage'>('Percentage');
     const [furtherDiscountValue, setFurtherDiscountValue] = useState<number | string>(0);
 
-    // Expense Section States
     const [currentExpense, setCurrentExpense] = useState('');
     const [currentExpenseAmount, setCurrentExpenseAmount] = useState<number | string>(0);
     const [currentPaidBy, setCurrentPaidBy] = useState('');
@@ -458,38 +469,75 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         const timer = setTimeout(() => {
             setShowToast(false);
             setToastMessage(null);
-        }, 3000); // Hide after 3 seconds
-        return () => clearTimeout(timer); // Cleanup function
+        }, 3000);
+        return () => clearTimeout(timer);
     };
 
     // Debounced product search
     useEffect(() => {
-        if (productSearchTerm.trim().length < 1) { // Start searching on first character
-            setProductOptions([]);
-            return;
-        }
-
-        setIsSearchingProducts(true);
         const delayDebounceFn = setTimeout(() => {
+            if (productSearchTerm.trim() === '') {
+                setProductOptions([]);
+                return;
+            }
+            setProductOptions([]);
+            setProductPage(1);
+            setHasMoreProducts(true);
+            setIsSearchingProducts(true);
+
             axios.get(`https://demo.algosofttech.com/api/products/search?query=${productSearchTerm}&page=1`)
                 .then(response => {
                     const fetchedProducts = response.data.map((product: any) => ({
-                        value: product.Name, // The value passed to onChange
-                        label: `${product.SKU} - ${product.Name}`, // The text displayed in the dropdown
+                        value: product.Name,
+                        label: `${product.SKU} - ${product.Name}`,
                     }));
                     setProductOptions(fetchedProducts);
+                    // If we get fewer results than a full page, or 0, assume no more pages
+                    if (response.data.length === 0) {
+                        setHasMoreProducts(false);
+                    }
                 })
                 .catch(error => {
                     console.error("Error fetching products:", error);
                     showToastMessage("Failed to fetch products.", "destructive");
+                    setHasMoreProducts(false);
                 })
                 .finally(() => {
                     setIsSearchingProducts(false);
                 });
-        }, 300); // 300ms debounce
+        }, 300);
 
         return () => clearTimeout(delayDebounceFn);
     }, [productSearchTerm]);
+
+    const loadMoreProducts = () => {
+        if (isSearchingProducts || isLoadingMoreProducts || !hasMoreProducts) {
+            return;
+        }
+
+        const nextPage = productPage + 1;
+        setIsLoadingMoreProducts(true);
+        axios.get(`https://demo.algosofttech.com/api/products/search?query=${productSearchTerm}&page=${nextPage}`)
+            .then(response => {
+                const newProducts = response.data.map((product: any) => ({
+                    value: product.Name,
+                    label: `${product.SKU} - ${product.Name}`,
+                }));
+                setProductOptions(prev => [...prev, ...newProducts]);
+                setProductPage(nextPage);
+                if (response.data.length === 0) {
+                    setHasMoreProducts(false);
+                }
+            })
+            .catch(error => {
+                console.error("Error fetching more products:", error);
+                showToastMessage("Failed to fetch more products.", "destructive");
+                setHasMoreProducts(false);
+            })
+            .finally(() => {
+                setIsLoadingMoreProducts(false);
+            });
+    };
 
     const handleProductFieldChange = (id: number, fieldName: keyof ProductItem, newValue: string | number) => {
         setAddedProducts(prevProducts =>
@@ -551,6 +599,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         const newProduct: ProductItem = {
             id: addedProducts.length + 1,
             product: currentProduct,
+            description: currentProductDescription,
             packing: currentPacking,
             color: currentColor,
             scanBarCode: currentScanBarCode,
@@ -567,6 +616,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         setAddedProducts([...addedProducts, newProduct]);
         showToastMessage("Product added successfully!", "default");
         setCurrentProduct('');
+        setCurrentProductDescription('');
         setCurrentPacking('');
         setCurrentColor('');
         setCurrentScanBarCode('');
@@ -963,10 +1013,15 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     onChange={(val) => setCurrentProduct(val as string)}
                                     onSearchTermChange={setProductSearchTerm}
                                     isSearching={isSearchingProducts}
-
-
+                                    onLoadMore={loadMoreProducts}
+                                    hasMore={hasMoreProducts}
+                                    isLoadingMore={isLoadingMoreProducts}
                                 />
                             </div>
+                        </div>
+                        <div className="lg:col-span-2">
+                            <label className="block text-sm font-medium text-gray-700">Description</label>
+                            <Input placeholder="Description" value={currentProductDescription} onChange={(e) => setCurrentProductDescription(e.target.value)} />
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Packing</label>
@@ -1027,6 +1082,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                 <tr>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Sr #</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
+                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Description</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Packing</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Color</th>
                                     <th className="px-8 py-2 text-left text-xs font-medium text-gray-500 uppercase">Carton</th>
@@ -1046,6 +1102,14 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                         <tr key={item.id}>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.id}</td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.product}</td>
+                                            <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">
+                                                <Input
+                                                    type="text"
+                                                    value={item.description}
+                                                    onChange={(e) => handleProductFieldChange(item.id, 'description', e.target.value)}
+                                                    className="p-1 text-sm w-48"
+                                                />
+                                            </td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.packing || '-'}</td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.color || '-'}</td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">
@@ -1096,7 +1160,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={13} className="px-4 py-2 text-center text-sm text-gray-500">
+                                        <td colSpan={14} className="px-4 py-2 text-center text-sm text-gray-500">
                                             No products added.
                                         </td>
                                     </tr>
@@ -1249,7 +1313,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Expense</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Paid By</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Note</th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Payment Method</th> {/* New column */}
+                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Payment Method</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Bank Name</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Branch Name</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Cheque NO</th>
@@ -1336,7 +1400,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                             />
                             <button
                                 className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-md inline-flex items-center shadow-sm"
-                                onClick={() => { /* Implement actual search logic here */ showToastMessage("Searching invoice...", "default"); }}
+                                onClick={() => { showToastMessage("Searching invoice...", "default"); }}
                             >
                                 Search
                             </button>
@@ -1411,7 +1475,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                 </div>
             )}
 
-            {/* Add Vehicle Information Modal */}
             {showVehicleInfoModal && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50 p-4">
                     <div className="bg-white p-6 rounded-lg shadow-xl max-w-md w-full relative">
