@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Plus, Search, X, Truck, CalendarDays, ChevronDown, ChevronUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import axios from 'axios';
 
 interface InputProps {
     type?: string;
@@ -1060,7 +1061,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </table>
                     </div>
                 </div>
-
                 
                 <div className="mb-6 p-4 border rounded-lg bg-gray-50">
                     <h2 className="text-xl font-semibold text-gray-800 mb-4">Invoice Summary</h2>
