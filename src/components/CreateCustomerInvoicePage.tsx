@@ -1021,7 +1021,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </div>
                     </div>
 
-                    {/* Added Products Table */}
                     <div className="overflow-x-auto">
                         <table className="min-w-full bg-white border border-gray-200 rounded-lg">
                             <thead className="bg-gray-50">
@@ -1030,12 +1029,12 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Packing</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Color</th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Carton</th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Qty</th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Sale Price</th>
+                                    <th className="px-8 py-2 text-left text-xs font-medium text-gray-500 uppercase">Carton</th>
+                                    <th className="px-10 py-2 text-left text-xs font-medium text-gray-500 uppercase">Qty</th>
+                                    <th className="px-10 py-2 text-left text-xs font-medium text-gray-500 uppercase">Sale Price</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Sub Total</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Disc. Type</th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Disc. Value</th>
+                                    <th className="px-10 py-2 text-left text-xs font-medium text-gray-500 uppercase">Disc. Value</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">S.Tax</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Net Amt.</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Action</th>
