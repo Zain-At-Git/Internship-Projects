@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState, useMemo, useRef, useEffect } from 'react';
 import { Plus, Search, X, Truck, CalendarDays, ChevronDown, ChevronUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -34,19 +35,24 @@ interface SearchableSelectProps {
     onChange: (e: React.ChangeEvent<HTMLSelectElement> | string) => void; 
     placeholder?: string;
     className?: string;
+    onSearchTermChange?: (term: string) => void;
+    isSearching?: boolean;
 }
 
-const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onChange, placeholder = "Select...", className = "" }) => {
+const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onChange, placeholder = "Select...", className = "", onSearchTermChange, isSearching = false }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const dropdownRef = useRef<HTMLDivElement>(null);
     const searchInputRef = useRef<HTMLInputElement>(null); 
 
     const filteredOptions = useMemo(() => {
+        if (onSearchTermChange) { // If parent handles search, just display options
+            return options;
+        }
         return options.filter(option =>
             option.label.toLowerCase().includes(searchTerm.toLowerCase())
         );
-    }, [options, searchTerm]);
+    }, [options, searchTerm, onSearchTermChange]);
 
     const handleSelect = (optionValue: string) => {
         onChange(optionValue); 
@@ -97,12 +103,19 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
                         placeholder="Search..."
                         className="block w-full px-3 py-2 border-b border-gray-200 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                         value={searchTerm}
-                        onChange={(e) => setSearchTerm(e.target.value)}
+                        onChange={(e) => {
+                            setSearchTerm(e.target.value);
+                            if (onSearchTermChange) {
+                                onSearchTermChange(e.target.value);
+                            }
+                        }}
                         onClick={(e) => e.stopPropagation()}
                         ref={searchInputRef}
                     />
                     <ul className="max-h-60 overflow-y-auto">
-                        {filteredOptions.length > 0 ? (
+                        {isSearching ? (
+                            <li className="px-4 py-2 text-gray-500">Searching...</li>
+                        ) : filteredOptions.length > 0 ? (
                             filteredOptions.map(option => (
                                 <li
                                     key={option.value}
@@ -122,12 +135,9 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
     );
 };
 
-
-
 interface ProductItem {
     id: number;
     product: string;
-    description: string;
     packing: string;
     color: string;
     scanBarCode: string;
@@ -193,12 +203,6 @@ const customerOptions: SelectOption[] = [
 const salesmanOptions: SelectOption[] = [
     { value: 'Salesman 1', label: 'Salesman 1' },
     { value: 'Salesman 2', label: 'Salesman 2' },
-];
-
-const productOptions: SelectOption[] = [
-    { value: 'Product X', label: 'Product X' },
-    { value: 'Product Y', label: 'Product Y' },
-    { value: 'Product Z', label: 'Product Z' },
 ];
 
 const packingOptions: SelectOption[] = [
@@ -316,6 +320,9 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [salesman, setSalesman] = useState('');
     const [performaInvoice, setPerformaInvoice] = useState('');
     const [orderDate, setOrderDate] = useState('07/16/2025'); 
+    const [productSearchTerm, setProductSearchTerm] = useState('');
+    const [productOptions, setProductOptions] = useState<SelectOption[]>([]);
+    const [isSearchingProducts, setIsSearchingProducts] = useState(false);
     const [sourceOfSupply, setSourceOfSupply] = useState('UNITED ARAB EMIRATES');
     const [isTaxable, setIsTaxable] = useState(false);
     const [vat, setVat] = useState<number | string>(0); 
@@ -333,7 +340,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
     // Product Section States
     const [currentProduct, setCurrentProduct] = useState('');
-    const [currentDescription, setCurrentDescription] = useState('');
     const [currentPacking, setCurrentPacking] = useState('');
     const [currentColor, setCurrentColor] = useState('');
     const [currentScanBarCode, setCurrentScanBarCode] = useState('');
@@ -448,6 +454,34 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         return () => clearTimeout(timer); // Cleanup function
     };
 
+    // Debounced product search
+    useEffect(() => {
+        if (productSearchTerm.trim().length < 1) { // Start searching on first character
+            setProductOptions([]);
+            return;
+        }
+
+        setIsSearchingProducts(true);
+        const delayDebounceFn = setTimeout(() => {
+            axios.get(`https://demo.algosofttech.com/api/products/search?query=${productSearchTerm}&page=1`)
+                .then(response => {
+                    const fetchedProducts = response.data.map((product: any) => ({
+                        value: product.Name, // The value passed to onChange
+                        label: `${product.SKU} - ${product.Name}`, // The text displayed in the dropdown
+                    }));
+                    setProductOptions(fetchedProducts);
+                })
+                .catch(error => {
+                    console.error("Error fetching products:", error);
+                    showToastMessage("Failed to fetch products.", "destructive");
+                })
+                .finally(() => {
+                    setIsSearchingProducts(false);
+                });
+        }, 300); // 300ms debounce
+
+        return () => clearTimeout(delayDebounceFn);
+    }, [productSearchTerm]);
 
     const handleProductFieldChange = (id: number, fieldName: keyof ProductItem, newValue: string | number) => {
         setAddedProducts(prevProducts =>
@@ -509,7 +543,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         const newProduct: ProductItem = {
             id: addedProducts.length + 1,
             product: currentProduct,
-            description: currentDescription,
             packing: currentPacking,
             color: currentColor,
             scanBarCode: currentScanBarCode,
@@ -526,7 +559,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         setAddedProducts([...addedProducts, newProduct]);
         showToastMessage("Product added successfully!", "default");
         setCurrentProduct('');
-        setCurrentDescription('');
         setCurrentPacking('');
         setCurrentColor('');
         setCurrentScanBarCode('');
@@ -915,11 +947,14 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6 gap-4 mb-4">
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Product</label>
-                            <SearchableSelect options={productOptions} placeholder="Select Product" value={currentProduct} onChange={(val) => setCurrentProduct(val as string)} />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-700">Description</label>
-                            <Input placeholder="Description" value={currentDescription} onChange={(e) => setCurrentDescription(e.target.value)} />
+                            <SearchableSelect
+                                options={productOptions}
+                                placeholder="Select Product"
+                                value={currentProduct}
+                                onChange={(val) => setCurrentProduct(val as string)}
+                                onSearchTermChange={setProductSearchTerm}
+                                isSearching={isSearchingProducts}
+                            />
                         </div>
                         <div>
                             <label className="block text-sm font-medium text-gray-700">Packing</label>
@@ -981,7 +1016,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                 <tr>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Sr #</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Product</th>
-                                    <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Description</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Packing</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Color</th>
                                     <th className="px-4 py-2 text-left text-xs font-medium text-gray-500 uppercase">Carton</th>
@@ -1001,7 +1035,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                         <tr key={item.id}>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.id}</td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.product}</td>
-                                            <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.description || '-'}</td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.packing || '-'}</td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">{item.color || '-'}</td>
                                             <td className="px-4 py-2 whitespace-nowrap text-sm text-gray-900">
@@ -1052,7 +1085,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     ))
                                 ) : (
                                     <tr>
-                                        <td colSpan={14} className="px-4 py-2 text-center text-sm text-gray-500">
+                                        <td colSpan={13} className="px-4 py-2 text-center text-sm text-gray-500">
                                             No products added.
                                         </td>
                                     </tr>
