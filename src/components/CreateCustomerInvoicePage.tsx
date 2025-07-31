@@ -37,12 +37,10 @@ interface SearchableSelectProps {
     className?: string;
     onSearchTermChange?: (term: string) => void;
     isSearching?: boolean;
-    isLoadingMore?: boolean;
-    hasMore?: boolean;
-    onLoadMore?: () => void;
+
 }
 
-const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onChange, placeholder = "Select...", className = "", onSearchTermChange, isSearching = false, isLoadingMore = false, hasMore = false, onLoadMore }) => {
+const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onChange, placeholder = "Select...", className = "", onSearchTermChange, isSearching = false }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const dropdownRef = useRef<HTMLDivElement>(null);
@@ -82,15 +80,6 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
         }
     }, [isOpen]);
 
-    const handleScroll = (event: React.UIEvent<HTMLUListElement>) => {
-        const target = event.currentTarget;
-        // Check if scrolled to the bottom (with a small buffer for precision)
-        if (target.scrollHeight - target.scrollTop <= target.clientHeight + 2) {
-            if (onLoadMore && hasMore && !isSearching && !isLoadingMore) {
-                onLoadMore();
-            }
-        }
-    };
 
     const displayValue = options.find(option => option.value === value)?.label || placeholder;
 
@@ -125,11 +114,11 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
                         onClick={(e) => e.stopPropagation()}
                         ref={searchInputRef}
                     />
-                    <ul className="max-h-60 overflow-y-auto" onScroll={handleScroll}>
-                        {isSearching && options.length === 0 ? (
+                    <ul className="max-h-60 overflow-y-auto">
+                        {isSearching ? (
                             <li className="px-4 py-2 text-gray-500">Searching...</li>
-                        ) : options.length > 0 ? (
-                            options.map(option => (
+                        ) : filteredOptions.length > 0 ? (
+                            filteredOptions.map(option => (
                                 <li
                                     key={option.value}
                                     className="px-4 py-2 cursor-pointer hover:bg-gray-100"
@@ -138,12 +127,11 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
                                     {option.label}
                                 </li>
                             ))
-                        ) : searchTerm && !isSearching ? (
-                            <li className="px-4 py-2 text-gray-500">No matching options</li>
+
                         ) : (
-                            <li className="px-4 py-2 text-gray-500">Type to search</li>
+                            <li className="px-4 py-2 text-gray-500">No matching options</li>
                         )}
-                        {isLoadingMore && <li className="px-4 py-2 text-center text-gray-500">Loading...</li>}
+
                     </ul>
                 </div>
             )}
@@ -340,6 +328,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [productOptions, setProductOptions] = useState<SelectOption[]>([]);
     const [isSearchingProducts, setIsSearchingProducts] = useState(false);
 
+
     const [sourceOfSupply, setSourceOfSupply] = useState('UNITED ARAB EMIRATES');
     const [isTaxable, setIsTaxable] = useState(false);
     const [vat, setVat] = useState<number | string>(0);
@@ -476,8 +465,12 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         if (productSearchTerm.trim().length < 1) { // Start searching on first character
             setProductOptions([]);
 
+
+
             return;
         }
+
+
 
 
         setIsSearchingProducts(true);
@@ -501,6 +494,8 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
         return () => clearTimeout(delayDebounceFn);
     }, [productSearchTerm]);
+
+
 
 
     const handleProductFieldChange = (id: number, fieldName: keyof ProductItem, newValue: string | number) => {
@@ -975,6 +970,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     onChange={(val) => setCurrentProduct(val as string)}
                                     onSearchTermChange={setProductSearchTerm}
                                     isSearching={isSearchingProducts}
+
 
                                 />
                             </div>
