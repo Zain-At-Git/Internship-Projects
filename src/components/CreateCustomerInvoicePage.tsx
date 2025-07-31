@@ -61,6 +61,7 @@ const SearchableSelect: React.FC<SearchableSelectProps> = ({ options, value, onC
         setSearchTerm('');
     };
 
+
     const handleClickOutside = (event: MouseEvent) => {
         if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
             setIsOpen(false);
@@ -329,6 +330,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [isSearchingProducts, setIsSearchingProducts] = useState(false);
 
 
+
     const [sourceOfSupply, setSourceOfSupply] = useState('UNITED ARAB EMIRATES');
     const [isTaxable, setIsTaxable] = useState(false);
     const [vat, setVat] = useState<number | string>(0);
@@ -464,14 +466,8 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     useEffect(() => {
         if (productSearchTerm.trim().length < 1) { // Start searching on first character
             setProductOptions([]);
-
-
-
             return;
         }
-
-
-
 
         setIsSearchingProducts(true);
         const delayDebounceFn = setTimeout(() => {
@@ -494,9 +490,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
         return () => clearTimeout(delayDebounceFn);
     }, [productSearchTerm]);
-
-
-
 
     const handleProductFieldChange = (id: number, fieldName: keyof ProductItem, newValue: string | number) => {
         setAddedProducts(prevProducts =>
