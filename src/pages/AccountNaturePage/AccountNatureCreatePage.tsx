@@ -33,11 +33,11 @@ const AccountNatureCreatePage = () => {
 
     const handleSaveAccountNature = (accountNatureData: AccountNatureData) => {
         console.log("Saving new account nature:", accountNatureData);
-        navigate('/account-nature'); 
+        navigate('/accountnature'); 
     };
 
     const handleBack = () => {
-        navigate('/account-nature'); 
+        navigate('/accountnature'); 
     };
 
     if (!isAuthenticated) {
