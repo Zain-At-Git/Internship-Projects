@@ -1,3 +1,4 @@
+import React from 'react';
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -33,6 +34,9 @@ import CreateVendorPaymentPage from "./pages/VendorPaymentPage/CreateVendorPayme
 
 import AccountGroupsPage from "./pages/AccountGroupPage/AccountGroupsPage.tsx";
 import AccountGroupCreatePage from "./pages/AccountGroupPage/AccountGroupCreatePage.tsx";
+
+import AccountNaturesPage from "./pages/AccountNaturePage/AccountNaturesPage.tsx";
+import AccountNatureCreatePage from "./pages/AccountNaturePage/AccountNatureCreatePage.tsx";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFoundPage/NotFound.tsx";
@@ -76,7 +80,10 @@ const App = () => (
               <Route path="/vendorpayment/create" element={<CreateVendorPaymentPage />} />
 
               <Route path="/accountgroup" element={<AccountGroupsPage />} />
-              <Route path="/account-groups/create" element={<AccountGroupCreatePage />} />
+              <Route path="/accountgroup/create" element={<AccountGroupCreatePage />} />
+
+              <Route path="/accountnature" element={<AccountNaturesPage />} />
+              <Route path="/account-natures/create" element={<AccountNatureCreatePage />} />
 
               <Route path="/" element={<Login />} />
               <Route path="*" element={<NotFound />} />

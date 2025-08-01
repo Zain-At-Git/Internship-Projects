@@ -1,0 +1,213 @@
+import React, { useState, useMemo } from 'react';
+import { ChevronDown, ChevronUp, Search } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+
+const toast = ({ title, description, variant, duration }: { title: string; description: string; variant: string; duration: number }) => {
+    console.log(`Toast: ${title} - ${description} (Variant: ${variant})`);
+};
+
+interface AccountNatureData {
+    code: string;
+    name: string;
+    description: string;
+    statementType: string;
+    status: boolean;
+}
+
+
+interface AccountNatureFormProps {
+    onSave: (accountNature: AccountNatureData) => void;
+    onBack: () => void;
+}
+
+const statementTypeOptions = [
+    { value: 'Balance Sheet', label: 'Balance Sheet' },
+    { value: 'Profit and Loss Statement', label: 'Profit and Loss Statement' },
+];
+
+const SearchableDropdown = ({ value, onChange, options, label, placeholder }: { value: string, onChange: (value: string) => void, options: { value: string, label: string }[], label: string, placeholder: string }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const [searchTerm, setSearchTerm] = useState('');
+
+    const filteredOptions = options.filter(option =>
+        option.label.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    const displayValue = options.find(option => option.value === value)?.label || '';
+
+    const handleSelect = (optionValue: string) => {
+        onChange(optionValue);
+        setIsOpen(false);
+        setSearchTerm('');
+    };
+
+    return (
+        <div className="relative">
+            <label htmlFor={label} className="block text-sm font-medium text-gray-700 mb-1">
+                {label}<span className="text-red-500">*</span>
+            </label>
+            <div className="relative">
+                <input
+                    type="text"
+                    id={label}
+                    placeholder={placeholder}
+                    className="mt-1 block w-full px-3 py-2 pr-10 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                    value={isOpen ? searchTerm : displayValue}
+                    onFocus={() => setIsOpen(true)}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    onBlur={() => setTimeout(() => setIsOpen(false), 200)}
+                    required
+                />
+                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                    {isOpen ? <ChevronUp className="h-5 w-5 text-gray-400" /> : <ChevronDown className="h-5 w-5 text-gray-400" />}
+                </div>
+            </div>
+            {isOpen && (
+                <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg max-h-48 overflow-y-auto">
+                    {filteredOptions.length > 0 ? (
+                        filteredOptions.map((option) => (
+                            <div
+                                key={option.value}
+                                className="px-3 py-2 cursor-pointer hover:bg-gray-100"
+                                onMouseDown={() => handleSelect(option.value)}
+                            >
+                                {option.label}
+                            </div>
+                        ))
+                    ) : (
+                        <div className="px-3 py-2 text-gray-500">No options found.</div>
+                    )}
+                </div>
+            )}
+        </div>
+    );
+};
+
+const AccountNatureForm: React.FC<AccountNatureFormProps> = ({ onSave, onBack }) => {
+    const navigate = useNavigate();
+    const [code, setCode] = useState('AN-0000001');
+    const [name, setName] = useState('');
+    const [description, setDescription] = useState('');
+    const [statementType, setStatementType] = useState('');
+    const [status, setStatus] = useState(true);
+
+    const handleSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+
+        if (!code || !name || !statementType) {
+            toast({
+                title: "Validation Error",
+                description: "Code, Name, and Statement Type are required fields.",
+                variant: "destructive",
+                duration: 3000,
+            });
+            return;
+        }
+
+        onSave({
+            code,
+            name,
+            description,
+            statementType,
+            status,
+        });
+
+        toast({
+            title: "Success!",
+            description: "Account Nature saved successfully.",
+            variant: "default",
+            duration: 2000,
+        });
+    };
+
+    return (
+        <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '105%' }}>
+            <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Account Nature</h1>
+
+            <form onSubmit={handleSubmit}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label htmlFor="code" className="block text-sm font-medium text-gray-700 mb-1">
+                            Code<span className="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="code"
+                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                            value={code}
+                            onChange={(e) => setCode(e.target.value)}
+                            required
+                        />
+                    </div>
+                    <div>
+                        <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">
+                            Name<span className="text-red-500">*</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="name"
+                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            required
+                        />
+                    </div>
+                </div>
+
+                <div className="mb-6">
+                    <SearchableDropdown
+                        value={statementType}
+                        onChange={setStatementType}
+                        options={statementTypeOptions}
+                        label="Statement Type"
+                        placeholder="Select Statement Type"
+                    />
+                </div>
+
+                <div className="mb-6">
+                    <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">
+                        Description
+                    </label>
+                    <textarea
+                        id="description"
+                        rows={4}
+                        className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm resize-y"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                    ></textarea>
+                </div>
+
+                <div className="mb-6 flex items-center">
+                    <input
+                        type="checkbox"
+                        id="status"
+                        className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                        checked={status}
+                        onChange={(e) => setStatus(e.target.checked)}
+                    />
+                    <label htmlFor="status" className="ml-2 block text-sm font-medium text-gray-700">
+                        Status
+                    </label>
+                </div>
+
+                <div className="flex justify-start space-x-4">
+                    <button
+                        type="submit"
+                        className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm"
+                    >
+                        Save
+                    </button>
+                    <button
+                        type="button"
+                        onClick={onBack}
+                        className="bg-gray-700 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-md shadow-sm"
+                    >
+                        Back
+                    </button>
+                </div>
+            </form>
+        </div>
+    );
+};
+
+export default AccountNatureForm;
