@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { loginUser, clearError } from '../store/slices/authSlice';
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { loginUser, clearError } from '../../store/slices/authSlice';
 import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
@@ -15,12 +15,10 @@ const Login = () => {
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
 
-  // Clear any previous errors when component mounts
   useEffect(() => {
     dispatch(clearError());
   }, [dispatch]);
 
-  // Handle successful authentication - redirect to dashboard
   useEffect(() => {
     if (isAuthenticated) {
       navigate('/dashboard', { replace: true });

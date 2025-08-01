@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { Plus, ChevronDown, ChevronUp, FileText, FileSpreadsheet, Printer, Search, Edit, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-// Sample data for Journal Vouchers
 const initialVouchers = [
     { sr: 1, bookingDate: '2025-07-25', voucherNo: 'JV-0001', documentNo: 'DOC-123', name: 'Rent Payment', description: 'Monthly office rent.', status: 'Active' },
     { sr: 2, bookingDate: '2025-07-24', voucherNo: 'JV-0002', documentNo: 'DOC-124', name: 'Stationery Purchase', description: 'Purchase of office supplies.', status: 'Active' },

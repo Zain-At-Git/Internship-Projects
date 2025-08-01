@@ -18,7 +18,6 @@ const Header = ({ onLogout }: HeaderProps) => {
     const [userDropdownOpen, setUserDropdownOpen] = useState(false);
     const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
     const [selectedLanguage, setSelectedLanguage] = useState('English');
-    // New state for selected language flag
     const [selectedLanguageFlag, setSelectedLanguageFlag] = useState('/flags/english_flag.png'); // Assuming default English flag path
 
     const userDropdownRef = useRef<HTMLDivElement>(null);
@@ -42,9 +41,7 @@ const Header = ({ onLogout }: HeaderProps) => {
 
     const handleLanguageChange = (language: string, flagPath: string) => {
         setSelectedLanguage(language);
-        setSelectedLanguageFlag(flagPath); // Set the flag path
-        // Here you would typically dispatch an action to change the application's language
-        // For example: dispatch(changeLanguage(language));
+        setSelectedLanguageFlag(flagPath);
         toast({
             description: `Language changed to ${language}`,
             duration: 1500,
@@ -93,7 +90,6 @@ const Header = ({ onLogout }: HeaderProps) => {
                     </span>
                 </div>
 
-                {/* Language Selection Dropdown */}
                 <div className="relative" ref={languageDropdownRef}>
                     <button
                         type="button"
