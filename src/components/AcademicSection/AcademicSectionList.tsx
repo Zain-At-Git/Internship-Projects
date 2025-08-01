@@ -2,7 +2,6 @@ import React, { useState, useMemo } from 'react';
 import { Plus, ChevronDown, ChevronUp, FileText, FileSpreadsheet, Printer, Search, Edit, Trash2 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-// Define the interface for an AcademicSection item
 interface AcademicSectionItem {
     sr: number;
     code: string;

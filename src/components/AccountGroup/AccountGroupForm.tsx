@@ -2,14 +2,11 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { XCircle, CheckCircle } from 'lucide-react';
 
-// Define the shape of the data the form will submit
 interface AccountGroupFormProps {
     onSave: (accountGroup: { groupCode: string; groupName: string; description: string; status: boolean }) => void;
     onBack: () => void;
 }
 
-// A simple mock for the toast notification system
-// In a real application, you would use a library like shadcn/ui's toast or a similar solution.
 const useToast = () => {
     const [toastState, setToastState] = useState({ visible: false, title: '', description: '', variant: 'default' });
 
@@ -40,7 +37,6 @@ const useToast = () => {
 };
 
 const AccountGroupForm: React.FC<AccountGroupFormProps> = ({ onSave, onBack }) => {
-    // State for the form inputs
     const [groupCode, setGroupCode] = useState('AG-0001');
     const [groupName, setGroupName] = useState('');
     const [description, setDescription] = useState('');
@@ -48,10 +44,8 @@ const AccountGroupForm: React.FC<AccountGroupFormProps> = ({ onSave, onBack }) =
 
     const { toast, ToastComponent } = useToast();
 
-    // Handler for form submission
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
-        // Simple form validation
         if (!groupCode || !groupName) {
             toast({
                 title: "Validation Error",
@@ -61,9 +55,7 @@ const AccountGroupForm: React.FC<AccountGroupFormProps> = ({ onSave, onBack }) =
             });
             return;
         }
-        // Call the onSave prop with the form data
         onSave({ groupCode, groupName, description, status });
-        // Show success toast
         toast({
             title: "Success!",
             description: "Account Group saved successfully.",
