@@ -1237,7 +1237,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     value={expensePaymentMethod}
                                     onChange={(val) => {
                                         setExpensePaymentMethod(val as string);
-                                        // Reset bank/cheque details if payment method changes
                                         setCurrentExpenseBank('');
                                         setCurrentExpenseBranch('');
                                         setCurrentExpenseChequeNo('');
