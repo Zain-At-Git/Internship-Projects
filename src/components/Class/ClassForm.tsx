@@ -46,7 +46,7 @@ const ClassForm: React.FC<ClassFormProps> = ({ onSave, onBack }) => {
     };
 
     return (
-        <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '100%' }}>
+        <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '90%' }}>
             <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Class</h1> {/* <--- Updated heading */}
 
             <form onSubmit={handleSubmit}>

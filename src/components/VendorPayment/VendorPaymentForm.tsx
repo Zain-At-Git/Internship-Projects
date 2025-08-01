@@ -284,12 +284,11 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
     };
 
     return (
-        <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '100%' }}>
+        <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '102%' }}>
             <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Vendor Payment</h1>
 
             <form onSubmit={(e) => e.preventDefault()}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                    {/* GRN */}
                     <div>
                         <label htmlFor="grn" className="block text-sm font-medium text-gray-700 mb-1">
                             GRN<span className="text-red-500">*</span>
@@ -679,7 +678,7 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                 </div>
 
                 {/* Status Toggle */}
-                <div className="mb-6 flex items-center">
+                <div className="flex items-center relative bottom-2">
                     <input
                         type="checkbox"
                         id="status"
@@ -693,9 +692,9 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex justify-start space-x-4"> {/* Changed to justify-start */}
+                <div className="flex justify-start space-x-4 mt-2"> 
                     <button
-                        type="submit" // Changed to type="submit" for the primary save button
+                        type="submit"
                         onClick={() => handleAction('save')}
                         className="bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2 px-4 rounded-md shadow-sm inline-flex items-center"
                     >

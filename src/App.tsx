@@ -29,7 +29,10 @@ import CustomerInvoiceListPage from "./pages/CustomerInvoicePage/CustomerInvoice
 import CreateCustomerInvoicePage from "./pages/CustomerInvoicePage/CreateCustomerInvoicePage.tsx";
 
 import VendorPaymentListPage from "./pages/VendorPaymentPage/VendorPaymentListPage.tsx";
-import CreateVendorPaymentPage from "./pages/VendorPaymentPage/CreateVendorPaymentPage.tsx"; 
+import CreateVendorPaymentPage from "./pages/VendorPaymentPage/CreateVendorPaymentPage.tsx";
+
+import AccountGroupsPage from "./pages/AccountGroupPage/AccountGroupsPage.tsx";
+import AccountGroupCreatePage from "./pages/AccountGroupPage/AccountGroupCreatePage.tsx";
 
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFoundPage/NotFound.tsx";
@@ -71,6 +74,9 @@ const App = () => (
 
               <Route path="/vendorpayment" element={<VendorPaymentListPage />} />
               <Route path="/vendorpayment/create" element={<CreateVendorPaymentPage />} />
+
+              <Route path="/accountgroup" element={<AccountGroupsPage />} />
+              <Route path="/account-groups/create" element={<AccountGroupCreatePage />} />
 
               <Route path="/" element={<Login />} />
               <Route path="*" element={<NotFound />} />

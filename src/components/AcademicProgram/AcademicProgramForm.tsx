@@ -63,7 +63,7 @@ const AcademicProgramForm: React.FC<AcademicProgramFormProps> = ({ onSave, onBac
     };
 
     return (
-        <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '100%' }}>
+        <div className="bg-white p-6 rounded-lg shadow-md w-full" style={{ maxWidth: '100%', height: '105%' }}>
             <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Academic Program</h1>
 
             <form onSubmit={handleSubmit}>
