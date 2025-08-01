@@ -38,11 +38,6 @@ const ClassForm: React.FC<ClassFormProps> = ({ onSave, onBack }) => {
             variant: "default",
             duration: 2000,
         });
-        // Optionally reset form fields after saving
-        // setCode('');
-        // setName('');
-        // setDescription('');
-        // setStatus(true);
     };
 
     return (

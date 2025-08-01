@@ -450,7 +450,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
             if (item.discountType === 'Percentage') {
                 calculatedDiscountAmount = itemSubTotal * (discVal / 100);
-            } else { // 'Flat'
+            } else { 
                 calculatedDiscountAmount = discVal;
             }
             return sum + calculatedDiscountAmount;
@@ -467,7 +467,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
         if (furtherDiscountType === 'Percentage') {
             calculatedFurtherDiscount = netAmountBeforeFurtherDiscount * (discVal / 100);
-        } else { // 'Flat'
+        } else { 
             calculatedFurtherDiscount = discVal;
         }
         return calculatedFurtherDiscount;
@@ -494,7 +494,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         return value === '' ? '' : Number(value);
     };
 
-    // --- Toast Function ---
     const showToastMessage = (message: string, variant: 'default' | 'destructive' = 'default') => {
         setToastMessage(message);
         setToastVariant(variant);
@@ -534,7 +533,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
 
                     if (updatedProduct.discountType === 'Percentage') {
                         calculatedDiscountAmount = newSubTotal * (discVal / 100);
-                    } else { // 'Flat'
+                    } else { 
                         calculatedDiscountAmount = discVal;
                     }
 
@@ -649,7 +648,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         setAddedExpenses([...addedExpenses, newExpense]);
         showToastMessage("Expense added successfully!", "default");
 
-        // Reset states
         setCurrentExpense('');
         setCurrentExpenseAmount('');
         setCurrentPaidBy('');
@@ -1215,7 +1213,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                             <label className="block text-sm font-medium text-gray-700">Paid By</label>
                             <SearchableSelect options={paidByOptions} placeholder="Select Paid By" value={currentPaidBy} onChange={(val) => {
                                 setCurrentPaidBy(val as string);
-                                setExpensePaymentMethod(''); // Reset payment method when Paid By changes
+                                setExpensePaymentMethod(''); 
                                 setCurrentExpenseBank('');
                                 setCurrentExpenseBranch('');
                                 setCurrentExpenseChequeNo('');
@@ -1257,7 +1255,6 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                                     <label className="block text-sm font-medium text-gray-700">Branch</label>
                                     <SearchableSelect options={branchOptions} placeholder="Select Branch" value={currentExpenseBranch} onChange={(val) => setCurrentExpenseBranch(val as string)} />
                                 </div>
-                                {/* Cheque specific fields */}
                                 {expensePaymentMethod === 'CHEQUE' && (
                                     <>
                                         <div>
