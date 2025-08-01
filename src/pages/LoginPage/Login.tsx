@@ -2,8 +2,8 @@ import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { loginUser, clearMessages } from '../store/slices/authSlice';
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { loginUser, clearMessages } from '../../store/slices/authSlice';
 import { useNavigate } from 'react-router-dom';
 import { toast } from '@/hooks/use-toast';
 

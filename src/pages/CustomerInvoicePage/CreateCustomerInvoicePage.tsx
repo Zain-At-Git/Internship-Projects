@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import Header from '@/components/Header'; 
-import Sidebar from '@/components/Sidebar'; 
-import CustomerInvoiceList from '@/components/CustomerInvoiceList';
+import Header from '@/components/Header/Header';
+import Sidebar from '@/components/Sidebar/Sidebar';
+import CreateCustomerInvoiceForm from '@/components/CustomerInvoice/CreateCustomerInvoicePage'; // Assuming the component is named CreateCustomerInvoicePage.tsx and imported as CreateCustomerInvoiceForm for clarity on this page.
 import { useNavigate } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch'; 
-import { logout } from '../store/slices/authSlice';
-import { toast } from '@/hooks/use-toast'; 
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { logout } from '../../store/slices/authSlice';
+import { toast } from '@/hooks/use-toast';
 
-const CustomerInvoiceListPage = () => {
+const CreateCustomerInvoicePage = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { isAuthenticated } = useAppSelector((state) => state.auth);
@@ -24,6 +24,17 @@ const CustomerInvoiceListPage = () => {
         navigate('/login', { replace: true });
     };
 
+
+    const handleSaveInvoice = () => {
+        console.log("Invoice save initiated (from page component). Navigating back to list.");
+        navigate('/customerinvoice'); 
+    };
+
+    const handleBack = () => {
+        console.log("Navigating back to customer invoice list.");
+        navigate('/customerinvoice'); 
+    };
+
     if (!isAuthenticated) {
         return (
             <div className="flex items-center justify-center h-screen bg-gray-100">
@@ -37,12 +48,12 @@ const CustomerInvoiceListPage = () => {
             <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
-                <main className="flex-1 overflow-y-auto p-6">
-                    <CustomerInvoiceList /> 
+                <main className="flex-1 overflow-y-auto p-6 bg-gray-100 flex items-center justify-center">
+                    <CreateCustomerInvoiceForm onSave={handleSaveInvoice} onBack={handleBack} />
                 </main>
             </div>
         </div>
     );
 };
 
-export default CustomerInvoiceListPage;
+export default CreateCustomerInvoicePage;

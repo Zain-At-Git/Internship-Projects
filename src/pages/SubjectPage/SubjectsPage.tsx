@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import Header from '@/components/Header';
-import Sidebar from '@/components/Sidebar';
-import AcademicProgramList from '@/components/AcademicProgramList'; 
+import Header from '@/components/Header/Header'; 
+import Sidebar from '@/components/Sidebar/Sidebar'; 
+import AcademicSubjectList from '@/components/AcademicSubject/AcademicSubjectList'; 
 import { useNavigate } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { logout } from '../store/slices/authSlice';
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { logout } from '../../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
 
-const AcademicProgramsPage = () => {
+const SubjectsPage = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { isAuthenticated } = useAppSelector((state) => state.auth);
@@ -25,7 +25,7 @@ const AcademicProgramsPage = () => {
     };
 
     if (!isAuthenticated) {
-        return <p>Please log in to view this page.</p>;
+        return <p>Please log in to view this page.</p>; 
     }
 
     return (
@@ -34,11 +34,11 @@ const AcademicProgramsPage = () => {
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
                 <main className="flex-1 overflow-y-auto p-6">
-                    <AcademicProgramList /> 
+                    <AcademicSubjectList />
                 </main>
             </div>
         </div>
     );
 };
 
-export default AcademicProgramsPage; 
+export default SubjectsPage;

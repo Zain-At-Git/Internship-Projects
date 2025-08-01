@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import Header from '@/components/Header';
-import Sidebar from '@/components/Sidebar';
-import CustomerPaymentForm from '@/components/CustomerPaymentForm'; 
+import Header from '@/components/Header/Header';
+import Sidebar from '@/components/Sidebar/Sidebar';
+import CustomerPaymentForm from '@/components/CustomerPayment/CustomerPaymentForm'; 
 import { useNavigate } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { logout } from '../store/slices/authSlice';
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { logout } from '../../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
 
 const CreateCustomerPaymentPage = () => {

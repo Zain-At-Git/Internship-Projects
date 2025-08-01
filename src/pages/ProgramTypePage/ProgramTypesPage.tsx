@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import Header from '@/components/Header'; 
-import Sidebar from '@/components/Sidebar'; 
-import CustomerPaymentList from '@/components/CustomerPaymentList'; 
+import Header from '@/components/Header/Header';
+import Sidebar from '@/components/Sidebar/Sidebar';
+import ProgramTypeList from '@/components/ProgramType/ProgramTypeList'; 
 import { useNavigate } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch'; 
-import { logout } from '../store/slices/authSlice';
-import { toast } from '@/hooks/use-toast'; 
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { logout } from '../../store/slices/authSlice';
+import { toast } from '@/hooks/use-toast';
 
-const CustomerPaymentListPage = () => {
+const ProgramTypesPage = () => { 
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { isAuthenticated } = useAppSelector((state) => state.auth);
@@ -17,7 +17,7 @@ const CustomerPaymentListPage = () => {
         toast({
             title: "Logged Out",
             description: "You have been successfully logged out.",
-            variant: "default",
+            variant: "default", 
             duration: 2000,
         });
         dispatch(logout());
@@ -25,11 +25,7 @@ const CustomerPaymentListPage = () => {
     };
 
     if (!isAuthenticated) {
-        return (
-            <div className="flex items-center justify-center h-screen bg-gray-100">
-                <p className="text-xl text-gray-700">Please log in to view this page.</p>
-            </div>
-        );
+        return <p>Please log in to view this page.</p>; 
     }
 
     return (
@@ -38,11 +34,11 @@ const CustomerPaymentListPage = () => {
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
                 <main className="flex-1 overflow-y-auto p-6">
-                    <CustomerPaymentList />
+                    <ProgramTypeList /> 
                 </main>
             </div>
         </div>
     );
 };
 
-export default CustomerPaymentListPage;
+export default ProgramTypesPage; 

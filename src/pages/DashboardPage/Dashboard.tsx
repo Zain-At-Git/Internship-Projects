@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import Sidebar from '@/components/Sidebar';
-import DashboardContent from '@/components/DashboardContent';
-import Header from '@/components/Header';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { logout, clearMessages } from '../store/slices/authSlice';
+import Sidebar from '@/components/Sidebar/Sidebar';
+import DashboardContent from '@/components/Dashboard/DashboardContent';
+import Header from '@/components/Header/Header';
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { logout, clearMessages } from '../../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
 
 const Dashboard = () => {

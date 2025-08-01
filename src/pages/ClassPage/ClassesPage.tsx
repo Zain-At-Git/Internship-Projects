@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import Header from '@/components/Header';
-import Sidebar from '@/components/Sidebar';
-import ProgramTypeList from '@/components/ProgramTypeList'; 
+import Header from '@/components/Header/Header';
+import Sidebar from '@/components/Sidebar/Sidebar';
+import ClassList from '@/components/Class/ClassList';
 import { useNavigate } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { logout } from '../store/slices/authSlice';
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { logout } from '../../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
 
-const ProgramTypesPage = () => { 
+const ClassesPage = () => { 
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { isAuthenticated } = useAppSelector((state) => state.auth);
@@ -17,7 +17,7 @@ const ProgramTypesPage = () => {
         toast({
             title: "Logged Out",
             description: "You have been successfully logged out.",
-            variant: "default", 
+            variant: "default",
             duration: 2000,
         });
         dispatch(logout());
@@ -25,7 +25,7 @@ const ProgramTypesPage = () => {
     };
 
     if (!isAuthenticated) {
-        return <p>Please log in to view this page.</p>; 
+        return <p>Please log in to view this page.</p>;
     }
 
     return (
@@ -34,11 +34,11 @@ const ProgramTypesPage = () => {
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
                 <main className="flex-1 overflow-y-auto p-6">
-                    <ProgramTypeList /> 
+                    <ClassList /> 
                 </main>
             </div>
         </div>
     );
 };
 
-export default ProgramTypesPage; 
+export default ClassesPage; 

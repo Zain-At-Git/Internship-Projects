@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
-import Header from '@/components/Header';
-import Sidebar from '@/components/Sidebar';
-import ProgramTypeForm from '@/components/ProgramTypeForm'; 
+import Header from '@/components/Header/Header'; 
+import Sidebar from '@/components/Sidebar/Sidebar'; 
+import AcademicSectionList from '@/components/AcademicSection/AcademicSectionList';
 import { useNavigate } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { logout } from '../store/slices/authSlice';
-import { toast } from '@/hooks/use-toast';
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch'; 
+import { logout } from '../../store/slices/authSlice';
+import { toast } from '@/hooks/use-toast'; 
 
-const ProgramTypeCreatePage = () => { 
+const AcademicSectionsPage = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { isAuthenticated } = useAppSelector((state) => state.auth);
@@ -24,15 +24,6 @@ const ProgramTypeCreatePage = () => {
         navigate('/login', { replace: true });
     };
 
-    const handleSaveProgramType = (programTypeData: { code: string; name: string; description: string; status: boolean }) => {
-        console.log("Saving new Program Type:", programTypeData);
-        navigate('/programtype');
-    };
-
-    const handleBack = () => {
-        navigate('/programtype');
-    };
-
     if (!isAuthenticated) {
         return <p>Please log in to view this page.</p>;
     }
@@ -42,12 +33,12 @@ const ProgramTypeCreatePage = () => {
             <Sidebar collapsed={sidebarCollapsed} onToggle={() => setSidebarCollapsed(!sidebarCollapsed)} />
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
-                <main className="flex-1 overflow-y-auto p-6 bg-gray-100 flex items-center justify-center">
-                    <ProgramTypeForm onSave={handleSaveProgramType} onBack={handleBack} /> 
+                <main className="flex-1 overflow-y-auto p-6">
+                    <AcademicSectionList />
                 </main>
             </div>
         </div>
     );
 };
 
-export default ProgramTypeCreatePage; 
+export default AcademicSectionsPage;

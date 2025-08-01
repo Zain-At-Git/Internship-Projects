@@ -5,34 +5,34 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Provider } from 'react-redux';
 import { store } from './store/store';
-import Login from "./pages/Login";
-import Dashboard from "./pages/Dashboard";
-import SubjectsPage from "./pages/SubjectsPage";
-import AcademicSubjectCreatePage from "./pages/AcademicSubjectCreatePage";
+import Login from "./pages/LoginPage/Login.tsx";
+import Dashboard from "./pages/DashboardPage/Dashboard.tsx";
+import SubjectsPage from "./pages/SubjectPage/SubjectsPage.tsx";
+import AcademicSubjectCreatePage from "./pages/SubjectPage/AcademicSubjectCreatePage.tsx";
 
-import ProgramTypesPage from "./pages/ProgramTypesPage";
-import ProgramTypeCreatePage from "./pages/ProgramTypeCreatePage";
+import ProgramTypesPage from "./pages/ProgramTypePage/ProgramTypesPage.tsx";
+import ProgramTypeCreatePage from "./pages/ProgramTypePage/ProgramTypeCreatePage.tsx";
 
-import AcademicProgramsPage from "./pages/AcademicProgramsPage";
-import AcademicProgramCreatePage from "./pages/AcademicProgramCreatePage";
+import AcademicProgramsPage from "./pages/AcademicProgramPage/AcademicProgramsPage.tsx";
+import AcademicProgramCreatePage from "./pages/AcademicProgramPage/AcademicProgramCreatePage.tsx";
 
-import ClassesPage from "./pages/ClassesPage";
-import ClassCreatePage from "./pages/ClassCreatePage";
+import ClassesPage from "./pages/ClassPage/ClassesPage.tsx";
+import ClassCreatePage from "./pages/ClassPage/ClassCreatePage.tsx";
 
-import AcademicSectionsPage from "./pages/AcademicSectionsPage";
-import AcademicSectionCreatePage from "./pages/AcademicSectionCreatePage";
+import AcademicSectionsPage from "./pages/AcademicSectionPage/AcademicSectionsPage.tsx";
+import AcademicSectionCreatePage from "./pages/AcademicSectionPage/AcademicSectionCreatePage.tsx";
 
-import CustomerPaymentListPage from "./pages/CustomerPaymentListPage";
-import CreateCustomerPaymentPage from "./pages/CreateCustomerPaymentPage.tsx";
+import CustomerPaymentListPage from "./pages/CustomerPaymentPage/CustomerPaymentListPage.tsx";
+import CreateCustomerPaymentPage from "./pages/CustomerPaymentPage/CreateCustomerPaymentPage.tsx.tsx";
 
-import CustomerInvoiceListPage from "./pages/CustomerInvoiceListPage";
-import CreateCustomerInvoicePage from "./pages/CreateCustomerInvoicePage";
+import CustomerInvoiceListPage from "./pages/CustomerInvoicePage/CustomerInvoiceListPage.tsx";
+import CreateCustomerInvoicePage from "./pages/CustomerInvoicePage/CreateCustomerInvoicePage.tsx";
 
-import VendorPaymentListPage from "./pages/VendorPaymentListPage";
-import CreateVendorPaymentPage from "./pages/CreateVendorPaymentPage"; 
+import VendorPaymentListPage from "./pages/VendorPaymentPage/VendorPaymentListPage.tsx";
+import CreateVendorPaymentPage from "./pages/VendorPaymentPage/CreateVendorPaymentPage.tsx"; 
 
 import ProtectedRoute from "./components/ProtectedRoute";
-import NotFound from "./pages/NotFound";
+import NotFound from "./pages/NotFoundPage/NotFound.tsx";
 
 const queryClient = new QueryClient();
 

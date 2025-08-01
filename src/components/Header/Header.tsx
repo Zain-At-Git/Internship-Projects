@@ -1,8 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Search, Bell, Home, LogOut, LayoutDashboard, Languages } from 'lucide-react'; // Import Languages icon
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { logout } from '../store/slices/authSlice';
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { logout } from '../../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
 import { Link, useNavigate } from 'react-router-dom';
 

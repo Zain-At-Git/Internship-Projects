@@ -1,22 +1,13 @@
 import React, { useState } from 'react';
-import Header from '@/components/Header';
-import Sidebar from '@/components/Sidebar';
-import AcademicProgramForm from '@/components/AcademicProgramForm'; 
+import Header from '@/components/Header/Header'; 
+import Sidebar from '@/components/Sidebar/Sidebar'; 
+import AcademicSubjectForm from '@/components/AcademicSubject/AcademicSubjectForm'; 
 import { useNavigate } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { logout } from '../store/slices/authSlice';
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { logout } from '../../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
 
-interface AcademicProgramData {
-    code: string;
-    name: string;
-    description: string;
-    programType: string;
-    programFee: number;
-    status: boolean;
-}
-
-const AcademicProgramCreatePage = () => {
+const AcademicSubjectCreatePage = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { isAuthenticated } = useAppSelector((state) => state.auth);
@@ -33,13 +24,13 @@ const AcademicProgramCreatePage = () => {
         navigate('/login', { replace: true });
     };
 
-    const handleSaveAcademicProgram = (programData: AcademicProgramData) => {
-        console.log("Saving new academic program:", programData);
-        navigate('/academicprogram'); 
+    const handleSaveSubject = (subjectData: { code: string; name: string; description: string; status: boolean }) => {
+        console.log("Saving new subject:", subjectData);
+        navigate('/subjects');
     };
 
     const handleBack = () => {
-        navigate('/academicprogram'); 
+        navigate('/subjects'); 
     };
 
     if (!isAuthenticated) {
@@ -52,11 +43,11 @@ const AcademicProgramCreatePage = () => {
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
                 <main className="flex-1 overflow-y-auto p-6 bg-gray-100 flex items-center justify-center">
-                    <AcademicProgramForm onSave={handleSaveAcademicProgram} onBack={handleBack} /> 
+                    <AcademicSubjectForm onSave={handleSaveSubject} onBack={handleBack} />
                 </main>
             </div>
         </div>
     );
 };
 
-export default AcademicProgramCreatePage; 
+export default AcademicSubjectCreatePage;

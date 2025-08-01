@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import Header from '@/components/Header';
-import Sidebar from '@/components/Sidebar';
-import VendorPaymentForm from '@/components/VendorPaymentForm'; // Changed import to VendorPaymentForm
+import Header from '@/components/Header/Header';
+import Sidebar from '@/components/Sidebar/Sidebar';
+import VendorPaymentForm from '@/components/VendorPayment/VendorPaymentForm'; // Changed import to VendorPaymentForm
 import { useNavigate } from 'react-router-dom';
-import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
-import { logout } from '../store/slices/authSlice';
+import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
+import { logout } from '../../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
 
 const CreateVendorPaymentPage = () => { // Changed component name
