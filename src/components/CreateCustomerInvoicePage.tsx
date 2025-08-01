@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { Plus, Search, X, Truck, CalendarDays, ChevronDown, ChevronUp } from 'lucide-react';
+import { Plus, Search, X, Truck, ChevronDown, ChevronUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useInfiniteQuery } from '@tanstack/react-query';
 import axios from 'axios';
 
 interface InputProps {
@@ -321,6 +322,18 @@ const productDiscountTypeOptions: SelectOption[] = [
     { value: 'Percentage', label: 'Percentage' },
 ];
 
+const fetchProducts = async ({ pageParam = 1, queryKey }: { pageParam?: number; queryKey: any }) => {
+    const [, { searchTerm }] = queryKey;
+    if (!searchTerm) {
+        return { data: [], nextPage: undefined };
+    }
+    const { data } = await axios.get(`https://demo.algosofttech.com/api/products/search?query=${searchTerm}&page=${pageParam}`);
+    return {
+        data,
+        nextPage: data.length > 0 ? pageParam + 1 : undefined,
+    };
+};
+
 
 const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const navigate = useNavigate();
@@ -336,13 +349,33 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
     const [performaInvoice, setPerformaInvoice] = useState('');
     const [orderDate, setOrderDate] = useState('07/16/2025');
     const [productSearchTerm, setProductSearchTerm] = useState('');
-    const [productOptions, setProductOptions] = useState<SelectOption[]>([]);
-    const [isSearchingProducts, setIsSearchingProducts] = useState(false);
-    const [isLoadingMoreProducts, setIsLoadingMoreProducts] = useState(false);
-    const [productPage, setProductPage] = useState(1);
-    const [hasMoreProducts, setHasMoreProducts] = useState(true);
 
+    const [debouncedProductSearchTerm, setDebouncedProductSearchTerm] = useState(productSearchTerm);
 
+    useEffect(() => {
+        const handler = setTimeout(() => {
+            setDebouncedProductSearchTerm(productSearchTerm);
+        }, 500); // 500ms debounce
+
+        return () => {
+            clearTimeout(handler);
+        };
+    }, [productSearchTerm]);
+
+    const {
+        data: productPages,
+        fetchNextPage: loadMoreProducts,
+        hasNextPage: hasMoreProducts,
+        isFetchingNextPage: isLoadingMoreProducts,
+        isLoading: isSearchingProducts,
+        isError: isProductSearchError,
+    } = useInfiniteQuery({
+        queryKey: ['products', { searchTerm: debouncedProductSearchTerm }],
+        queryFn: fetchProducts,
+        getNextPageParam: (lastPage) => lastPage.nextPage,
+        initialPageParam: 1,
+        enabled: !!debouncedProductSearchTerm,
+    });
 
     const [sourceOfSupply, setSourceOfSupply] = useState('UNITED ARAB EMIRATES');
     const [isTaxable, setIsTaxable] = useState(false);
@@ -473,71 +506,20 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
         return () => clearTimeout(timer);
     };
 
-    // Debounced product search
+    const productOptions = useMemo(() =>
+        productPages?.pages.flatMap(page =>
+            page.data.map((product: any) => ({
+                value: product.Name,
+                label: `${product.SKU} - ${product.Name}`,
+            }))
+        ) ?? [],
+    [productPages]);
+
     useEffect(() => {
-        const delayDebounceFn = setTimeout(() => {
-            if (productSearchTerm.trim() === '') {
-                setProductOptions([]);
-                return;
-            }
-            setProductOptions([]);
-            setProductPage(1);
-            setHasMoreProducts(true);
-            setIsSearchingProducts(true);
-
-            axios.get(`https://demo.algosofttech.com/api/products/search?query=${productSearchTerm}&page=1`)
-                .then(response => {
-                    const fetchedProducts = response.data.map((product: any) => ({
-                        value: product.Name,
-                        label: `${product.SKU} - ${product.Name}`,
-                    }));
-                    setProductOptions(fetchedProducts);
-                    // If we get fewer results than a full page, or 0, assume no more pages
-                    if (response.data.length === 0) {
-                        setHasMoreProducts(false);
-                    }
-                })
-                .catch(error => {
-                    console.error("Error fetching products:", error);
-                    showToastMessage("Failed to fetch products.", "destructive");
-                    setHasMoreProducts(false);
-                })
-                .finally(() => {
-                    setIsSearchingProducts(false);
-                });
-        }, 300);
-
-        return () => clearTimeout(delayDebounceFn);
-    }, [productSearchTerm]);
-
-    const loadMoreProducts = () => {
-        if (isSearchingProducts || isLoadingMoreProducts || !hasMoreProducts) {
-            return;
+        if (isProductSearchError) {
+            showToastMessage("Failed to fetch products.", "destructive");
         }
-
-        const nextPage = productPage + 1;
-        setIsLoadingMoreProducts(true);
-        axios.get(`https://demo.algosofttech.com/api/products/search?query=${productSearchTerm}&page=${nextPage}`)
-            .then(response => {
-                const newProducts = response.data.map((product: any) => ({
-                    value: product.Name,
-                    label: `${product.SKU} - ${product.Name}`,
-                }));
-                setProductOptions(prev => [...prev, ...newProducts]);
-                setProductPage(nextPage);
-                if (response.data.length === 0) {
-                    setHasMoreProducts(false);
-                }
-            })
-            .catch(error => {
-                console.error("Error fetching more products:", error);
-                showToastMessage("Failed to fetch more products.", "destructive");
-                setHasMoreProducts(false);
-            })
-            .finally(() => {
-                setIsLoadingMoreProducts(false);
-            });
-    };
+    }, [isProductSearchError]);
 
     const handleProductFieldChange = (id: number, fieldName: keyof ProductItem, newValue: string | number) => {
         setAddedProducts(prevProducts =>
