@@ -7,7 +7,7 @@ import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
 import { logout } from '../../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
 
-const CreateVendorPaymentPage = () => { // Changed component name
+const CreateVendorPaymentPage = () => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { isAuthenticated } = useAppSelector((state) => state.auth);
@@ -24,45 +24,40 @@ const CreateVendorPaymentPage = () => { // Changed component name
         navigate('/login', { replace: true });
     };
 
-    // These handlers will receive the VendorPaymentData from the form
     const handleSave = (data: any) => {
         console.log('Save Vendor Payment Data:', data);
-        // In a real application, you would send this data to your backend API
         toast({
             title: "Success!",
             description: "Vendor Payment saved successfully.",
             variant: "default",
             duration: 2000,
         });
-        navigate('/vendorpayment'); // Navigate back to the vendor payment list
+        navigate('/vendorpayment'); 
     };
 
     const handleSaveAndNew = (data: any) => {
         console.log('Save & New Vendor Payment Data:', data);
-        // In a real application, you would send this data to your backend API
         toast({
             title: "Success!",
             description: "Vendor Payment saved and new form prepared.",
             variant: "default",
             duration: 2000,
         });
-        // The form itself handles resetting its state for a new entry
     };
 
     const handleAllocatePayment = (data: any) => {
         console.log('Allocate Vendor Payment Data:', data);
-        // In a real application, you would send this data to your backend API for allocation
         toast({
             title: "Success!",
             description: "Vendor Payment allocated successfully.",
             variant: "default",
             duration: 2000,
         });
-        navigate('/vendorpayment'); // Navigate back after allocation
+        navigate('/vendorpayment'); 
     };
 
     const handleBack = () => {
-        navigate('/vendorpayment'); // Navigate back to the vendor payment list
+        navigate('/vendorpayment'); 
     };
 
     if (!isAuthenticated) {
@@ -79,7 +74,7 @@ const CreateVendorPaymentPage = () => { // Changed component name
             <div className="flex-1 flex flex-col overflow-hidden">
                 <Header onLogout={handleLogout} />
                 <main className="flex-1 overflow-y-auto p-6">
-                    <VendorPaymentForm // Render the VendorPaymentForm component
+                    <VendorPaymentForm 
                         onSave={handleSave}
                         onSaveAndNew={handleSaveAndNew}
                         onAllocatePayment={handleAllocatePayment}
@@ -91,4 +86,4 @@ const CreateVendorPaymentPage = () => { // Changed component name
     );
 };
 
-export default CreateVendorPaymentPage; // Changed export name
+export default CreateVendorPaymentPage;
