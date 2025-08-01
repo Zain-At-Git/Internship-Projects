@@ -34,6 +34,9 @@ import AccountNatureCreatePage from "./pages/AccountNaturePage/AccountNatureCrea
 import ChartOfAccountsPage from "./pages/ChartOfAccountPages/ChartOfAccountsPage.tsx";
 import ChartOfAccountsCreatePage from "./pages/ChartOfAccountPages/ChartOfAccountsCreatePage.tsx";
 
+import JournalVouchersPage from './pages/JournalVoucherPage/JournalVouchersPage.tsx';
+import CreateJournalVoucherPage from './pages/JournalVoucherPage/CreateJournalVoucherPage.tsx';
+
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFoundPage/NotFound.tsx";
 
@@ -75,6 +78,9 @@ const App = () => (
               <Route path="/chartofaccount" element={<ChartOfAccountsPage />} />
               <Route path="/chartofaccounts/create" element={<ChartOfAccountsCreatePage />} />
 
+              <Route path="/journalvoucher" element={<JournalVouchersPage />} />
+              <Route path="/vouchers/create" element={<CreateJournalVoucherPage />} />
+              
               <Route path="/" element={<Login />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
