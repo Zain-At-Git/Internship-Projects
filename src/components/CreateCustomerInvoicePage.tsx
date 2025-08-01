@@ -901,7 +901,7 @@ const CustomerInvoiceForm = ({ onSave, onBack }: CustomerInvoiceFormProps) => {
                         </div>
                     )}
 
-                    {paymentType === 'Cash' && (
+                    {(paymentType === 'Cash' || paymentType === 'Cash Return') && (
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                             <div>
                                 <label className="block text-sm font-medium text-gray-700">Payment Type</label>
