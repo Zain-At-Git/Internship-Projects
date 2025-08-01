@@ -65,7 +65,6 @@ const ProgramTypeList = () => {
         setSortConfig({ key, direction });
     };
 
-    // --- Pagination Logic ---
     const totalPages = Math.ceil(sortedProgramTypes.length / itemsPerPage); 
     const indexOfLastItem = currentPage * itemsPerPage;
     const indexOfFirstItem = indexOfLastItem - itemsPerPage;
@@ -85,7 +84,6 @@ const ProgramTypeList = () => {
     const confirmDelete = () => {
         if (programTypeToDelete !== null) { 
             setProgramTypes(programTypes.filter(programType => programType.sr !== programTypeToDelete)); 
-            // Reset pagination if needed after deletion
             if (currentPage > Math.ceil((programTypes.length - 1) / itemsPerPage)) { 
                 setCurrentPage(Math.max(1, currentPage - 1));
             }
@@ -102,7 +100,6 @@ const ProgramTypeList = () => {
 
     return (
         <div className="bg-white p-6 rounded-lg shadow-md">
-            {/* Header Section */}
             <div className="flex justify-between items-center mb-6">
                 <div>
                     <h1 className="text-2xl font-bold text-gray-800">Program Type List</h1> 

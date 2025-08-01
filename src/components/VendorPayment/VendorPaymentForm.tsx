@@ -1,8 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { toast } from '@/hooks/use-toast'; // Assuming this path is correct for your toast utility
+import { toast } from '@/hooks/use-toast'; 
 import { Plus, Save, X, Calendar as CalendarIcon } from 'lucide-react';
 
-// Define interfaces for data structures
 interface VendorPaymentData {
     grn: string;
     vendor: string;
@@ -83,7 +82,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
         paymentNote: '',
     });
 
-    // State for dropdown visibility and search terms
     const [isVendorDropdownOpen, setIsVendorDropdownOpen] = useState(false);
     const [vendorSearchTerm, setVendorSearchTerm] = useState('');
     const vendorRef = useRef<HTMLDivElement>(null);
@@ -100,7 +98,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
     const [branchSearchTerm, setBranchSearchTerm] = useState('');
     const branchRef = useRef<HTMLDivElement>(null);
 
-    // Filtered options for dropdowns
     const filteredVendorOptions = dummyVendors.filter(option =>
         option.toLowerCase().includes(vendorSearchTerm.toLowerCase())
     );
@@ -117,7 +114,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
         option.toLowerCase().includes(branchSearchTerm.toLowerCase())
     );
 
-    // Handle clicks outside dropdowns to close them
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (vendorRef.current && !vendorRef.current.contains(event.target as Node)) {
@@ -139,7 +135,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
         };
     }, []);
 
-    // Handle form input changes
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
         const { id, value, type, checked } = e.target as HTMLInputElement;
         setFormData(prev => ({
@@ -148,7 +143,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
         }));
     };
 
-    // Handle status toggle (checkbox)
     const handleStatusChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         setFormData(prev => ({
             ...prev,
@@ -156,7 +150,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
         }));
     };
 
-    // Handle dropdown selections
     const handleVendorSelect = (option: string) => {
         setFormData(prev => ({ ...prev, vendor: option }));
         setVendorSearchTerm(option);
@@ -168,7 +161,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
         setPaymentTypeSearchTerm(option);
         setIsPaymentTypeDropdownOpen(false);
 
-        // Reset conditional fields when payment type changes
         setFormData(prev => ({
             ...prev,
             amount: '',
@@ -187,7 +179,7 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
         setFormData(prev => ({ ...prev, bank: option }));
         setBankSearchTerm(option);
         setIsBankDropdownOpen(false);
-        setFormData(prev => ({ ...prev, branch: '' })); // Reset branch when bank changes
+        setFormData(prev => ({ ...prev, branch: '' })); 
         setBranchSearchTerm('');
     };
 
@@ -197,7 +189,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
         setIsBranchDropdownOpen(false);
     };
 
-    // Validation logic for form submission
     const validateForm = () => {
         const errors: string[] = [];
 
@@ -214,7 +205,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
             errors.push("Payment Date is required.");
         }
 
-        // Conditional validation based on payment type
         if (formData.paymentType === 'CASH' || formData.paymentType === 'RETURN' || formData.paymentType === 'ADVANCE PAYMENT') {
             if (formData.amount === '' || formData.amount <= 0) {
                 errors.push("Amount must be a positive number for this payment type.");
@@ -261,7 +251,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
         return true;
     };
 
-    // Handle form actions (Save, Save & New, Allocate)
     const handleAction = (actionType: 'save' | 'saveAndNew' | 'allocate') => {
         if (!validateForm()) {
             return;
@@ -277,7 +266,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
             onSave(dataToSave);
         } else if (actionType === 'saveAndNew') {
             onSaveAndNew(dataToSave);
-            // The form itself handles resetting its state for a new entry
         } else if (actionType === 'allocate') {
             onAllocatePayment(dataToSave);
         }
@@ -303,7 +291,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                         />
                     </div>
 
-                    {/* Select Vendor */}
                     <div className="relative" ref={vendorRef}>
                         <label htmlFor="vendor" className="block text-sm font-medium text-gray-700 mb-1">
                             Select Vendor<span className="text-red-500">*</span>
@@ -356,7 +343,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                         )}
                     </div>
 
-                    {/* Select Payment Type */}
                     <div className="relative" ref={paymentTypeRef}>
                         <label htmlFor="paymentType" className="block text-sm font-medium text-gray-700 mb-1">
                             Select Payment Type<span className="text-red-500">*</span>
@@ -409,7 +395,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                         )}
                     </div>
 
-                    {/* Payment Date */}
                     <div>
                         <label htmlFor="paymentDate" className="block text-sm font-medium text-gray-700 mb-1">
                             Payment Date<span className="text-red-500">*</span>
@@ -426,9 +411,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                         </div>
                     </div>
 
-                    {/* Conditional Fields based on Payment Type */}
-
-                    {/* Amount for CASH, RETURN, ADVANCE PAYMENT */}
                     {(formData.paymentType === 'CASH' || formData.paymentType === 'RETURN' || formData.paymentType === 'ADVANCE PAYMENT') && (
                         <div>
                             <label htmlFor="amount" className="block text-sm font-medium text-gray-700 mb-1">
@@ -447,7 +429,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                         </div>
                     )}
 
-                    {/* Credit Amount for CREDIT */}
                     {formData.paymentType === 'CREDIT' && (
                         <div>
                             <label htmlFor="creditAmount" className="block text-sm font-medium text-gray-700 mb-1">
@@ -466,7 +447,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                         </div>
                     )}
 
-                    {/* Bank and Branch for BANK TRANSFER or CHEQUE */}
                     {(formData.paymentType === 'BANK TRANSFER' || formData.paymentType === 'CHEQUE') && (
                         <>
                             <div className="relative" ref={bankRef}>
@@ -573,7 +553,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                                 )}
                             </div>
 
-                            {/* Amount for Bank Transfer */}
                             {formData.paymentType === 'BANK TRANSFER' && (
                                 <div>
                                     <label htmlFor="amount" className="block text-sm font-medium text-gray-700 mb-1">
@@ -594,7 +573,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                         </>
                     )}
 
-                    {/* Cheque Specific Fields */}
                     {formData.paymentType === 'CHEQUE' && (
                         <>
                             <div>
@@ -643,7 +621,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                                 </div>
                             </div>
 
-                            {/* Amount for Cheque */}
                             <div>
                                 <label htmlFor="amount" className="block text-sm font-medium text-gray-700 mb-1">
                                     Amount<span className="text-red-500">*</span>
@@ -661,9 +638,8 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                             </div>
                         </>
                     )}
-                </div> {/* End of grid */}
+                </div>
 
-                {/* Payment Note */}
                 <div className="mb-6"> {/* Removed col-span-full as it's outside the grid */}
                     <label htmlFor="paymentNote" className="block text-sm font-medium text-gray-700 mb-1">
                         Payment Note
@@ -677,7 +653,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                     ></textarea>
                 </div>
 
-                {/* Status Toggle */}
                 <div className="flex items-center relative bottom-2">
                     <input
                         type="checkbox"
@@ -691,7 +666,6 @@ const VendorPaymentForm: React.FC<VendorPaymentFormProps> = ({ onSave, onSaveAnd
                     </label>
                 </div>
 
-                {/* Action Buttons */}
                 <div className="flex justify-start space-x-4 mt-2"> 
                     <button
                         type="submit"
