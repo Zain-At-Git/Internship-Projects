@@ -1,7 +1,8 @@
-import React, { useState, useMemo } from 'react';
-import { ChevronDown, ChevronUp, Search } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
+// Placeholder for a toast notification utility
 const toast = ({ title, description, variant, duration }: { title: string; description: string; variant: string; duration: number }) => {
     console.log(`Toast: ${title} - ${description} (Variant: ${variant})`);
 };
@@ -14,7 +15,6 @@ interface AccountNatureData {
     status: boolean;
 }
 
-
 interface AccountNatureFormProps {
     onSave: (accountNature: AccountNatureData) => void;
     onBack: () => void;
@@ -25,64 +25,6 @@ const statementTypeOptions = [
     { value: 'Profit and Loss Statement', label: 'Profit and Loss Statement' },
 ];
 
-const SearchableDropdown = ({ value, onChange, options, label, placeholder }: { value: string, onChange: (value: string) => void, options: { value: string, label: string }[], label: string, placeholder: string }) => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [searchTerm, setSearchTerm] = useState('');
-
-    const filteredOptions = options.filter(option =>
-        option.label.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-
-    const displayValue = options.find(option => option.value === value)?.label || '';
-
-    const handleSelect = (optionValue: string) => {
-        onChange(optionValue);
-        setIsOpen(false);
-        setSearchTerm('');
-    };
-
-    return (
-        <div className="relative">
-            <label htmlFor={label} className="block text-sm font-medium text-gray-700 mb-1">
-                {label}<span className="text-red-500">*</span>
-            </label>
-            <div className="relative">
-                <input
-                    type="text"
-                    id={label}
-                    placeholder={placeholder}
-                    className="mt-1 block w-full px-3 py-2 pr-10 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                    value={isOpen ? searchTerm : displayValue}
-                    onFocus={() => setIsOpen(true)}
-                    onChange={(e) => setSearchTerm(e.target.value)}
-                    onBlur={() => setTimeout(() => setIsOpen(false), 200)}
-                    required
-                />
-                <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                    {isOpen ? <ChevronUp className="h-5 w-5 text-gray-400" /> : <ChevronDown className="h-5 w-5 text-gray-400" />}
-                </div>
-            </div>
-            {isOpen && (
-                <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-md shadow-lg max-h-48 overflow-y-auto">
-                    {filteredOptions.length > 0 ? (
-                        filteredOptions.map((option) => (
-                            <div
-                                key={option.value}
-                                className="px-3 py-2 cursor-pointer hover:bg-gray-100"
-                                onMouseDown={() => handleSelect(option.value)}
-                            >
-                                {option.label}
-                            </div>
-                        ))
-                    ) : (
-                        <div className="px-3 py-2 text-gray-500">No options found.</div>
-                    )}
-                </div>
-            )}
-        </div>
-    );
-};
-
 const AccountNatureForm: React.FC<AccountNatureFormProps> = ({ onSave, onBack }) => {
     const navigate = useNavigate();
     const [code, setCode] = useState('AN-0000001');
@@ -90,6 +32,29 @@ const AccountNatureForm: React.FC<AccountNatureFormProps> = ({ onSave, onBack })
     const [description, setDescription] = useState('');
     const [statementType, setStatementType] = useState('');
     const [status, setStatus] = useState(true);
+
+    // State for the new searchable dropdown
+    const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+    const [searchTerm, setSearchTerm] = useState('');
+    const dropdownRef = useRef<HTMLDivElement>(null);
+
+    // Filter the options based on the search term
+    const filteredOptions = statementTypeOptions.filter(option =>
+        option.label.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    // Effect to close the dropdown when clicking outside of it
+    useEffect(() => {
+        const handleClickOutside = (event: MouseEvent) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+                setIsDropdownOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, []);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -118,6 +83,12 @@ const AccountNatureForm: React.FC<AccountNatureFormProps> = ({ onSave, onBack })
             variant: "default",
             duration: 2000,
         });
+    };
+
+    const handleSelectOption = (value: string) => {
+        setStatementType(value);
+        setSearchTerm(statementTypeOptions.find(opt => opt.value === value)?.label || '');
+        setIsDropdownOpen(false);
     };
 
     return (
@@ -154,14 +125,50 @@ const AccountNatureForm: React.FC<AccountNatureFormProps> = ({ onSave, onBack })
                     </div>
                 </div>
 
-                <div className="mb-6">
-                    <SearchableDropdown
-                        value={statementType}
-                        onChange={setStatementType}
-                        options={statementTypeOptions}
-                        label="Statement Type"
-                        placeholder="Select Statement Type"
-                    />
+                <div className="mb-6 w-80">
+                    <div className="relative" ref={dropdownRef}>
+                        <label htmlFor="statementType" className="block text-sm font-medium text-gray-700 mb-1">
+                            Statement Type<span className="text-red-500">*</span>
+                        </label>
+                        <div
+                            className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm cursor-pointer flex justify-between items-center"
+                            onClick={() => {
+                                setIsDropdownOpen(!isDropdownOpen);
+                                if (!isDropdownOpen) {
+                                    setSearchTerm('');
+                                }
+                            }}
+                        >
+                            <span>{statementTypeOptions.find(opt => opt.value === statementType)?.label || "Select Statement Type"}</span>
+                            {isDropdownOpen ? <ChevronUp className="h-4 w-4 text-gray-500" /> : <ChevronDown className="h-4 w-4 text-gray-500" />}
+                        </div>
+                        {isDropdownOpen && (
+                            <div className="absolute z-10 w-full bg-white border border-gray-300 rounded-md shadow-lg mt-1 max-h-60 overflow-auto">
+                                <input
+                                    type="text"
+                                    placeholder="Search Statement Type..."
+                                    className="block w-full px-3 py-2 border-b border-gray-200 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                                    value={searchTerm}
+                                    onChange={(e) => setSearchTerm(e.target.value)}
+                                    onClick={(e) => e.stopPropagation()}
+                                    autoFocus
+                                />
+                                {filteredOptions.length > 0 ? (
+                                    filteredOptions.map((option, index) => (
+                                        <div
+                                            key={index}
+                                            className="px-3 py-2 cursor-pointer hover:bg-blue-100"
+                                            onClick={() => handleSelectOption(option.value)}
+                                        >
+                                            {option.label}
+                                        </div>
+                                    ))
+                                ) : (
+                                    <div className="px-3 py-2 text-gray-500">No matching options</div>
+                                )}
+                            </div>
+                        )}
+                    </div>
                 </div>
 
                 <div className="mb-6">
