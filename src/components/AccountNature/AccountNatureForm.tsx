@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-// Placeholder for a toast notification utility
 const toast = ({ title, description, variant, duration }: { title: string; description: string; variant: string; duration: number }) => {
     console.log(`Toast: ${title} - ${description} (Variant: ${variant})`);
 };
@@ -33,17 +32,14 @@ const AccountNatureForm: React.FC<AccountNatureFormProps> = ({ onSave, onBack })
     const [statementType, setStatementType] = useState('');
     const [status, setStatus] = useState(true);
 
-    // State for the new searchable dropdown
     const [isDropdownOpen, setIsDropdownOpen] = useState(false);
     const [searchTerm, setSearchTerm] = useState('');
     const dropdownRef = useRef<HTMLDivElement>(null);
 
-    // Filter the options based on the search term
     const filteredOptions = statementTypeOptions.filter(option =>
         option.label.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
-    // Effect to close the dropdown when clicking outside of it
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {

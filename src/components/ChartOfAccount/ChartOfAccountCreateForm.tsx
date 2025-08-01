@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ChevronDown, ChevronUp } from 'lucide-react';
-// Assuming '@/hooks/use-toast' is a valid path. If not, a placeholder is used.
 import { toast } from '@/hooks/use-toast'; 
 
 interface ChartOfAccountFormProps {
@@ -16,7 +15,6 @@ interface ChartOfAccountFormProps {
     onBack: () => void;
 }
 
-// Data for the dropdowns
 const parentAccountOptions = [
     'Assets',
     'Liabilities',
@@ -42,7 +40,6 @@ const accountGroupOptions = [
 ];
 
 const ChartOfAccountCreateForm: React.FC<ChartOfAccountFormProps> = ({ onSave, onBack }) => {
-    // State for form fields
     const [code, setCode] = useState('COA-0000001'); 
     const [name, setName] = useState('');
     const [parentAccount, setParentAccount] = useState('');
@@ -51,7 +48,6 @@ const ChartOfAccountCreateForm: React.FC<ChartOfAccountFormProps> = ({ onSave, o
     const [openingBalance, setOpeningBalance] = useState(0);
     const [status, setStatus] = useState(true);
 
-    // State for searchable dropdowns
     const [parentAccountSearchTerm, setParentAccountSearchTerm] = useState('');
     const [isParentAccountDropdownOpen, setIsParentAccountDropdownOpen] = useState(false);
     const parentAccountDropdownRef = useRef<HTMLDivElement>(null);
@@ -64,7 +60,6 @@ const ChartOfAccountCreateForm: React.FC<ChartOfAccountFormProps> = ({ onSave, o
     const [isAccountGroupDropdownOpen, setIsAccountGroupDropdownOpen] = useState(false);
     const accountGroupDropdownRef = useRef<HTMLDivElement>(null);
 
-    // Filter the options based on the search term
     const filteredParentAccounts = parentAccountOptions.filter(option =>
         option.toLowerCase().includes(parentAccountSearchTerm.toLowerCase())
     );
@@ -77,7 +72,6 @@ const ChartOfAccountCreateForm: React.FC<ChartOfAccountFormProps> = ({ onSave, o
         option.toLowerCase().includes(accountGroupSearchTerm.toLowerCase())
     );
 
-    // Effect to close dropdowns when clicking outside
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (
@@ -139,7 +133,6 @@ const ChartOfAccountCreateForm: React.FC<ChartOfAccountFormProps> = ({ onSave, o
             <h1 className="text-2xl font-bold text-gray-800 mb-6">Create New Chart of Account</h1>
 
             <form onSubmit={handleSubmit}>
-                {/* First set of fields */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div>
                         <label htmlFor="code" className="block text-sm font-medium text-gray-700 mb-1">
@@ -169,7 +162,6 @@ const ChartOfAccountCreateForm: React.FC<ChartOfAccountFormProps> = ({ onSave, o
                     </div>
                 </div>
 
-                {/* Second set of fields with new dropdowns */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div className="relative" ref={parentAccountDropdownRef}>
                         <label htmlFor="parentAccount" className="block text-sm font-medium text-gray-700 mb-1">
@@ -260,7 +252,6 @@ const ChartOfAccountCreateForm: React.FC<ChartOfAccountFormProps> = ({ onSave, o
                     </div>
                 </div>
 
-                {/* Third set of fields with new dropdowns */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                     <div className="relative" ref={accountGroupDropdownRef}>
                         <label htmlFor="accountGroup" className="block text-sm font-medium text-gray-700 mb-1">
