@@ -327,7 +327,7 @@ const fetchProducts = async ({ pageParam = 1, queryKey }: { pageParam?: number; 
     if (!searchTerm) {
         return { data: [], nextPage: undefined };
     }
-    const { data } = await axios.get(`https://demo.algosofttech.com/api/products/search?query=${searchTerm}&page=${pageParam}`);
+    const { data } = await axios.get(`${import.meta.env.VITE_API_URL}/products/search?query=${searchTerm}&page=${pageParam}`);
     return {
         data,
         nextPage: data.length > 0 ? pageParam + 1 : undefined,
