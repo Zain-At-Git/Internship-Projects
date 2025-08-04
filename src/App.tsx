@@ -40,6 +40,9 @@ import ChartOfAccountsCreatePage from "./pages/ChartOfAccountPages/ChartOfAccoun
 import JournalVouchersPage from './pages/JournalVoucherPage/JournalVouchersPage.tsx';
 import CreateJournalVoucherPage from './pages/JournalVoucherPage/CreateJournalVoucherPage.tsx';
 
+import LedgerEntryListPage from './pages/LedgerEntriesPage/LedgerEntryListPage.tsx';
+import LedgerEntryCreatePage from './pages/LedgerEntriesPage/LedgerEntryCreatePage.tsx';
+
 import ProtectedRoute from "./components/ProtectedRoute";
 import NotFound from "./pages/NotFoundPage/NotFound.tsx";
 
@@ -66,7 +69,7 @@ const App = () => (
               <Route path="/class/create" element={<ClassCreatePage />} />
               <Route path="/section" element={<AcademicSectionsPage />} />
               <Route path="/section/create" element={<AcademicSectionCreatePage />} />
-              
+
               <Route path="/employeepayment" element={<EmployeePaymentListPage />} />
               <Route path="/employeepayment/create" element={<EmployeePaymentCreatePage />} />
 
@@ -86,7 +89,10 @@ const App = () => (
 
               <Route path="/journalvoucher" element={<JournalVouchersPage />} />
               <Route path="/vouchers/create" element={<CreateJournalVoucherPage />} />
-              
+
+              <Route path="/ledgerenteries" element={<LedgerEntryListPage />} />
+              <Route path="/ledgerentry/create" element={<LedgerEntryCreatePage />} />
+
               <Route path="/" element={<Login />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
