@@ -1,10 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp, Info } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-
-const toast = ({ title, description, variant, duration }: { title: string; description: string; variant: string; duration: number }) => {
-    console.log(`Toast: ${title} - ${description} (Variant: ${variant})`);
-};
+import { toast } from '@/hooks/use-toast';
 
 interface AccountNatureData {
     code: string;
@@ -56,6 +53,7 @@ const AccountNatureForm: React.FC<AccountNatureFormProps> = ({ onSave, onBack })
         e.preventDefault();
 
         if (!code || !name || !statementType) {
+            // Use the imported toast for validation errors
             toast({
                 title: "Validation Error",
                 description: "Code, Name, and Statement Type are required fields.",
@@ -73,12 +71,24 @@ const AccountNatureForm: React.FC<AccountNatureFormProps> = ({ onSave, onBack })
             status,
         });
 
+        // Use the imported toast for successful form submission
         toast({
             title: "Success!",
             description: "Account Nature saved successfully.",
             variant: "default",
             duration: 2000,
         });
+    };
+    
+    // New function to handle the back action and display a toast
+    const handleBack = () => {
+        toast({
+            title: "Navigation",
+            description: "Navigating back to the previous page.",
+            variant: "default",
+            duration: 2000,
+        });
+        onBack();
     };
 
     const handleSelectOption = (value: string) => {
@@ -202,7 +212,7 @@ const AccountNatureForm: React.FC<AccountNatureFormProps> = ({ onSave, onBack })
                     </button>
                     <button
                         type="button"
-                        onClick={onBack}
+                        onClick={handleBack} // Now calling the new handleBack function
                         className="bg-gray-700 hover:bg-gray-800 text-white font-semibold py-2 px-4 rounded-md shadow-sm"
                     >
                         Back
