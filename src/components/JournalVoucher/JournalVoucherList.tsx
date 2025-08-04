@@ -3,6 +3,7 @@ import { Plus, ChevronDown, ChevronUp, FileText, FileSpreadsheet, Printer, Searc
 import { useNavigate } from 'react-router-dom';
 
 const initialVouchers = [
+
     { sr: 1, bookingDate: '2025-07-25', voucherNo: 'JV-0001', documentNo: 'DOC-123', name: 'Rent Payment', description: 'Monthly office rent.', status: 'Active' },
     { sr: 2, bookingDate: '2025-07-24', voucherNo: 'JV-0002', documentNo: 'DOC-124', name: 'Stationery Purchase', description: 'Purchase of office supplies.', status: 'Active' },
     { sr: 3, bookingDate: '2025-07-23', voucherNo: 'JV-0003', documentNo: 'DOC-125', name: 'Salary Transfer', description: 'Employee salary for July.', status: 'Active' },

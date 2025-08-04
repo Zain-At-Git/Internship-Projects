@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const CreateJournalVoucherForm = () => {
   const [bookingDate, setBookingDate] = useState('07/01/2025');
+
   const [voucherNo, setVoucherNo] = useState('JV-20250801-1');
   const [documentNo, setDocumentNo] = useState('');
   const [status, setStatus] = useState(true);
@@ -14,6 +16,8 @@ const CreateJournalVoucherForm = () => {
   const [journalEntries, setJournalEntries] = useState([]);
   const [subTotalDebit, setSubTotalDebit] = useState(0);
   const [subTotalCredit, setSubTotalCredit] = useState(0);
+
+  const navigate = useNavigate();
 
   // Sample account data for the dropdown
   const accounts = [
@@ -66,8 +70,7 @@ const CreateJournalVoucherForm = () => {
     recalculateTotals(updatedEntries);
   };
 
-  const handleSave = () => {
-    // Implement save logic here
+  const saveData = () => {
     console.log('Saving Journal Voucher:', {
       bookingDate,
       voucherNo,
@@ -78,12 +81,15 @@ const CreateJournalVoucherForm = () => {
       subTotalCredit,
       totalDifference: subTotalDebit - subTotalCredit,
     });
-    // You can use a toast notification here if you have it implemented
+  };
+
+  const handleSave = () => {
+    saveData();
+    navigate('/journalvoucher');
   };
 
   const handleSaveAndNew = () => {
-    // Implement save and new logic here
-    handleSave();
+    saveData();
     // Reset the form
     setBookingDate('07/01/2025');
     setVoucherNo('JV-20250801-1');
@@ -95,8 +101,7 @@ const CreateJournalVoucherForm = () => {
   };
 
   const handleBack = () => {
-    // Implement back button logic here
-    console.log('Navigating back...');
+    navigate('/journalvoucher');
   };
 
   return (
