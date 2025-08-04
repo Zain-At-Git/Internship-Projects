@@ -4,6 +4,7 @@ import { Search, Bell, Home, LogOut, LayoutDashboard, Languages } from 'lucide-r
 import { useAppDispatch, useAppSelector } from '../../hooks/useAppDispatch';
 import { logout } from '../../store/slices/authSlice';
 import { toast } from '@/hooks/use-toast';
+import { useTranslation } from '../../contexts/TranslationContext';
 import { Link, useNavigate } from 'react-router-dom';
 
 interface HeaderProps {
@@ -14,11 +15,10 @@ const Header = ({ onLogout }: HeaderProps) => {
     const dispatch = useAppDispatch();
     const navigate = useNavigate();
     const { user } = useAppSelector((state) => state.auth);
+    const { currentLanguage, changeLanguage, availableLanguages } = useTranslation();
 
     const [userDropdownOpen, setUserDropdownOpen] = useState(false);
     const [languageDropdownOpen, setLanguageDropdownOpen] = useState(false);
-    const [selectedLanguage, setSelectedLanguage] = useState('English');
-    const [selectedLanguageFlag, setSelectedLanguageFlag] = useState('/flags/english_flag.png'); // Assuming default English flag path
 
     const userDropdownRef = useRef<HTMLDivElement>(null);
     const languageDropdownRef = useRef<HTMLDivElement>(null);
@@ -39,11 +39,10 @@ const Header = ({ onLogout }: HeaderProps) => {
         setUserDropdownOpen(false);
     };
 
-    const handleLanguageChange = (language: string, flagPath: string) => {
-        setSelectedLanguage(language);
-        setSelectedLanguageFlag(flagPath);
+    const handleLanguageChange = (languageCode: string, languageName: string) => {
+        changeLanguage(languageCode as any);
         toast({
-            description: `Language changed to ${language}`,
+            description: `Language changed to ${languageName}`,
             duration: 1500,
         });
         setLanguageDropdownOpen(false);
@@ -97,7 +96,7 @@ const Header = ({ onLogout }: HeaderProps) => {
                         onClick={() => setLanguageDropdownOpen(!languageDropdownOpen)}
                     >
                         <Languages className="mr-2 h-4 w-4" />
-                        {selectedLanguage}
+                        {availableLanguages.find(lang => lang.code === currentLanguage)?.name || 'English'}
                     </button>
                     {languageDropdownOpen && (
                         <div
@@ -105,16 +104,29 @@ const Header = ({ onLogout }: HeaderProps) => {
                             id="language-dropdown-menu"
                         >
                             <ul className="py-2">
-                                <li>
-                                    <a
-                                        href="#"
-                                        onClick={(e) => { e.preventDefault(); handleLanguageChange('English', '/flags/english_flag.png'); }}
-                                        className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white"
-                                    >
-                                        <img src="./unitedking.png" alt="English flag" className="mr-2 h-4 w-6" />
-                                        English
-                                    </a>
-                                </li>
+                                {availableLanguages.map((language) => (
+                                    <li key={language.code}>
+                                        <a
+                                            href="#"
+                                            onClick={(e) => { 
+                                                e.preventDefault(); 
+                                                handleLanguageChange(language.code, language.name); 
+                                            }}
+                                            className={`flex items-center px-4 py-2 text-sm hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white ${
+                                                currentLanguage === language.code 
+                                                    ? 'bg-gray-100 text-gray-900 dark:bg-gray-600 dark:text-white' 
+                                                    : 'text-gray-700 dark:text-gray-200'
+                                            }`}
+                                        >
+                                            <img 
+                                                src={language.flag} 
+                                                alt={`${language.name} flag`} 
+                                                className="mr-2 h-4 w-6" 
+                                            />
+                                            {language.name}
+                                        </a>
+                                    </li>
+                                ))}
                             </ul>
                         </div>
                     )}
