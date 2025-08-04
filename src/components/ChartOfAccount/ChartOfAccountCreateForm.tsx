@@ -45,7 +45,7 @@ const ChartOfAccountCreateForm: React.FC<ChartOfAccountFormProps> = ({ onSave, o
     const [parentAccount, setParentAccount] = useState('');
     const [accountNature, setAccountNature] = useState('');
     const [accountGroup, setAccountGroup] = useState('');
-    const [openingBalance, setOpeningBalance] = useState(0);
+    const [openingBalance, setOpeningBalance] = useState<number | string>(0);
     const [status, setStatus] = useState(true);
 
     const [parentAccountSearchTerm, setParentAccountSearchTerm] = useState('');
@@ -119,7 +119,7 @@ const ChartOfAccountCreateForm: React.FC<ChartOfAccountFormProps> = ({ onSave, o
             });
             return;
         }
-        onSave({ code, name, parentAccount, accountNature, accountGroup, openingBalance, status });
+        onSave({ code, name, parentAccount, accountNature, accountGroup, openingBalance: Number(openingBalance) || 0, status });
         toast({
             title: "Success!",
             description: "Chart of Account entry saved successfully.",
@@ -305,7 +305,7 @@ const ChartOfAccountCreateForm: React.FC<ChartOfAccountFormProps> = ({ onSave, o
                             id="openingBalance"
                             className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
                             value={openingBalance}
-                            onChange={(e) => setOpeningBalance(Number(e.target.value))}
+                            onChange={(e) => setOpeningBalance(e.target.value)}
                         />
                     </div>
                 </div>
