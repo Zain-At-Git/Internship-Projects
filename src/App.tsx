@@ -6,7 +6,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { Provider } from 'react-redux';
 import { store } from './store/store';
-import { TranslationProvider } from './contexts/TranslationContext';
 import Login from "./pages/LoginPage/Login.tsx";
 import Dashboard from "./pages/DashboardPage/Dashboard.tsx";
 
@@ -51,7 +50,6 @@ const queryClient = new QueryClient();
 
 const App = () => (
   <Provider store={store}>
-    <TranslationProvider>
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
           <BrowserRouter>
@@ -104,7 +102,6 @@ const App = () => (
           <Sonner />
         </TooltipProvider>
       </QueryClientProvider>
-    </TranslationProvider>
   </Provider>
 );
 
