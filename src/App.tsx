@@ -20,6 +20,9 @@ import ClassCreatePage from "./pages/ClassPage/ClassCreatePage.tsx";
 import AcademicSectionsPage from "./pages/AcademicSectionPage/AcademicSectionsPage.tsx";
 import AcademicSectionCreatePage from "./pages/AcademicSectionPage/AcademicSectionCreatePage.tsx";
 
+import EmployeePaymentListPage from "./pages/EmployeePaymentPage/EmployeePaymentPage.tsx";
+import EmployeePaymentCreatePage from "./pages/EmployeePaymentPage/EmployeePaymentCreatePage.tsx";
+
 import CustomerPaymentListPage from "./pages/CustomerPaymentPage/CustomerPaymentListPage.tsx";
 import CreateCustomerPaymentPage from "./pages/CustomerPaymentPage/CreateCustomerPaymentPage.tsx";
 import CustomerInvoiceListPage from "./pages/CustomerInvoicePage/CustomerInvoiceListPage.tsx";
@@ -63,6 +66,9 @@ const App = () => (
               <Route path="/class/create" element={<ClassCreatePage />} />
               <Route path="/section" element={<AcademicSectionsPage />} />
               <Route path="/section/create" element={<AcademicSectionCreatePage />} />
+              
+              <Route path="/employeepayment" element={<EmployeePaymentListPage />} />
+              <Route path="/employeepayment/create" element={<EmployeePaymentCreatePage />} />
 
               <Route path="/customerpayment" element={<CustomerPaymentListPage />} />
               <Route path="/customerpayment/create" element={<CreateCustomerPaymentPage />} />

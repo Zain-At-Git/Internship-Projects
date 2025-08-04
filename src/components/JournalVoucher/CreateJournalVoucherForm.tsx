@@ -115,12 +115,6 @@ const CreateJournalVoucherForm = () => {
 
   const handleBack = () => {
     navigate('/journalvoucher');
-    toast({
-      title: "Navigation",
-      description: "Navigating back to the previous page.",
-      variant: "default",
-      duration: 2000,
-    });
   };
 
   return (
