@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { toast } from '@/hooks/use-toast'; 
 
 const CreateJournalVoucherForm = () => {
   const [bookingDate, setBookingDate] = useState('07/01/2025');
@@ -86,6 +87,12 @@ const CreateJournalVoucherForm = () => {
   const handleSave = () => {
     saveData();
     navigate('/journalvoucher');
+    toast({
+      title: "Success!",
+      description: "Journal Voucher saved successfully.",
+      variant: "default",
+      duration: 3000,
+    });
   };
 
   const handleSaveAndNew = () => {
@@ -98,10 +105,22 @@ const CreateJournalVoucherForm = () => {
     setJournalEntries([]);
     setSubTotalDebit(0);
     setSubTotalCredit(0);
+    toast({
+      title: "Success!",
+      description: "Journal Voucher saved. Form has been reset.",
+      variant: "default",
+      duration: 3000,
+    });
   };
 
   const handleBack = () => {
     navigate('/journalvoucher');
+    toast({
+      title: "Navigation",
+      description: "Navigating back to the previous page.",
+      variant: "default",
+      duration: 2000,
+    });
   };
 
   return (
