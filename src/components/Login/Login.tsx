@@ -56,7 +56,7 @@ const Login = () => {
               Welcome to
             </h1>
             <h2 className="text-5xl font-bold text-orange-500">
-              ALGO ERP
+              Digital Invoice
             </h2>
           </div>
         </div>

@@ -39,18 +39,18 @@ const moduleCards = [
   { title: 'Day Book', icon: Book, color: 'bg-indigo-100 text-indigo-600' },
   { title: 'Purchase Order', icon: Package, color: 'bg-orange-100 text-orange-600' },
   { title: 'Sale Order', icon: TrendingUp, color: 'bg-pink-100 text-pink-600' },
-  { title: 'Scrap Sale', icon: DollarSign, color: 'bg-teal-100 text-teal-600' },
-  { title: 'Demand Note Order', icon: FileText, color: 'bg-purple-100 text-purple-600' },
-  { title: 'Inter Store Transfer', icon: Package, color: 'bg-yellow-100 text-yellow-600' },
-  { title: 'Product', icon: Package, color: 'bg-gray-100 text-gray-600' },
-  { title: 'Stock', icon: Users, color: 'bg-blue-100 text-blue-600' },
-  { title: 'Performa Invoice', icon: FileText, color: 'bg-green-100 text-green-600' },
-  { title: 'Reports', icon: TrendingUp, color: 'bg-red-100 text-red-600' },
-  { title: 'Employee Payment', icon: Users, color: 'bg-orange-100 text-orange-600' },
-  { title: 'Delivery Order', icon: Package, color: 'bg-blue-100 text-blue-600' },
-  { title: 'Inward Gate Pass', icon: FileText, color: 'bg-indigo-100 text-indigo-600' },
-  { title: 'Outward Gate Pass', icon: FileText, color: 'bg-purple-100 text-purple-600' },
-  { title: 'Gate Pass', icon: FileText, color: 'bg-yellow-100 text-yellow-600' },
+  // { title: 'Scrap Sale', icon: DollarSign, color: 'bg-teal-100 text-teal-600' },
+  // { title: 'Demand Note Order', icon: FileText, color: 'bg-purple-100 text-purple-600' },
+  // { title: 'Inter Store Transfer', icon: Package, color: 'bg-yellow-100 text-yellow-600' },
+  // { title: 'Product', icon: Package, color: 'bg-gray-100 text-gray-600' },
+  // { title: 'Stock', icon: Users, color: 'bg-blue-100 text-blue-600' },
+  // { title: 'Performa Invoice', icon: FileText, color: 'bg-green-100 text-green-600' },
+  // { title: 'Reports', icon: TrendingUp, color: 'bg-red-100 text-red-600' },
+  // { title: 'Employee Payment', icon: Users, color: 'bg-orange-100 text-orange-600' },
+  // { title: 'Delivery Order', icon: Package, color: 'bg-blue-100 text-blue-600' },
+  // { title: 'Inward Gate Pass', icon: FileText, color: 'bg-indigo-100 text-indigo-600' },
+  // { title: 'Outward Gate Pass', icon: FileText, color: 'bg-purple-100 text-purple-600' },
+  // { title: 'Gate Pass', icon: FileText, color: 'bg-yellow-100 text-yellow-600' },
 ];
 
 const DashboardContent = () => {
@@ -92,7 +92,7 @@ const DashboardContent = () => {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card className="rounded-lg shadow-md">
           <CardHeader className="bg-blue-50 py-2 px-4 rounded-t-lg">
             <CardTitle className="text-blue-700 text-base font-semibold">Top 10 Customers</CardTitle>
@@ -505,7 +505,7 @@ const DashboardContent = () => {
             </div>
           </CardContent>
         </Card>
-      </div>
+      </div> */}
     </div>
   );
 };

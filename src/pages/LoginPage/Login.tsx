@@ -75,11 +75,19 @@ const Login = () => {
             }
           `}</style>
           <div className="text-center">
+           <div className="text-center mb-8">
+              <img
+  src="digitallogo.png"
+  alt="Digital Logo"
+  className="mx-auto h-14 w-auto"
+/>
+
+            </div>
             <h1 className="text-4xl font-bold mb-2">
               Welcome to
             </h1>
             <h2 className="text-5xl font-bold text-orange-500">
-              ALGO ERP
+              Digital Invoice
             </h2>
           </div>
         </div>
